@@ -13,11 +13,11 @@
   <link id="dynamic-favicon" rel="icon" type="image/png" href="">
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
   <link id="dynamic-manifest" rel="manifest" href="">
-  
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
 
   <script>
@@ -37,7 +37,7 @@
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
@@ -103,7 +103,7 @@
 <body class="antialiased selection:bg-emerald-200 selection:text-emerald-900">
 
   <div id="app-shell" class="min-h-screen max-w-2xl mx-auto bg-slate-50 shadow-xl shadow-slate-200/60 flex flex-col relative pb-24">
-    
+
     <!-- App Bar -->
     <header class="no-print sticky top-0 z-30 bg-emerald-800 text-white px-4 pt-3.5 pb-4 rounded-b-3xl shadow-md">
       <div class="flex items-center justify-between gap-2">
@@ -473,7 +473,7 @@
 
           <div class="mb-4">
             <div class="font-bold uppercase mb-1.5">C. RINCIAN PELAKSANAAN KEGIATAN UTAMA</div>
-            
+
             <div class="mb-2.5 avoid-break">
               <div class="font-bold">1. Bidang Manajerial, Kelembagaan, dan Kebijakan</div>
               <ul id="doc-cat-1" contenteditable="true" class="doc-list"></ul>
@@ -728,53 +728,61 @@
 
     function setupAndroidPWAWithLogo() {
       return new Promise((resolve) => {
-        const svgBlob = new Blob([MAHAD_ALY_LOGO_SVG], { type: 'image/svg+xml;charset=utf-8' });
-        const svgUrl = URL.createObjectURL(svgBlob);
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = 512;
-          canvas.height = 512;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, 512, 512);
-          ctx.drawImage(img, 26, 16, 460, 480);
-          URL.revokeObjectURL(svgUrl);
+        try {
+          const svgBlob = new Blob([MAHAD_ALY_LOGO_SVG], { type: 'image/svg+xml;charset=utf-8' });
+          const svgUrl = URL.createObjectURL(svgBlob);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = 512;
+              canvas.height = 512;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, 512, 512);
+              ctx.drawImage(img, 26, 16, 460, 480);
+              URL.revokeObjectURL(svgUrl);
 
-          const pngDataUrl = canvas.toDataURL('image/png');
-          const fav = document.getElementById('dynamic-favicon');
-          const apple = document.getElementById('dynamic-apple-icon');
-          if (fav) fav.href = pngDataUrl;
-          if (apple) apple.href = pngDataUrl;
+              const pngDataUrl = canvas.toDataURL('image/png');
+              const fav = document.getElementById('dynamic-favicon');
+              const apple = document.getElementById('dynamic-apple-icon');
+              if (fav) fav.href = pngDataUrl;
+              if (apple) apple.href = pngDataUrl;
 
-          const modalPreview = document.getElementById('install-modal-logo-preview');
-          const settingsPreview = document.getElementById('settings-app-icon-preview');
-          if (modalPreview) modalPreview.src = pngDataUrl;
-          if (settingsPreview) settingsPreview.src = pngDataUrl;
+              const modalPreview = document.getElementById('install-modal-logo-preview');
+              const settingsPreview = document.getElementById('settings-app-icon-preview');
+              if (modalPreview) modalPreview.src = pngDataUrl;
+              if (settingsPreview) settingsPreview.src = pngDataUrl;
 
-          const manifestObj = {
-            name: "e-Laporan Pimpinan Ma'had Aly As-Sunnah",
-            short_name: "e-Laporan MA",
-            description: "Aplikasi Laporan Kegiatan Bulanan Pimpinan Ma'had Aly As-Sunnah Makassar",
-            start_url: window.location.href,
-            display: "standalone",
-            orientation: "portrait",
-            background_color: "#065f46",
-            theme_color: "#065f46",
-            icons: [
-              { src: pngDataUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-              { src: pngDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-            ]
+              const manifestObj = {
+                name: "e-Laporan Pimpinan Ma'had Aly As-Sunnah",
+                short_name: "e-Laporan MA",
+                description: "Aplikasi Laporan Kegiatan Bulanan Pimpinan Ma'had Aly As-Sunnah Makassar",
+                start_url: window.location.href,
+                display: "standalone",
+                orientation: "portrait",
+                background_color: "#065f46",
+                theme_color: "#065f46",
+                icons: [
+                  { src: pngDataUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+                  { src: pngDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                ]
+              };
+              const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+              const manifestUrl = URL.createObjectURL(manifestBlob);
+              const manifestLink = document.getElementById('dynamic-manifest');
+              if (manifestLink) manifestLink.href = manifestUrl;
+
+              resolve(pngDataUrl);
+            } catch {
+              resolve('');
+            }
           };
-          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(manifestBlob);
-          const manifestLink = document.getElementById('dynamic-manifest');
-          if (manifestLink) manifestLink.href = manifestUrl;
-
-          resolve(pngDataUrl);
-        };
-        img.onerror = () => resolve('');
-        img.src = svgUrl;
+          img.onerror = () => resolve('');
+          img.src = svgUrl;
+        } catch {
+          resolve('');
+        }
       });
     }
 
@@ -803,7 +811,7 @@
       const modal = document.getElementById('install-guide-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeInstallGuideModal() {
@@ -834,7 +842,7 @@
       {
         id: 'nov-2026-03',
         date: '2026-11-10',
-        category: '1',
+        category: '4',
         description: 'Membahas terkait adanya mahasiswa yang ingin pindah saat ini dan sedang kuliah di tempat lain, sementara pihak jajaran tidak menerima kepindahan, serta mengomunikasikan cara melihat data mahasiswa di Forlap Dikti.',
         issue: 'Permohonan pindah kuliah dari mahasiswa yang sedang aktif di kampus lain.',
         solution: 'Menyelaraskan kebijakan penerimaan pindah sesuai ketentuan jajaran dan melakukan pengecekan data di Forlap Dikti.',
@@ -891,10 +899,18 @@
     let allActivitiesCache = [];
     let currentUploadedPhotoBase64 = null;
 
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch {}
+    }
+
     function syncActivitiesToLocalStorage(items) {
       try {
         localStorage.setItem(STORAGE_ACTIVITIES_BACKUP_KEY, JSON.stringify(items));
-      } catch (e) {
+      } catch {
         try {
           const liteItems = items.map(it => ({ ...it, photo: null }));
           localStorage.setItem(STORAGE_ACTIVITIES_BACKUP_KEY, JSON.stringify(liteItems));
@@ -905,7 +921,8 @@
     function readActivitiesFromLocalStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_ACTIVITIES_BACKUP_KEY);
-        return raw ? JSON.parse(raw) : [];
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
       } catch {
         return [];
       }
@@ -917,19 +934,23 @@
           resolve(null);
           return;
         }
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-        request.onupgradeneeded = (event) => {
-          const db = event.target.result;
-          if (!db.objectStoreNames.contains(STORE_ACTIVITIES)) {
-            const store = db.createObjectStore(STORE_ACTIVITIES, { keyPath: 'id' });
-            store.createIndex('date', 'date', { unique: false });
-          }
-        };
-        request.onsuccess = (event) => {
-          dbInstance = event.target.result;
-          resolve(dbInstance);
-        };
-        request.onerror = () => resolve(null);
+        try {
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(STORE_ACTIVITIES)) {
+              const store = db.createObjectStore(STORE_ACTIVITIES, { keyPath: 'id' });
+              store.createIndex('date', 'date', { unique: false });
+            }
+          };
+          request.onsuccess = (event) => {
+            dbInstance = event.target.result;
+            resolve(dbInstance);
+          };
+          request.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
       });
     }
 
@@ -937,7 +958,7 @@
       return new Promise((resolve) => {
         const localItems = readActivitiesFromLocalStorage();
         if (!dbInstance) {
-          localItems.sort((a, b) => b.date.localeCompare(a.date));
+          localItems.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
           allActivitiesCache = localItems;
           resolve(localItems);
           return;
@@ -949,21 +970,21 @@
           req.onsuccess = () => {
             const dbItems = req.result || [];
             const mergedMap = new Map();
-            localItems.forEach(item => mergedMap.set(item.id, item));
-            dbItems.forEach(item => mergedMap.set(item.id, item));
+            localItems.forEach(item => { if (item && item.id) mergedMap.set(item.id, item); });
+            dbItems.forEach(item => { if (item && item.id) mergedMap.set(item.id, item); });
             const items = Array.from(mergedMap.values());
-            items.sort((a, b) => b.date.localeCompare(a.date));
+            items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
             allActivitiesCache = items;
             syncActivitiesToLocalStorage(items);
             resolve(items);
           };
           req.onerror = () => {
-            localItems.sort((a, b) => b.date.localeCompare(a.date));
+            localItems.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
             allActivitiesCache = localItems;
             resolve(localItems);
           };
         } catch {
-          localItems.sort((a, b) => b.date.localeCompare(a.date));
+          localItems.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
           allActivitiesCache = localItems;
           resolve(localItems);
         }
@@ -975,7 +996,7 @@
         const idx = allActivitiesCache.findIndex(a => a.id === activity.id);
         if (idx >= 0) allActivitiesCache[idx] = activity;
         else allActivitiesCache.unshift(activity);
-        allActivitiesCache.sort((a, b) => b.date.localeCompare(a.date));
+        allActivitiesCache.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         syncActivitiesToLocalStorage(allActivitiesCache);
 
         if (!dbInstance) {
@@ -1081,10 +1102,10 @@
       toast.className = `${styles[type] || styles.success} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold flex items-center gap-2.5 transition-all duration-300`;
       toast.innerHTML = `
         <i data-lucide="${type === 'error' ? 'alert-circle' : type === 'info' ? 'info' : 'check-circle-2'}" class="w-4 h-4 shrink-0 text-amber-300"></i>
-        <span>${message}</span>
+        <span>${escapeHTML(message)}</span>
       `;
       container.appendChild(toast);
-      lucide.createIcons();
+      refreshIcons();
       setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(-8px)';
@@ -1098,6 +1119,7 @@
       document.getElementById('confirm-message').textContent = message;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      refreshIcons();
 
       const cancelBtn = document.getElementById('confirm-cancel-btn');
       const okBtn = document.getElementById('confirm-ok-btn');
@@ -1117,6 +1139,7 @@
       document.getElementById('photo-modal-caption').textContent = caption || 'Dokumentasi Kegiatan';
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      refreshIcons();
     }
 
     function closePhotoModal() {
@@ -1162,6 +1185,7 @@
     function formatMonthYearIndo(ymStr) {
       if (!ymStr) return 'Desember 2026';
       const [y, m] = ymStr.split('-').map(Number);
+      if (!y || !m || m < 1 || m > 12) return ymStr;
       return `${MONTHS_ID[m - 1]} ${y}`;
     }
 
@@ -1202,6 +1226,7 @@
       } else if (tabName === 'pengaturan') {
         loadProfileToSettingsForm();
       }
+      refreshIcons();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1298,7 +1323,7 @@
           }
           showToast('Data tersimpan aman! Menutup aplikasi...', 'success');
           setTimeout(() => {
-            window.close();
+            try { window.close(); } catch {}
             document.body.innerHTML = `
               <div class="min-h-screen bg-emerald-950 text-white flex flex-col items-center justify-center p-6 text-center font-sans">
                 <div class="w-16 h-16 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center mb-4">
@@ -1321,8 +1346,8 @@
     async function refreshReportWithAutoAI() {
       const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
       const logs = allActivitiesCache
-        .filter(item => item.date.startsWith(ym))
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .filter(item => (item.date || '').startsWith(ym))
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
       generateSmartReport(false);
 
@@ -1360,7 +1385,7 @@
       document.getElementById('greeting-date').textContent = `Hari ini, ${formatIndonesianDate(todayISO)}`;
 
       const activeMonth = document.getElementById('report-month')?.value || todayISO.slice(0, 7);
-      const monthCount = allActivitiesCache.filter(a => a.date.startsWith(activeMonth)).length;
+      const monthCount = allActivitiesCache.filter(a => (a.date || '').startsWith(activeMonth)).length;
       document.getElementById('stat-month-count').textContent = monthCount;
       document.getElementById('stat-month-label').textContent = `Log ${formatMonthYearIndo(activeMonth)}`;
     }
@@ -1426,7 +1451,7 @@
         document.getElementById('settings-kop-preview').innerHTML = renderKopSuratHTML();
         generateSmartReport(false);
         showToast('Gambar Kop Surat resmi berhasil diperbarui!');
-      } catch (err) {
+      } catch {
         showToast('Gagal memproses gambar Kop Surat.', 'error');
       }
       event.target.value = '';
@@ -1448,7 +1473,7 @@
         currentUploadedPhotoBase64 = compressedBase64;
         document.getElementById('image-preview-el').src = compressedBase64;
         document.getElementById('image-preview-wrapper').classList.remove('hidden');
-      } catch (err) {
+      } catch {
         showToast('Gagal memuat foto. Silakan coba lagi.', 'error');
       }
     }
@@ -1592,7 +1617,7 @@ Tugas Anda:
 
       submitBtn.disabled = true;
       submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin text-amber-300"></i><span>Menyimpan &amp; Menganalisis AI...</span>`;
-      lucide.createIcons();
+      refreshIcons();
 
       try {
         let aiResult = null;
@@ -1600,7 +1625,7 @@ Tugas Anda:
 
         try {
           aiResult = await analyzeDailyInputWithAI(description, issue);
-        } catch (aiErr) {
+        } catch {
           aiResult = fallbackClassifyAndSolve(description, issue);
           usedFallback = true;
         }
@@ -1621,7 +1646,7 @@ Tugas Anda:
             id: (idx === 0 && editId) ? editId : `act-${baseTimestamp}-${idx}-${Math.random().toString(36).substring(2, 6)}`,
             date,
             category: validCat,
-            description: item.description.trim(),
+            description: (item.description || description).trim(),
             issue: idx === 0 ? finalIssue : '',
             solution: idx === 0 ? finalSolution : '',
             photo: idx === 0 ? currentUploadedPhotoBase64 : null,
@@ -1643,12 +1668,12 @@ Tugas Anda:
 
         const bidangSummary = [...new Set(items.map(i => `Bidang ${i.category}`))].join(', ');
         showToast(`Tersimpan permanen ke ${bidangSummary}${finalSolution ? ' + Solusi otomatis!' : '!'}`);
-      } catch (err) {
+      } catch {
         showToast('Terjadi kesalahan saat menyimpan.', 'error');
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalBtnHTML;
-        lucide.createIcons();
+        refreshIcons();
       }
     }
 
@@ -1666,7 +1691,7 @@ Tugas Anda:
       document.getElementById('input-issue').value = '';
       document.getElementById('input-solution').value = '';
       clearUploadedImage();
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function startEditActivity(id) {
@@ -1696,7 +1721,7 @@ Tugas Anda:
         <i data-lucide="save" class="w-5 h-5 text-amber-300"></i>
         <span>Simpan Perubahan</span>
       `;
-      lucide.createIcons();
+      refreshIcons();
       switchTab('catat');
     }
 
@@ -1732,7 +1757,7 @@ Tugas Anda:
       }
 
       const filtered = allActivitiesCache.filter(item => {
-        const matchMonth = !filterMonth || item.date.startsWith(filterMonth);
+        const matchMonth = !filterMonth || (item.date || '').startsWith(filterMonth);
         const matchCat = filterCat === 'ALL' || item.category === filterCat;
         return matchMonth && matchCat;
       });
@@ -1764,7 +1789,7 @@ Tugas Anda:
             <div class="flex items-start justify-between gap-2">
               <div class="space-y-1">
                 <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">
-                  ${item.category}. ${CATEGORIES[item.category]}
+                  ${item.category}. ${CATEGORIES[item.category] || CATEGORIES['1']}
                 </span>
                 <div class="text-xs font-bold text-slate-500 flex items-center gap-1">
                   <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-700"></i>
@@ -1799,12 +1824,12 @@ Tugas Anda:
         `;
       }).join('');
 
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function escapeHTML(str) {
       if (!str) return '';
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     function buildDynamicNarrativeFromLogs(logs, profile, periodTitle, nextPeriodTitle) {
@@ -1817,7 +1842,6 @@ Tugas Anda:
         };
       }
 
-      // Ringkasan eksekutif singkat merujuk pada bidang-bidang yang dilaporkan (bukan mengulang uraian butir)
       const activeFields = ['1', '2', '3', '4', '5']
         .filter(catId => logs.some(l => l.category === catId))
         .map(catId => `${catId}. ${CATEGORIES[catId]}`);
@@ -1828,7 +1852,6 @@ Tugas Anda:
 
       const execSummary = `Laporan kegiatan bulanan periode ${periodTitle} ini menyajikan ringkasan pelaksanaan tugas di ${profile.unit} (${logs.length} kegiatan) yang ${fieldsText}, sebagai bentuk pertanggungjawaban kinerja pimpinan.`;
 
-      // Rencana tindak lanjut singkat & spesifik dari kendala / solusi yang ada
       const nextPlans = [];
       const itemsWithIssues = logs.filter(l => (l.issue && l.issue.trim() !== '') || (l.solution && l.solution.trim() !== ''));
 
@@ -1899,8 +1922,8 @@ Tugas Anda:
       document.getElementById('doc-period-title').textContent = periodTitle;
 
       const logs = allActivitiesCache
-        .filter(item => item.date.startsWith(ym))
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .filter(item => (item.date || '').startsWith(ym))
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
       const dynamicNarrative = buildDynamicNarrativeFromLogs(logs, profile, periodTitle, nextPeriodTitle);
       document.getElementById('doc-executive-summary').textContent = dynamicNarrative.execSummary;
@@ -1976,8 +1999,8 @@ Tugas Anda:
       const profile = getProfile();
 
       const logs = allActivitiesCache
-        .filter(item => item.date.startsWith(ym))
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .filter(item => (item.date || '').startsWith(ym))
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
       if (logs.length === 0) {
         if (manualTrigger) showToast(`Belum ada log harian di bulan ${periodTitle} untuk dirangkum AI.`, 'error');
@@ -1990,7 +2013,7 @@ Tugas Anda:
       const originalHTML = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyusun Narasi AI...</span>`;
-      lucide.createIcons();
+      refreshIcons();
 
       try {
         const logSummaryText = logs.map((l, i) =>
@@ -2051,13 +2074,13 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
         saveCachedAIReport(ym, computeLogsSignature(logs), parsed);
 
         if (manualTrigger) showToast(`Ringkasan singkat & tindak lanjut ${periodTitle} diperbarui oleh AI!`);
-      } catch (err) {
+      } catch {
         if (manualTrigger) showToast('Mode offline: Ringkasan bidang & tindak lanjut solusi disusun otomatis.', 'info');
         generateSmartReport(false);
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalHTML;
-        lucide.createIcons();
+        refreshIcons();
       }
     }
 
@@ -2096,8 +2119,8 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
       const signName = document.getElementById('doc-sign-name').innerText;
 
       const logsWithPhoto = allActivitiesCache
-        .filter(item => item.date.startsWith(ym) && item.photo)
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .filter(item => (item.date || '').startsWith(ym) && item.photo)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
       let attachmentsWordHTML = '';
       if (logsWithPhoto.length > 0) {
@@ -2207,7 +2230,7 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
           updateHeaderAndDashboardProfile();
           loadProfileToSettingsForm();
           showToast(`Berhasil memulihkan ${data.activities.length} catatan kegiatan!`);
-        } catch (err) {
+        } catch {
           showToast('File backup tidak valid.', 'error');
         }
       };
@@ -2241,8 +2264,8 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      lucide.createIcons();
-      await setupAndroidPWAWithLogo();
+      refreshIcons();
+      setupAndroidPWAWithLogo();
 
       const todayISO = new Date().toISOString().split('T')[0];
       const currentYM = todayISO.slice(0, 7);
@@ -2258,10 +2281,10 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
       }
 
       const savedLastYM = localStorage.getItem(STORAGE_LAST_MONTH_KEY);
-      const hasSavedMonthData = savedLastYM && allActivitiesCache.some(a => a.date.startsWith(savedLastYM));
+      const hasSavedMonthData = savedLastYM && allActivitiesCache.some(a => (a.date || '').startsWith(savedLastYM));
       const latestYM = hasSavedMonthData
         ? savedLastYM
-        : (allActivitiesCache.length > 0 ? allActivitiesCache[0].date.slice(0, 7) : currentYM);
+        : (allActivitiesCache.length > 0 ? (allActivitiesCache[0].date || currentYM).slice(0, 7) : currentYM);
 
       document.getElementById('filter-month').value = latestYM;
       document.getElementById('report-month').value = latestYM;
@@ -2269,6 +2292,7 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
       updateHeaderAndDashboardProfile();
       generateSmartReport(false);
       loadManualReportEdits(latestYM);
+      refreshIcons();
     });
   </script>
 </body>
