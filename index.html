@@ -106,8 +106,8 @@
     
     <!-- App Bar -->
     <header class="no-print sticky top-0 z-30 bg-emerald-800 text-white px-4 pt-3.5 pb-4 rounded-b-3xl shadow-md">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
           <div id="header-logo-box" class="w-11 h-11 rounded-2xl bg-white p-1 border border-amber-300/60 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
             <svg viewBox="0 0 200 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
               <path d="M100 10 C106 24 106 36 100 46 C94 36 94 24 100 10 Z" fill="#f59e0b"/>
@@ -121,24 +121,28 @@
               <path d="M153 94 L106 146 V183 C122 176 126 163 126 147 L138 134 V166 C149 154 153 139 153 122 Z" fill="#5e6b32"/>
             </svg>
           </div>
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
                 e-Laporan Pimpinan
               </span>
             </div>
-            <h1 class="font-display font-bold text-base sm:text-lg leading-tight mt-0.5">
+            <h1 class="font-display font-bold text-sm sm:text-lg leading-tight mt-0.5 truncate">
               Ma'had Aly As-Sunnah Makassar
             </h1>
           </div>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button onclick="openInstallGuideModal()" title="Pasang di Layar Utama Android" class="px-2.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 transition text-emerald-950 font-bold text-xs flex items-center gap-1 shadow-sm">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openInstallGuideModal()" title="Pasang di Layar Utama Android" class="px-2.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 transition text-emerald-950 font-bold text-xs flex items-center gap-1 shadow-sm">
             <i data-lucide="smartphone" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Pasang App</span>
           </button>
-          <button onclick="switchTab('pengaturan')" title="Profil &amp; Kop Surat" class="p-2.5 rounded-xl bg-emerald-900/60 hover:bg-emerald-900 active:scale-95 transition border border-emerald-700/50">
-            <i data-lucide="building-2" class="w-5 h-5 text-emerald-100"></i>
+          <button type="button" onclick="switchTab('pengaturan')" title="Profil &amp; Kop Surat" class="p-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-900 active:scale-95 transition border border-emerald-700/50">
+            <i data-lucide="building-2" class="w-4 h-4 text-emerald-100"></i>
+          </button>
+          <button type="button" onclick="exitApplication()" title="Simpan &amp; Keluar Aplikasi" class="px-2.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 transition text-white font-bold text-xs flex items-center gap-1 shadow-sm border border-rose-500/50">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Keluar</span>
           </button>
         </div>
       </div>
@@ -157,7 +161,7 @@
               <h3 class="font-display font-bold text-base text-slate-900 mt-0.5">Pasang Ikon di Layar Utama</h3>
             </div>
           </div>
-          <button onclick="closeInstallGuideModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+          <button type="button" onclick="closeInstallGuideModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -173,9 +177,9 @@
             <span>Langkah via Google Chrome di Android:</span>
           </div>
           <ol class="list-decimal pl-4 space-y-1.5 leading-relaxed">
-            <li>Buka link <strong>https://asugrani-tech.github.io/elaporan-mahad/</strong> di <strong>Google Chrome</strong> HP Anda.</li>
+            <li>Buka aplikasi ini di <strong>Google Chrome</strong> HP Anda.</li>
             <li>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas layar Chrome.</li>
-            <li>Pilih <strong>"Tambahkan ke Layar utama"</strong> / <strong>"Instal aplikasi"</strong>.</li>
+            <li>Gulir menu ke bawah lalu pilih <strong>"Tambahkan ke Layar utama"</strong> / <strong>"Instal aplikasi"</strong>.</li>
             <li>Ketuk <strong>Instal / Tambahkan</strong>. Logo Ma'had Aly langsung terpasang di layar depan HP Android Anda.</li>
           </ol>
         </div>
@@ -197,15 +201,15 @@
         <h3 id="confirm-title" class="font-display font-bold text-lg text-slate-900">Konfirmasi Tindakan</h3>
         <p id="confirm-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed">Apakah Anda yakin?</p>
         <div class="flex items-center justify-end gap-2.5 mt-6">
-          <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
-          <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm transition">Ya, Lanjutkan</button>
+          <button type="button" id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+          <button type="button" id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm transition">Ya, Lanjutkan</button>
         </div>
       </div>
     </div>
 
     <div id="photo-modal" onclick="closePhotoModal()" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm">
       <div class="relative max-w-xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
-        <button onclick="closePhotoModal()" class="self-end mb-3 p-2.5 rounded-full bg-white/15 text-white hover:bg-white/25 transition">
+        <button type="button" onclick="closePhotoModal()" class="self-end mb-3 p-2.5 rounded-full bg-white/15 text-white hover:bg-white/25 transition">
           <i data-lucide="x" class="w-6 h-6"></i>
         </button>
         <img id="photo-modal-img" src="" alt="Dokumentasi" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain border border-white/10">
@@ -220,15 +224,15 @@
       <section id="tab-catat" class="tab-content space-y-4">
         <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 rounded-3xl p-4 text-white shadow-md relative overflow-hidden">
           <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-amber-500/15 blur-xl"></div>
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <div>
               <p class="text-xs text-emerald-200 font-medium" id="greeting-date">Hari ini</p>
               <h2 class="font-display font-bold text-lg mt-0.5" id="greeting-name">Dr. Andis Sugrani, M.Si</h2>
               <p class="text-xs text-emerald-100/80 mt-0.5 line-clamp-1" id="greeting-role">Plt. Ketua Umum / Wakil Ketua Bidang Akademik dan Kurikulum</p>
             </div>
             <div class="text-right bg-white/10 backdrop-blur-sm px-3.5 py-2 rounded-2xl border border-white/15 shrink-0">
-              <span class="block text-xl font-display font-extrabold text-amber-300" id="stat-month-count">8</span>
-              <span class="text-[10px] uppercase tracking-wider text-emerald-100">Log Bulan Ini</span>
+              <span class="block text-xl font-display font-extrabold text-amber-300" id="stat-month-count">0</span>
+              <span class="text-[10px] uppercase tracking-wider text-emerald-100" id="stat-month-label">Log Aktif</span>
             </div>
           </div>
         </div>
@@ -257,7 +261,7 @@
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
               </div>
               <div class="text-xs text-emerald-950 leading-relaxed">
-                <strong>Otomatisasi AI Aktif:</strong> Cukup tulis uraian kegiatan (boleh gabungan beberapa kegiatan sekaligus) &amp; kendalanya. AI otomatis mengelompokkan ke <strong>5 Bidang Utama</strong> dan merumuskan <strong>Solusi</strong>.
+                <strong>Otomatisasi AI &amp; Simpan Permanen:</strong> Setiap catatan kegiatan &amp; kendala langsung tersimpan ganda di perangkat Anda, dikelompokkan ke <strong>5 Bidang Utama</strong>, dirumuskan solusinya, serta diperbarui ke <strong>Ringkasan Eksekutif &amp; Rencana Tindak Lanjut</strong>.
               </div>
             </div>
 
@@ -383,35 +387,40 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-bold text-base text-slate-800">Penyusunan Laporan Bulanan</h2>
-              <p class="text-xs text-slate-500">Pilih periode, susun rekap, lalu klik teks pada kertas jika ingin mengedit langsung.</p>
+              <p class="text-xs text-slate-500">Pilih periode, susun rekap otomatis sesuai data terbaru, lalu simpan perubahan.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="report-month" class="text-xs font-bold text-slate-600 shrink-0">Periode:</label>
-              <input type="month" id="report-month" onchange="generateStandardReport()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-emerald-900 focus:border-emerald-700 outline-none">
+              <input type="month" id="report-month" onchange="handleReportMonthChange()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-emerald-900 focus:border-emerald-700 outline-none">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" onclick="generateStandardReport(true)" class="py-2.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold text-xs flex items-center justify-center gap-2 transition">
+            <button type="button" onclick="generateSmartReport(true)" class="py-2.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold text-xs flex items-center justify-center gap-2 transition">
               <i data-lucide="list-checks" class="w-4 h-4 text-emerald-700"></i>
-              <span>Susun dari Log Harian</span>
+              <span>Rekap Dinamis dari Log</span>
             </button>
 
-            <button type="button" id="btn-ai-compose" onclick="generateReportWithAI()" class="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-2 transition">
+            <button type="button" id="btn-ai-compose" onclick="generateReportWithAI(true)" class="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-2 transition">
               <i data-lucide="sparkles" class="w-4 h-4 text-amber-200"></i>
-              <span>Susun Otomatis dengan AI</span>
+              <span>Regenerate Narasi dengan AI</span>
             </button>
           </div>
 
-          <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="printReportPDF()" class="py-3 px-4 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-xs shadow-md shadow-emerald-800/20 flex items-center justify-center gap-2 transition">
-              <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i>
-              <span>Cetak / Simpan PDF</span>
+          <div class="pt-2 border-t border-slate-100 grid grid-cols-3 gap-2">
+            <button type="button" onclick="saveCurrentReportEdits()" class="py-3 px-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-display font-bold text-xs shadow-md shadow-amber-600/20 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="save" class="w-4 h-4 text-amber-100"></i>
+              <span>Simpan</span>
             </button>
 
-            <button type="button" onclick="exportToWordDoc()" class="py-3 px-4 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-xs shadow-md shadow-blue-700/20 flex items-center justify-center gap-2 transition">
+            <button type="button" onclick="printReportPDF()" class="py-3 px-2.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-xs shadow-md shadow-emerald-800/20 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i>
+              <span>Cetak / PDF</span>
+            </button>
+
+            <button type="button" onclick="exportToWordDoc()" class="py-3 px-2.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-xs shadow-md shadow-blue-700/20 flex items-center justify-center gap-1.5 transition">
               <i data-lucide="file-text" class="w-4 h-4 text-blue-200"></i>
-              <span>Download Word (.doc)</span>
+              <span>Word (.doc)</span>
             </button>
           </div>
         </div>
@@ -422,7 +431,7 @@
           <div class="text-center font-bold uppercase leading-snug mb-5 text-[12pt]">
             <div>LAPORAN KEGIATAN BULANAN PIMPINAN</div>
             <div id="doc-unit-title">MA'HAD ALY AS-SUNNAH MAKASSAR</div>
-            <div>PERIODE: <span id="doc-period-upper" contenteditable="true">NOVEMBER 2026</span></div>
+            <div>PERIODE: <span id="doc-period-upper" contenteditable="true">DESEMBER 2026</span></div>
           </div>
 
           <div class="mb-4 avoid-break">
@@ -451,7 +460,7 @@
                   <td class="w-6 align-top pl-4">•</td>
                   <td class="w-40 align-top">Periode Laporan</td>
                   <td class="w-4 align-top">:</td>
-                  <td class="align-top" id="doc-period-title" contenteditable="true">November 2026</td>
+                  <td class="align-top" id="doc-period-title" contenteditable="true">Desember 2026</td>
                 </tr>
               </tbody>
             </table>
@@ -498,7 +507,7 @@
 
           <div class="mb-4 avoid-break">
             <div class="font-bold uppercase mb-1">
-              E. RENCANA TINDAK LANJUT BULAN DEPAN (<span id="doc-next-period-upper" contenteditable="true">DESEMBER 2026</span>)
+              E. RENCANA TINDAK LANJUT BULAN DEPAN (<span id="doc-next-period-upper" contenteditable="true">JANUARI 2027</span>)
             </div>
             <div id="doc-next-plans" contenteditable="true" class="space-y-1 text-justify"></div>
           </div>
@@ -509,7 +518,7 @@
 
             <div class="flex justify-end mt-6">
               <div class="w-72 text-left">
-                <div id="doc-sign-place-date" contenteditable="true">Makassar, 30 November 2026</div>
+                <div id="doc-sign-place-date" contenteditable="true">Makassar, 31 Desember 2026</div>
                 <div id="doc-sign-role" contenteditable="true">Plt. Ketua Umum / Wakil Ketua Bidang Akademik dan Kurikulum</div>
                 <div class="h-20"></div>
                 <div id="doc-sign-name" contenteditable="true" class="font-bold underline">Dr. Andis Sugrani, M.Si</div>
@@ -520,7 +529,7 @@
           <div id="doc-attachments-section" class="hidden page-break-before pt-4 border-t-2 border-black">
             <div class="text-center font-bold uppercase mb-4 text-[12pt]">
               <div>LAMPIRAN DOKUMENTASI KEGIATAN</div>
-              <div class="text-[10.5pt] font-normal">PERIODE: <span id="doc-att-period">NOVEMBER 2026</span></div>
+              <div class="text-[10.5pt] font-normal">PERIODE: <span id="doc-att-period">DESEMBER 2026</span></div>
             </div>
             <div id="doc-attachments-grid" class="grid grid-cols-2 gap-4"></div>
           </div>
@@ -648,19 +657,19 @@
     <!-- Bottom Nav -->
     <nav class="no-print fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-2 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
       <div class="grid grid-cols-4 gap-1">
-        <button onclick="switchTab('catat')" id="nav-catat" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition text-emerald-800 bg-emerald-50 font-bold">
+        <button type="button" onclick="switchTab('catat')" id="nav-catat" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition text-emerald-800 bg-emerald-50 font-bold">
           <i data-lucide="plus-circle" class="w-5 h-5 mb-0.5"></i>
           <span class="text-[11px]">Catat</span>
         </button>
-        <button onclick="switchTab('log')" id="nav-log" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl hover:text-emerald-800 transition text-slate-500 font-medium">
+        <button type="button" onclick="switchTab('log')" id="nav-log" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl hover:text-emerald-800 transition text-slate-500 font-medium">
           <i data-lucide="clipboard-list" class="w-5 h-5 mb-0.5"></i>
           <span class="text-[11px]">Log Harian</span>
         </button>
-        <button onclick="switchTab('rekap')" id="nav-rekap" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl hover:text-emerald-800 transition text-slate-500 font-medium">
+        <button type="button" onclick="switchTab('rekap')" id="nav-rekap" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl hover:text-emerald-800 transition text-slate-500 font-medium">
           <i data-lucide="file-spreadsheet" class="w-5 h-5 mb-0.5"></i>
           <span class="text-[11px]">Rekap Laporan</span>
         </button>
-        <button onclick="switchTab('pengaturan')" id="nav-pengaturan" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl hover:text-emerald-800 transition text-slate-500 font-medium">
+        <button type="button" onclick="switchTab('pengaturan')" id="nav-pengaturan" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl hover:text-emerald-800 transition text-slate-500 font-medium">
           <i data-lucide="settings" class="w-5 h-5 mb-0.5"></i>
           <span class="text-[11px]">Profil &amp; Kop</span>
         </button>
@@ -677,6 +686,10 @@
     const STORAGE_PROFILE_KEY = 'mahad_aly_reporter_profile_v1';
     const STORAGE_KOP_KEY = 'mahad_aly_kop_surat_v1';
     const STORAGE_SEEDED_KEY = 'mahad_aly_seeded_nov2026_v2';
+    const STORAGE_AI_CACHE_KEY = 'mahad_aly_ai_report_cache_v1';
+    const STORAGE_ACTIVITIES_BACKUP_KEY = 'mahad_aly_activities_local_backup_v1';
+    const STORAGE_MANUAL_EDITS_KEY = 'mahad_aly_manual_report_edits_v1';
+    const STORAGE_LAST_MONTH_KEY = 'mahad_aly_last_selected_month_v1';
 
     const CATEGORIES = {
       '1': 'Bidang Manajerial, Kelembagaan, dan Kebijakan',
@@ -878,8 +891,32 @@
     let allActivitiesCache = [];
     let currentUploadedPhotoBase64 = null;
 
+    function syncActivitiesToLocalStorage(items) {
+      try {
+        localStorage.setItem(STORAGE_ACTIVITIES_BACKUP_KEY, JSON.stringify(items));
+      } catch (e) {
+        try {
+          const liteItems = items.map(it => ({ ...it, photo: null }));
+          localStorage.setItem(STORAGE_ACTIVITIES_BACKUP_KEY, JSON.stringify(liteItems));
+        } catch {}
+      }
+    }
+
+    function readActivitiesFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ACTIVITIES_BACKUP_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
     function initDB() {
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) {
+          resolve(null);
+          return;
+        }
         const request = indexedDB.open(DB_NAME, DB_VERSION);
         request.onupgradeneeded = (event) => {
           const db = event.target.result;
@@ -892,54 +929,145 @@
           dbInstance = event.target.result;
           resolve(dbInstance);
         };
-        request.onerror = (event) => reject(event.target.error);
+        request.onerror = () => resolve(null);
       });
     }
 
     function dbGetAllActivities() {
-      return new Promise((resolve, reject) => {
-        if (!dbInstance) { resolve([]); return; }
-        const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readonly');
-        const store = tx.objectStore(STORE_ACTIVITIES);
-        const req = store.getAll();
-        req.onsuccess = () => {
-          const items = req.result || [];
-          items.sort((a, b) => b.date.localeCompare(a.date));
-          allActivitiesCache = items;
-          resolve(items);
-        };
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        const localItems = readActivitiesFromLocalStorage();
+        if (!dbInstance) {
+          localItems.sort((a, b) => b.date.localeCompare(a.date));
+          allActivitiesCache = localItems;
+          resolve(localItems);
+          return;
+        }
+        try {
+          const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readonly');
+          const store = tx.objectStore(STORE_ACTIVITIES);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const dbItems = req.result || [];
+            const mergedMap = new Map();
+            localItems.forEach(item => mergedMap.set(item.id, item));
+            dbItems.forEach(item => mergedMap.set(item.id, item));
+            const items = Array.from(mergedMap.values());
+            items.sort((a, b) => b.date.localeCompare(a.date));
+            allActivitiesCache = items;
+            syncActivitiesToLocalStorage(items);
+            resolve(items);
+          };
+          req.onerror = () => {
+            localItems.sort((a, b) => b.date.localeCompare(a.date));
+            allActivitiesCache = localItems;
+            resolve(localItems);
+          };
+        } catch {
+          localItems.sort((a, b) => b.date.localeCompare(a.date));
+          allActivitiesCache = localItems;
+          resolve(localItems);
+        }
       });
     }
 
     function dbSaveActivity(activity) {
-      return new Promise((resolve, reject) => {
-        const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readwrite');
-        const store = tx.objectStore(STORE_ACTIVITIES);
-        const req = store.put(activity);
-        req.onsuccess = () => resolve(true);
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        const idx = allActivitiesCache.findIndex(a => a.id === activity.id);
+        if (idx >= 0) allActivitiesCache[idx] = activity;
+        else allActivitiesCache.unshift(activity);
+        allActivitiesCache.sort((a, b) => b.date.localeCompare(a.date));
+        syncActivitiesToLocalStorage(allActivitiesCache);
+
+        if (!dbInstance) {
+          resolve(true);
+          return;
+        }
+        try {
+          const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readwrite');
+          const store = tx.objectStore(STORE_ACTIVITIES);
+          store.put(activity);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(true);
+        } catch {
+          resolve(true);
+        }
       });
     }
 
     function dbDeleteActivity(id) {
-      return new Promise((resolve, reject) => {
-        const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readwrite');
-        const store = tx.objectStore(STORE_ACTIVITIES);
-        const req = store.delete(id);
-        req.onsuccess = () => resolve(true);
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        allActivitiesCache = allActivitiesCache.filter(a => a.id !== id);
+        syncActivitiesToLocalStorage(allActivitiesCache);
+
+        if (!dbInstance) {
+          resolve(true);
+          return;
+        }
+        try {
+          const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readwrite');
+          const store = tx.objectStore(STORE_ACTIVITIES);
+          store.delete(id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(true);
+        } catch {
+          resolve(true);
+        }
       });
     }
 
     function dbClearAll() {
-      return new Promise((resolve, reject) => {
-        const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readwrite');
-        const store = tx.objectStore(STORE_ACTIVITIES);
-        const req = store.clear();
-        req.onsuccess = () => resolve(true);
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        allActivitiesCache = [];
+        localStorage.removeItem(STORAGE_ACTIVITIES_BACKUP_KEY);
+        localStorage.removeItem(STORAGE_MANUAL_EDITS_KEY);
+        if (!dbInstance) {
+          resolve(true);
+          return;
+        }
+        try {
+          const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readwrite');
+          const store = tx.objectStore(STORE_ACTIVITIES);
+          store.clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(true);
+        } catch {
+          resolve(true);
+        }
       });
+    }
+
+    function getCachedAIReport(ym) {
+      try {
+        const raw = localStorage.getItem(STORAGE_AI_CACHE_KEY);
+        if (!raw) return null;
+        const map = JSON.parse(raw);
+        return map[ym] || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveCachedAIReport(ym, signature, data) {
+      try {
+        const raw = localStorage.getItem(STORAGE_AI_CACHE_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        map[ym] = { signature, data, updatedAt: Date.now() };
+        localStorage.setItem(STORAGE_AI_CACHE_KEY, JSON.stringify(map));
+      } catch {}
+    }
+
+    function invalidateCachedAIReport(ym) {
+      try {
+        const raw = localStorage.getItem(STORAGE_AI_CACHE_KEY);
+        if (!raw) return;
+        const map = JSON.parse(raw);
+        delete map[ym];
+        localStorage.setItem(STORAGE_AI_CACHE_KEY, JSON.stringify(map));
+      } catch {}
+    }
+
+    function computeLogsSignature(logs) {
+      return logs.map(l => `${l.id}:${l.date}:${l.category}:${l.description}:${l.issue || ''}:${l.solution || ''}`).join('|');
     }
 
     function showToast(message, type = 'success') {
@@ -1032,13 +1160,13 @@
     }
 
     function formatMonthYearIndo(ymStr) {
-      if (!ymStr) return 'November 2026';
+      if (!ymStr) return 'Desember 2026';
       const [y, m] = ymStr.split('-').map(Number);
       return `${MONTHS_ID[m - 1]} ${y}`;
     }
 
     function getNextMonthYearIndo(ymStr) {
-      if (!ymStr) return 'Desember 2026';
+      if (!ymStr) return 'Januari 2027';
       let [y, m] = ymStr.split('-').map(Number);
       m += 1;
       if (m > 12) { m = 1; y += 1; }
@@ -1051,7 +1179,7 @@
       return `${city}, ${lastDay} ${MONTHS_ID[m - 1]} ${y}`;
     }
 
-    function switchTab(tabName) {
+    async function switchTab(tabName) {
       const tabs = ['catat', 'log', 'rekap', 'pengaturan'];
       tabs.forEach(t => {
         const section = document.getElementById(`tab-${t}`);
@@ -1067,10 +1195,151 @@
         }
       });
 
-      if (tabName === 'log') renderLogList();
-      else if (tabName === 'rekap') generateStandardReport(false);
-      else if (tabName === 'pengaturan') loadProfileToSettingsForm();
+      if (tabName === 'log') {
+        renderLogList();
+      } else if (tabName === 'rekap') {
+        await refreshReportWithAutoAI();
+      } else if (tabName === 'pengaturan') {
+        loadProfileToSettingsForm();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function handleReportMonthChange() {
+      const ym = document.getElementById('report-month').value;
+      if (ym) {
+        localStorage.setItem(STORAGE_LAST_MONTH_KEY, ym);
+        document.getElementById('filter-month').value = ym;
+        updateHeaderAndDashboardProfile();
+      }
+      await refreshReportWithAutoAI();
+    }
+
+    function saveCurrentReportEdits() {
+      const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
+      try {
+        const raw = localStorage.getItem(STORAGE_MANUAL_EDITS_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        map[ym] = {
+          periodUpper: document.getElementById('doc-period-upper').innerText,
+          periodTitle: document.getElementById('doc-period-title').innerText,
+          execSummary: document.getElementById('doc-executive-summary').innerHTML,
+          cat1: document.getElementById('doc-cat-1').innerHTML,
+          cat2: document.getElementById('doc-cat-2').innerHTML,
+          cat3: document.getElementById('doc-cat-3').innerHTML,
+          cat4: document.getElementById('doc-cat-4').innerHTML,
+          cat5: document.getElementById('doc-cat-5').innerHTML,
+          issues: document.getElementById('doc-issues-container').innerHTML,
+          nextPeriodUpper: document.getElementById('doc-next-period-upper').innerText,
+          nextPlans: document.getElementById('doc-next-plans').innerHTML,
+          closing: document.getElementById('doc-closing').innerHTML,
+          signPlaceDate: document.getElementById('doc-sign-place-date').innerText,
+          signRole: document.getElementById('doc-sign-role').innerText,
+          signName: document.getElementById('doc-sign-name').innerText,
+          savedAt: Date.now()
+        };
+        localStorage.setItem(STORAGE_MANUAL_EDITS_KEY, JSON.stringify(map));
+        localStorage.setItem(STORAGE_LAST_MONTH_KEY, ym);
+        syncActivitiesToLocalStorage(allActivitiesCache);
+        showToast(`Laporan ${formatMonthYearIndo(ym)} berhasil disimpan permanen ke perangkat!`);
+      } catch {
+        showToast('Gagal menyimpan perubahan laporan.', 'error');
+      }
+    }
+
+    function loadManualReportEdits(ym) {
+      try {
+        const raw = localStorage.getItem(STORAGE_MANUAL_EDITS_KEY);
+        if (!raw) return false;
+        const map = JSON.parse(raw);
+        const saved = map[ym];
+        if (!saved) return false;
+
+        document.getElementById('doc-period-upper').innerText = saved.periodUpper;
+        document.getElementById('doc-period-title').innerText = saved.periodTitle;
+        document.getElementById('doc-executive-summary').innerHTML = saved.execSummary;
+        document.getElementById('doc-cat-1').innerHTML = saved.cat1;
+        document.getElementById('doc-cat-2').innerHTML = saved.cat2;
+        document.getElementById('doc-cat-3').innerHTML = saved.cat3;
+        document.getElementById('doc-cat-4').innerHTML = saved.cat4;
+        document.getElementById('doc-cat-5').innerHTML = saved.cat5;
+        document.getElementById('doc-issues-container').innerHTML = saved.issues;
+        document.getElementById('doc-next-period-upper').innerText = saved.nextPeriodUpper;
+        document.getElementById('doc-next-plans').innerHTML = saved.nextPlans;
+        document.getElementById('doc-closing').innerHTML = saved.closing;
+        document.getElementById('doc-sign-place-date').innerText = saved.signPlaceDate;
+        document.getElementById('doc-sign-role').innerText = saved.signRole;
+        document.getElementById('doc-sign-name').innerText = saved.signName;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function clearManualReportEdits(ym) {
+      try {
+        const raw = localStorage.getItem(STORAGE_MANUAL_EDITS_KEY);
+        if (!raw) return;
+        const map = JSON.parse(raw);
+        delete map[ym];
+        localStorage.setItem(STORAGE_MANUAL_EDITS_KEY, JSON.stringify(map));
+      } catch {}
+    }
+
+    function exitApplication() {
+      showConfirm(
+        'Simpan & Keluar Aplikasi?',
+        'Seluruh kegiatan dan perubahan laporan Anda akan disimpan dengan aman ke perangkat sebelum keluar.',
+        () => {
+          syncActivitiesToLocalStorage(allActivitiesCache);
+          const activeReportMonth = document.getElementById('report-month')?.value;
+          if (activeReportMonth) {
+            localStorage.setItem(STORAGE_LAST_MONTH_KEY, activeReportMonth);
+          }
+          showToast('Data tersimpan aman! Menutup aplikasi...', 'success');
+          setTimeout(() => {
+            window.close();
+            document.body.innerHTML = `
+              <div class="min-h-screen bg-emerald-950 text-white flex flex-col items-center justify-center p-6 text-center font-sans">
+                <div class="w-16 h-16 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <h1 class="text-xl font-bold mb-2">Data Tersimpan Aman</h1>
+                <p class="text-sm text-emerald-100/80 max-w-xs mb-6 leading-relaxed">
+                  Seluruh kegiatan harian dan rekap laporan Anda telah tersimpan permanen di perangkat. Anda dapat menutup tab/aplikasi ini sekarang.
+                </p>
+                <button type="button" onclick="window.location.reload()" class="px-5 py-3 rounded-2xl bg-amber-500 text-emerald-950 font-bold text-sm shadow-lg">
+                  Buka Kembali Aplikasi
+                </button>
+              </div>
+            `;
+          }, 500);
+        }
+      );
+    }
+
+    async function refreshReportWithAutoAI() {
+      const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
+      const logs = allActivitiesCache
+        .filter(item => item.date.startsWith(ym))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      generateSmartReport(false);
+
+      if (loadManualReportEdits(ym)) {
+        return;
+      }
+
+      if (logs.length === 0) return;
+
+      const sig = computeLogsSignature(logs);
+      const cached = getCachedAIReport(ym);
+      if (cached && cached.signature === sig && cached.data) {
+        applyAINarrativeToDocument(cached.data);
+        return;
+      }
+
+      await generateReportWithAI(false);
     }
 
     function getProfile() {
@@ -1090,9 +1359,10 @@
       const todayISO = new Date().toISOString().split('T')[0];
       document.getElementById('greeting-date').textContent = `Hari ini, ${formatIndonesianDate(todayISO)}`;
 
-      const activeMonth = document.getElementById('report-month')?.value || '2026-11';
+      const activeMonth = document.getElementById('report-month')?.value || todayISO.slice(0, 7);
       const monthCount = allActivitiesCache.filter(a => a.date.startsWith(activeMonth)).length;
       document.getElementById('stat-month-count').textContent = monthCount;
+      document.getElementById('stat-month-label').textContent = `Log ${formatMonthYearIndo(activeMonth)}`;
     }
 
     function renderKopSuratHTML() {
@@ -1143,7 +1413,7 @@
       };
       localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(updated));
       updateHeaderAndDashboardProfile();
-      generateStandardReport(false);
+      generateSmartReport(false);
       showToast('Identitas pelapor berhasil disimpan!');
     }
 
@@ -1154,7 +1424,7 @@
         const compressed = await compressImageFile(file, 1400, 0.85);
         localStorage.setItem(STORAGE_KOP_KEY, compressed);
         document.getElementById('settings-kop-preview').innerHTML = renderKopSuratHTML();
-        generateStandardReport(false);
+        generateSmartReport(false);
         showToast('Gambar Kop Surat resmi berhasil diperbarui!');
       } catch (err) {
         showToast('Gagal memproses gambar Kop Surat.', 'error');
@@ -1165,7 +1435,7 @@
     function resetKopToDefault() {
       localStorage.removeItem(STORAGE_KOP_KEY);
       document.getElementById('settings-kop-preview').innerHTML = renderKopSuratHTML();
-      generateStandardReport(false);
+      generateSmartReport(false);
       showToast('Kop Surat dikembalikan ke format standar.', 'info');
     }
 
@@ -1298,6 +1568,7 @@ Tugas Anda:
 
       const submitBtn = document.getElementById('save-activity-btn');
       const originalBtnHTML = submitBtn.innerHTML;
+      const ym = date.substring(0, 7);
 
       if (editId && !document.getElementById('input-reanalyze-ai').checked) {
         const category = document.getElementById('input-category').value || '1';
@@ -1307,18 +1578,20 @@ Tugas Anda:
           photo: currentUploadedPhotoBase64
         };
         await dbSaveActivity(activityObj);
+        invalidateCachedAIReport(ym);
+        clearManualReportEdits(ym);
+        localStorage.setItem(STORAGE_LAST_MONTH_KEY, ym);
         await dbGetAllActivities();
-        const ym = date.substring(0, 7);
         document.getElementById('filter-month').value = ym;
         document.getElementById('report-month').value = ym;
         resetActivityForm();
         updateHeaderAndDashboardProfile();
-        showToast('Perubahan catatan berhasil disimpan!');
+        showToast('Perubahan catatan tersimpan permanen & rekap bulan diperbarui!');
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin text-amber-300"></i><span>Menganalisis bidang &amp; solusi...</span>`;
+      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin text-amber-300"></i><span>Menyimpan &amp; Menganalisis AI...</span>`;
       lucide.createIcons();
 
       try {
@@ -1357,8 +1630,11 @@ Tugas Anda:
           await dbSaveActivity(activityObj);
         }
 
+        invalidateCachedAIReport(ym);
+        clearManualReportEdits(ym);
+        localStorage.setItem(STORAGE_LAST_MONTH_KEY, ym);
         await dbGetAllActivities();
-        const ym = date.substring(0, 7);
+
         document.getElementById('filter-month').value = ym;
         document.getElementById('report-month').value = ym;
 
@@ -1366,7 +1642,7 @@ Tugas Anda:
         updateHeaderAndDashboardProfile();
 
         const bidangSummary = [...new Set(items.map(i => `Bidang ${i.category}`))].join(', ');
-        showToast(`Tersimpan ke ${bidangSummary}${finalSolution ? ' + Solusi otomatis!' : '!'}`);
+        showToast(`Tersimpan permanen ke ${bidangSummary}${finalSolution ? ' + Solusi otomatis!' : '!'}`);
       } catch (err) {
         showToast('Terjadi kesalahan saat menyimpan.', 'error');
       } finally {
@@ -1425,10 +1701,16 @@ Tugas Anda:
     }
 
     function deleteActivityById(id) {
+      const item = allActivitiesCache.find(a => a.id === id);
       showConfirm(
         'Hapus Catatan Kegiatan?',
         'Catatan kegiatan beserta foto dokumentasi ini akan dihapus permanen.',
         async () => {
+          if (item?.date) {
+            const delYM = item.date.substring(0, 7);
+            invalidateCachedAIReport(delYM);
+            clearManualReportEdits(delYM);
+          }
           await dbDeleteActivity(id);
           await dbGetAllActivities();
           renderLogList();
@@ -1442,6 +1724,12 @@ Tugas Anda:
       const container = document.getElementById('log-list-container');
       const filterMonth = document.getElementById('filter-month').value;
       const filterCat = document.getElementById('filter-category').value;
+
+      if (filterMonth) {
+        localStorage.setItem(STORAGE_LAST_MONTH_KEY, filterMonth);
+        document.getElementById('report-month').value = filterMonth;
+        updateHeaderAndDashboardProfile();
+      }
 
       const filtered = allActivitiesCache.filter(item => {
         const matchMonth = !filterMonth || item.date.startsWith(filterMonth);
@@ -1484,10 +1772,10 @@ Tugas Anda:
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button onclick="startEditActivity('${item.id}')" title="Edit" class="p-2 rounded-xl text-slate-500 hover:text-emerald-800 hover:bg-emerald-50 transition">
+                <button type="button" onclick="startEditActivity('${item.id}')" title="Edit" class="p-2 rounded-xl text-slate-500 hover:text-emerald-800 hover:bg-emerald-50 transition">
                   <i data-lucide="pencil" class="w-4 h-4"></i>
                 </button>
-                <button onclick="deleteActivityById('${item.id}')" title="Hapus" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+                <button type="button" onclick="deleteActivityById('${item.id}')" title="Hapus" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -1519,12 +1807,101 @@ Tugas Anda:
       return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    function generateStandardReport(notify = false) {
+    function buildDynamicNarrativeFromLogs(logs, profile, periodTitle, nextPeriodTitle) {
+      if (!logs || logs.length === 0) {
+        return {
+          execSummary: `Laporan kegiatan bulanan ini disusun sebagai bentuk akuntabilitas pelaksanaan tugas manajerial dan akademik di ${profile.unit} selama bulan ${periodTitle}. Belum terdapat catatan kegiatan yang diinput pada periode ini.`,
+          nextPlans: [
+            `Penyusunan dan pengawalan program kerja prioritas di lingkungan ${profile.unit} untuk periode ${nextPeriodTitle}.`,
+            `Penguatan koordinasi manajerial, akademik, administrasi, dan pelayanan kemahasiswaan secara berkala.`
+          ]
+        };
+      }
+
+      const activeCatNames = [];
+      ['1', '2', '3', '4', '5'].forEach(catId => {
+        if (logs.some(l => l.category === catId)) {
+          activeCatNames.push(CATEGORIES[catId].replace(/^Bidang\s+/i, '').toLowerCase());
+        }
+      });
+
+      const highlights = logs.slice(0, 4).map(l => {
+        let clean = l.description.trim().replace(/\.$/, '');
+        return clean.charAt(0).toLowerCase() + clean.slice(1);
+      });
+
+      const bidangPhrase = activeCatNames.length > 0
+        ? `yang mencakup ${activeCatNames.join(', ')}`
+        : 'pada seluruh lini manajerial dan akademik';
+
+      const highlightPhrase = highlights.length > 0
+        ? ` Adapun capaian dan pelaksanaan kegiatan utama meliputi upaya ${highlights.join('; ')}.`
+        : '';
+
+      const execSummary = `Laporan kegiatan bulanan ini disusun sebagai bentuk pertanggungjawaban dan akuntabilitas pelaksanaan tugas pimpinan di ${profile.unit} selama periode ${periodTitle} (${logs.length} agenda tercatat), ${bidangPhrase}.${highlightPhrase}`;
+
+      const nextPlans = [];
+      const itemsWithIssues = logs.filter(l => l.issue && l.issue.trim() !== '');
+      if (itemsWithIssues.length > 0) {
+        const issueTopics = itemsWithIssues
+          .slice(0, 2)
+          .map(it => it.issue.trim().replace(/\.$/, '').toLowerCase())
+          .join(' serta ');
+        nextPlans.push(`Evaluasi dan pemantauan berkelanjutan atas implementasi solusi terhadap dinamika ${issueTopics} pada periode ${nextPeriodTitle}.`);
+      }
+
+      const recentLogs = [...logs].reverse().slice(0, 2);
+      recentLogs.forEach(rl => {
+        const cleanDesc = rl.description.trim().replace(/\.$/, '');
+        const lowerFirst = cleanDesc.charAt(0).toLowerCase() + cleanDesc.slice(1);
+        nextPlans.push(`Tindak lanjut, pengawalan, dan finalisasi pelaksanaan terkait ${lowerFirst} pada bulan ${nextPeriodTitle}.`);
+      });
+
+      if (nextPlans.length < 3) {
+        nextPlans.push(`Konsolidasi laporan kinerja dan penyelarasan program kerja pimpinan bersama jajaran pengelola ${profile.unit} di bulan ${nextPeriodTitle}.`);
+      }
+
+      return { execSummary, nextPlans };
+    }
+
+    function applyAINarrativeToDocument(parsed) {
+      if (!parsed) return;
+      if (parsed.ringkasanEksekutif) {
+        document.getElementById('doc-executive-summary').textContent = parsed.ringkasanEksekutif;
+      }
+
+      const mapList = (elId, arr) => {
+        const el = document.getElementById(elId);
+        if (arr && arr.length > 0) {
+          el.innerHTML = arr.map(txt => `<li>${escapeHTML(txt)}</li>`).join('');
+        }
+      };
+      mapList('doc-cat-1', parsed.bidang1);
+      mapList('doc-cat-2', parsed.bidang2);
+      mapList('doc-cat-3', parsed.bidang3);
+      mapList('doc-cat-4', parsed.bidang4);
+      mapList('doc-cat-5', parsed.bidang5);
+
+      if (parsed.kendalaSolusi?.length > 0) {
+        document.getElementById('doc-issues-container').innerHTML = parsed.kendalaSolusi.map((ks, idx) => `
+          <div class="mb-2">
+            <div>${idx + 1}. <strong>Kendala ${idx + 1}:</strong> ${escapeHTML(ks.kendala)}</div>
+            <div class="pl-4">• <strong>Solusi:</strong> ${escapeHTML(ks.solusi)}</div>
+          </div>
+        `).join('');
+      }
+      if (parsed.rencanaTindakLanjut?.length > 0) {
+        document.getElementById('doc-next-plans').innerHTML = parsed.rencanaTindakLanjut.map(rtl => `<p>${escapeHTML(rtl)}</p>`).join('');
+      }
+    }
+
+    function generateSmartReport(notify = false) {
       const profile = getProfile();
-      const ym = document.getElementById('report-month').value || '2026-11';
+      const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
       const periodTitle = formatMonthYearIndo(ym);
       const periodUpper = periodTitle.toUpperCase();
-      const nextPeriodUpper = getNextMonthYearIndo(ym).toUpperCase();
+      const nextPeriodTitle = getNextMonthYearIndo(ym);
+      const nextPeriodUpper = nextPeriodTitle.toUpperCase();
 
       document.getElementById('doc-kop-container').innerHTML = renderKopSuratHTML();
       document.getElementById('doc-unit-title').textContent = profile.unit.toUpperCase();
@@ -1538,8 +1915,8 @@ Tugas Anda:
         .filter(item => item.date.startsWith(ym))
         .sort((a, b) => a.date.localeCompare(b.date));
 
-      document.getElementById('doc-executive-summary').textContent =
-        `Laporan kegiatan bulanan ini disusun sebagai bentuk akuntabilitas pelaksanaan tugas manajerial dan akademik di ${profile.unit} selama bulan ${periodTitle}. Fokus kegiatan meliputi legalitas dan administrasi pengajaran serta kemahasiswaan, pengelolaan anggaran dan penjadwalan perkuliahan, tindak lanjut hasil rapat evaluasi serta aspirasi mahasantri, penanganan dinamika akademik dan kemahasiswaan, hingga koordinasi rencana dauroh dan pelaporan kepada yayasan.`;
+      const dynamicNarrative = buildDynamicNarrativeFromLogs(logs, profile, periodTitle, nextPeriodTitle);
+      document.getElementById('doc-executive-summary').textContent = dynamicNarrative.execSummary;
 
       ['1', '2', '3', '4', '5'].forEach(catId => {
         const ul = document.getElementById(`doc-cat-${catId}`);
@@ -1556,8 +1933,8 @@ Tugas Anda:
       if (itemsWithIssues.length === 0) {
         issuesContainer.innerHTML = `
           <div>
-            <div>1. <strong>Kendala 1:</strong> Dinamika penyesuaian jadwal perkuliahan serta sinkronisasi administrasi akademik dan kemahasiswaan di lapangan.</div>
-            <div class="pl-4">• <strong>Solusi:</strong> Melakukan komunikasi dan koordinasi intensif bersama jajaran pimpinan, dosen pengampu, serta pengurus asrama.</div>
+            <div>1. <strong>Kendala 1:</strong> Tidak ditemukan kendala signifikan yang menghambat pelaksanaan program kerja selama periode ${periodTitle}.</div>
+            <div class="pl-4">• <strong>Solusi:</strong> Mempertahankan koordinasi rutin antarbidang dan pemantauan berkala guna menjaga kelancaran operasional.</div>
           </div>
         `;
       } else {
@@ -1570,11 +1947,9 @@ Tugas Anda:
       }
 
       document.getElementById('doc-next-period-upper').textContent = nextPeriodUpper;
-      document.getElementById('doc-next-plans').innerHTML = `
-        <p>Penyelesaian administrasi legalitas pengajar, SK mengajar dosen, serta distribusi kelengkapan akademik mahasiswa.</p>
-        <p>Pelaksanaan dan pengawalan rangkaian agenda akademik maupun dauroh yang telah dijadwalkan pada bulan ${getNextMonthYearIndo(ym)}.</p>
-        <p>Pemantauan lanjutan terkait pendataan mahasiswa, kondisi kesehatan/kehadiran perkuliahan, serta evaluasi kebutuhan akademik dan asrama.</p>
-      `;
+      document.getElementById('doc-next-plans').innerHTML = dynamicNarrative.nextPlans
+        .map(p => `<p>${escapeHTML(p)}</p>`)
+        .join('');
 
       document.getElementById('doc-closing').textContent =
         `Demikian laporan kegiatan bulanan ini disusun dengan sebenarnya sebagai bentuk pertanggungjawaban pelaksanaan tugas serta bahan pertimbangan bagi pengurus Yayasan As-Sunnah Makassar dalam proses pencairan hak dan upah bulanan periode ${periodTitle}.`;
@@ -1601,11 +1976,14 @@ Tugas Anda:
         attGrid.innerHTML = '';
       }
 
-      if (notify) showToast(`Rekap laporan periode ${periodTitle} berhasil disusun!`);
+      if (notify) {
+        clearManualReportEdits(ym);
+        showToast(`Rekap dinamis periode ${periodTitle} berhasil disusun!`);
+      }
     }
 
-    async function generateReportWithAI() {
-      const ym = document.getElementById('report-month').value || '2026-11';
+    async function generateReportWithAI(manualTrigger = true) {
+      const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
       const periodTitle = formatMonthYearIndo(ym);
       const nextPeriodTitle = getNextMonthYearIndo(ym);
       const profile = getProfile();
@@ -1615,11 +1993,12 @@ Tugas Anda:
         .sort((a, b) => a.date.localeCompare(b.date));
 
       if (logs.length === 0) {
-        showToast(`Belum ada log harian di bulan ${periodTitle} untuk dirangkum AI.`, 'error');
+        if (manualTrigger) showToast(`Belum ada log harian di bulan ${periodTitle} untuk dirangkum AI.`, 'error');
         return;
       }
 
-      generateStandardReport(false);
+      if (manualTrigger) clearManualReportEdits(ym);
+      generateSmartReport(false);
       const btn = document.getElementById('btn-ai-compose');
       const originalHTML = btn.innerHTML;
       btn.disabled = true;
@@ -1633,9 +2012,21 @@ Tugas Anda:
           (l.solution ? ` | Solusi: ${l.solution}` : '')
         ).join('\n');
 
+        const systemInstruction = `Anda adalah sekretaris eksekutif dan penyusun laporan resmi pimpinan perguruan tinggi Islam (${profile.unit}).
+Tugas Anda adalah meregenerate seluruh bagian laporan bulanan secara DINAMIS dan SPESIFIK berdasarkan daftar kegiatan harian bulan ${periodTitle} yang diberikan pengguna (JANGAN pernah menyalin contoh bulan lain yang tidak ada dalam daftar log):
+1. "ringkasanEksekutif": 1 paragraf formal dan padat yang merangkum keseluruhan fokus kegiatan nyata pada bulan ${periodTitle} berdasarkan log di bawah.
+2. "bidang1" s.d. "bidang5": Kelompokkan butir-butir kegiatan secara baku ke 5 bidang resmi:
+   - bidang1: Bidang Manajerial, Kelembagaan, dan Kebijakan
+   - bidang2: Bidang Akademik, Kurikulum & Dosen
+   - bidang3: Bidang Keuangan, Tata Tertib & Administrasi
+   - bidang4: Bidang Kemahasiswaan & Pelayanan Akademik
+   - bidang5: Bidang Sarana, Prasarana & Atribut
+3. "kendalaSolusi": Rangkum kendala nyata yang tercatat beserta solusi manajerialnya.
+4. "rencanaTindakLanjut": Susun 3 sampai 4 poin rencana tindak lanjut konkret untuk bulan depan (${nextPeriodTitle}) yang merupakan kelanjutan langsung dari kegiatan dan kendala pada bulan ${periodTitle}.`;
+
         const payload = {
-          contents: [{ parts: [{ text: `Susun rekap laporan bulanan periode ${periodTitle} untuk ${profile.unit} berdasarkan log berikut:\n\n${logSummaryText}` }] }],
-          systemInstruction: { parts: [{ text: `Susun ulang catatan kegiatan harian pimpinan menjadi bahasa laporan resmi perguruan tinggi dalam Bahasa Indonesia. Kelompokkan HANYA ke 5 bidang: bidang1 (Manajerial), bidang2 (Akademik), bidang3 (Keuangan & Adm), bidang4 (Kemahasiswaan), bidang5 (Sarpras & Atribut).` }] },
+          contents: [{ parts: [{ text: `Regenerate laporan bulanan periode ${periodTitle} untuk ${profile.unit} (tindak lanjut untuk ${nextPeriodTitle}) berdasarkan data log aktual berikut:\n\n${logSummaryText}` }] }],
+          systemInstruction: { parts: [{ text: systemInstruction }] },
           generationConfig: {
             responseMimeType: "application/json",
             responseSchema: {
@@ -1669,32 +2060,13 @@ Tugas Anda:
         const data = await res.json();
         const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text);
 
-        document.getElementById('doc-executive-summary').textContent = parsed.ringkasanEksekutif;
-        const mapList = (elId, arr) => {
-          const el = document.getElementById(elId);
-          if (arr && arr.length > 0) el.innerHTML = arr.map(txt => `<li>${escapeHTML(txt)}</li>`).join('');
-        };
-        mapList('doc-cat-1', parsed.bidang1);
-        mapList('doc-cat-2', parsed.bidang2);
-        mapList('doc-cat-3', parsed.bidang3);
-        mapList('doc-cat-4', parsed.bidang4);
-        mapList('doc-cat-5', parsed.bidang5);
+        applyAINarrativeToDocument(parsed);
+        saveCachedAIReport(ym, computeLogsSignature(logs), parsed);
 
-        if (parsed.kendalaSolusi?.length > 0) {
-          document.getElementById('doc-issues-container').innerHTML = parsed.kendalaSolusi.map((ks, idx) => `
-            <div class="mb-2">
-              <div>${idx + 1}. <strong>Kendala ${idx + 1}:</strong> ${escapeHTML(ks.kendala)}</div>
-              <div class="pl-4">• <strong>Solusi:</strong> ${escapeHTML(ks.solusi)}</div>
-            </div>
-          `).join('');
-        }
-        if (parsed.rencanaTindakLanjut?.length > 0) {
-          document.getElementById('doc-next-plans').innerHTML = parsed.rencanaTindakLanjut.map(rtl => `<p>${escapeHTML(rtl)}</p>`).join('');
-        }
-        showToast('Laporan bulanan berhasil disusun rapi oleh AI!');
+        if (manualTrigger) showToast(`Pengantar, rincian, & tindak lanjut ${periodTitle} berhasil diregenerate AI!`);
       } catch (err) {
-        showToast('Menampilkan rekap otomatis standar.', 'info');
-        generateStandardReport(false);
+        if (manualTrigger) showToast('Mode offline: Pengantar & tindak lanjut disusun dinamis dari log terbaru.', 'info');
+        generateSmartReport(false);
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalHTML;
@@ -1708,7 +2080,7 @@ Tugas Anda:
     }
 
     function exportToWordDoc() {
-      const ym = document.getElementById('report-month').value || '2026-11';
+      const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
       const periodTitle = formatMonthYearIndo(ym);
       const kopBase64 = localStorage.getItem(STORAGE_KOP_KEY);
 
@@ -1736,6 +2108,43 @@ Tugas Anda:
       const signRole = document.getElementById('doc-sign-role').innerText;
       const signName = document.getElementById('doc-sign-name').innerText;
 
+      const logsWithPhoto = allActivitiesCache
+        .filter(item => item.date.startsWith(ym) && item.photo)
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      let attachmentsWordHTML = '';
+      if (logsWithPhoto.length > 0) {
+        const rows = [];
+        for (let i = 0; i < logsWithPhoto.length; i += 2) {
+          const item1 = logsWithPhoto[i];
+          const item2 = logsWithPhoto[i + 1];
+          rows.push(`
+            <tr>
+              <td style="width:50%; border:1pt solid #000; padding:6pt; vertical-align:top; text-align:center;">
+                <img src="${item1.photo}" width="220" style="max-width:220px; height:auto;" /><br/>
+                <div style="font-size:9.5pt; font-weight:bold; margin-top:4pt;">Dokumentasi ${i + 1} (${formatIndonesianDate(item1.date)})</div>
+                <div style="font-size:9pt; text-align:left;">${escapeHTML(item1.description)}</div>
+              </td>
+              ${item2 ? `
+                <td style="width:50%; border:1pt solid #000; padding:6pt; vertical-align:top; text-align:center;">
+                  <img src="${item2.photo}" width="220" style="max-width:220px; height:auto;" /><br/>
+                  <div style="font-size:9.5pt; font-weight:bold; margin-top:4pt;">Dokumentasi ${i + 2} (${formatIndonesianDate(item2.date)})</div>
+                  <div style="font-size:9pt; text-align:left;">${escapeHTML(item2.description)}</div>
+                </td>
+              ` : `<td style="width:50%;"></td>`}
+            </tr>
+          `);
+        }
+        attachmentsWordHTML = `
+          <br clear="all" style="page-break-before:always" />
+          <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:10pt;">
+            LAMPIRAN DOKUMENTASI KEGIATAN<br/>
+            <span style="font-size:10.5pt; font-weight:normal;">PERIODE: ${periodUpper}</span>
+          </div>
+          <table style="width:100%; border-collapse:collapse;">${rows.join('')}</table>
+        `;
+      }
+
       const wordDocumentContent = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
         <head><meta charset='utf-8'><title>Laporan Kegiatan Bulanan - ${periodTitle}</title>
@@ -1761,6 +2170,7 @@ Tugas Anda:
           <div class="section-title">E. RENCANA TINDAK LANJUT BULAN DEPAN (${nextPeriodUpper})</div><div>${nextPlansHTML}</div>
           <div class="section-title">F. PENUTUP</div><p>${closingHTML}</p>
           <table style="width:100%; margin-top:20pt; border-collapse:collapse;"><tr><td style="width:52%;"></td><td style="width:48%; vertical-align:top;">${signDate}<br/>${signRole}<br/><br/><br/><br/><span style="font-weight:bold; text-decoration:underline;">${signName}</span></td></tr></table>
+          ${attachmentsWordHTML}
         </body></html>
       `;
 
@@ -1804,6 +2214,7 @@ Tugas Anda:
           if (!Array.isArray(data.activities)) throw new Error('Format JSON tidak valid');
           if (data.profile) localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(data.profile));
           if (data.kopImage) localStorage.setItem(STORAGE_KOP_KEY, data.kopImage);
+          localStorage.removeItem(STORAGE_AI_CACHE_KEY);
           for (const act of data.activities) await dbSaveActivity(act);
           await dbGetAllActivities();
           updateHeaderAndDashboardProfile();
@@ -1819,9 +2230,11 @@ Tugas Anda:
 
     async function restoreSampleDataNovember2026() {
       for (const item of SAMPLE_ACTIVITIES_NOV_2026) await dbSaveActivity(item);
+      invalidateCachedAIReport('2026-11');
       await dbGetAllActivities();
       document.getElementById('filter-month').value = '2026-11';
       document.getElementById('report-month').value = '2026-11';
+      localStorage.setItem(STORAGE_LAST_MONTH_KEY, '2026-11');
       updateHeaderAndDashboardProfile();
       showToast('Contoh data kegiatan November 2026 berhasil dimuat!');
     }
@@ -1831,6 +2244,8 @@ Tugas Anda:
         await dbClearAll();
         localStorage.removeItem(STORAGE_PROFILE_KEY);
         localStorage.removeItem(STORAGE_KOP_KEY);
+        localStorage.removeItem(STORAGE_AI_CACHE_KEY);
+        localStorage.removeItem(STORAGE_LAST_MONTH_KEY);
         await dbGetAllActivities();
         updateHeaderAndDashboardProfile();
         loadProfileToSettingsForm();
@@ -1843,9 +2258,8 @@ Tugas Anda:
       await setupAndroidPWAWithLogo();
 
       const todayISO = new Date().toISOString().split('T')[0];
+      const currentYM = todayISO.slice(0, 7);
       document.getElementById('input-date').value = todayISO;
-      document.getElementById('filter-month').value = '2026-11';
-      document.getElementById('report-month').value = '2026-11';
 
       await initDB();
       const existing = await dbGetAllActivities();
@@ -1856,8 +2270,18 @@ Tugas Anda:
         await dbGetAllActivities();
       }
 
+      const savedLastYM = localStorage.getItem(STORAGE_LAST_MONTH_KEY);
+      const hasSavedMonthData = savedLastYM && allActivitiesCache.some(a => a.date.startsWith(savedLastYM));
+      const latestYM = hasSavedMonthData
+        ? savedLastYM
+        : (allActivitiesCache.length > 0 ? allActivitiesCache[0].date.slice(0, 7) : currentYM);
+
+      document.getElementById('filter-month').value = latestYM;
+      document.getElementById('report-month').value = latestYM;
+
       updateHeaderAndDashboardProfile();
-      generateStandardReport(false);
+      generateSmartReport(false);
+      loadManualReportEdits(latestYM);
     });
   </script>
 </body>
