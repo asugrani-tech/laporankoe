@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#065f46">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="application-name" content="e-Laporan Ma'had Aly">
+  <meta name="apple-mobile-web-app-title" content="e-Laporan Ma'had Aly">
+  <title>e-Laporan Pimpinan — Ma'had Aly As-Sunnah Makassar</title>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="">
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
+  <link id="dynamic-manifest" rel="manifest" href="">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            formal: ['"Times New Roman"', 'Tinos', 'Georgia', 'serif'],
+          },
+          colors: {
+            emerald: {
+              850: '#044e3b',
+              950: '#022c22',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    .document-paper {
+      font-family: "Times New Roman", Tinos, Georgia, serif;
+      color: #000000;
+      background: #ffffff;
+      line-height: 1.45;
+      font-size: 11.5pt;
+    }
+    .document-paper [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.2s, box-shadow 0.2s;
+      padding: 2px 4px;
+      margin: -2px -4px;
+    }
+    .document-paper [contenteditable="true"]:hover { background-color: #fef3c7; }
+    .document-paper [contenteditable="true"]:focus {
+      background-color: #fffbeb;
+      box-shadow: 0 0 0 2px #d97706;
+    }
+    .doc-list {
+      list-style-type: disc;
+      padding-left: 1.4rem;
+      margin-top: 0.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .doc-list li { margin-bottom: 0.2rem; text-align: justify; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 1.5cm 2cm 2cm 2cm; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #app-shell { max-width: 100% !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      #tab-rekap { display: block !important; padding: 0 !important; margin: 0 !important; }
+      .document-paper {
+        box-shadow: none !important; border: none !important; padding: 0 !important;
+        margin: 0 !important; width: 100% !important; max-width: 100% !important; font-size: 11.5pt !important;
+      }
+      .document-paper [contenteditable="true"] { background-color: transparent !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      .page-break-before { page-break-before: always; break-before: page; }
+      .avoid-break { page-break-inside: avoid; break-inside: avoid; }
+    }
+
+    .tab-content { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <div id="app-shell" class="min-h-screen max-w-2xl mx-auto bg-slate-50 shadow-xl shadow-slate-200/60 flex flex-col relative pb-24">
+    
+    <!-- App Bar -->
+    <header class="no-print sticky top-0 z-30 bg-emerald-800 text-white px-4 pt-3.5 pb-4 rounded-b-3xl shadow-md">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="header-logo-box" class="w-11 h-11 rounded-2xl bg-white p-1 border border-amber-300/60 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+            <svg viewBox="0 0 200 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <path d="M100 10 C106 24 106 36 100 46 C94 36 94 24 100 10 Z" fill="#f59e0b"/>
+              <path d="M72 18 C81 30 85 41 82 52 C74 43 70 32 72 18 Z" fill="#f59e0b"/>
+              <path d="M128 18 C130 32 126 43 118 52 C115 41 119 30 128 18 Z" fill="#f59e0b"/>
+              <path d="M46 38 C59 46 66 55 67 65 C57 60 49 51 46 38 Z" fill="#f59e0b"/>
+              <path d="M154 38 C151 51 143 60 133 65 C134 55 141 46 154 38 Z" fill="#f59e0b"/>
+              <path d="M22 62 H56 V77 H37 V132 C37 168 65 193 100 198 C135 193 163 168 163 132 V77 H144 V62 H178 V132 C178 178 143 209 100 215 C57 209 22 178 22 132 Z" fill="#7c5218"/>
+              <path d="M98 52 C88 64 66 72 66 94 V128 L81 116 V93 C81 84 90 79 98 74 V148 L100 151 L102 148 V74 C110 79 119 84 119 93 V116 L134 128 V94 C134 72 112 64 102 52 L100 49 Z" fill="#5e6b32"/>
+              <path d="M47 94 L94 146 V183 C78 176 74 163 74 147 L62 134 V166 C51 154 47 139 47 122 Z" fill="#5e6b32"/>
+              <path d="M153 94 L106 146 V183 C122 176 126 163 126 147 L138 134 V166 C149 154 153 139 153 122 Z" fill="#5e6b32"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                e-Laporan Pimpinan
+              </span>
+            </div>
+            <h1 class="font-display font-bold text-base sm:text-lg leading-tight mt-0.5">
+              Ma'had Aly As-Sunnah Makassar
+            </h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="openInstallGuideModal()" title="Pasang di Layar Utama Android" class="px-2.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 transition text-emerald-950 font-bold text-xs flex items-center gap-1 shadow-sm">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Pasang App</span>
+          </button>
+          <button onclick="switchTab('pengaturan')" title="Profil &amp; Kop Surat" class="p-2.5 rounded-xl bg-emerald-900/60 hover:bg-emerald-900 active:scale-95 transition border border-emerald-700/50">
+            <i data-lucide="building-2" class="w-5 h-5 text-emerald-100"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Modal Panduan Instalasi Android -->
+    <div id="install-guide-modal" onclick="closeInstallGuideModal()" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+      <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 p-1.5 shrink-0">
+              <img id="install-modal-logo-preview" src="" alt="Ikon Aplikasi" class="w-full h-full object-contain">
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Aplikasi Android (PWA)</span>
+              <h3 class="font-display font-bold text-base text-slate-900 mt-0.5">Pasang Ikon di Layar Utama</h3>
+            </div>
+          </div>
+          <button onclick="closeInstallGuideModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <button type="button" id="btn-trigger-pwa-install" onclick="triggerNativePWAInstall()" class="hidden w-full py-3 px-4 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-xs shadow-md flex items-center justify-center gap-2 transition">
+          <i data-lucide="download" class="w-4 h-4 text-amber-300"></i>
+          <span>Instal Sekarang ke Layar Utama Android</span>
+        </button>
+
+        <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 space-y-2.5 text-xs text-slate-700">
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="chrome" class="w-4 h-4 text-emerald-700"></i>
+            <span>Langkah via Google Chrome di Android:</span>
+          </div>
+          <ol class="list-decimal pl-4 space-y-1.5 leading-relaxed">
+            <li>Buka link <strong>https://asugrani-tech.github.io/elaporan-mahad/</strong> di <strong>Google Chrome</strong> HP Anda.</li>
+            <li>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas layar Chrome.</li>
+            <li>Pilih <strong>"Tambahkan ke Layar utama"</strong> / <strong>"Instal aplikasi"</strong>.</li>
+            <li>Ketuk <strong>Instal / Tambahkan</strong>. Logo Ma'had Aly langsung terpasang di layar depan HP Android Anda.</li>
+          </ol>
+        </div>
+
+        <button type="button" onclick="closeInstallGuideModal()" class="w-full py-2.5 rounded-xl bg-slate-800 text-white font-semibold text-xs">
+          Tutup Panduan
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast & Modals -->
+    <div id="toast-container" class="no-print fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+    <div id="confirm-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+          <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        </div>
+        <h3 id="confirm-title" class="font-display font-bold text-lg text-slate-900">Konfirmasi Tindakan</h3>
+        <p id="confirm-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed">Apakah Anda yakin?</p>
+        <div class="flex items-center justify-end gap-2.5 mt-6">
+          <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+          <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm transition">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="photo-modal" onclick="closePhotoModal()" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm">
+      <div class="relative max-w-xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+        <button onclick="closePhotoModal()" class="self-end mb-3 p-2.5 rounded-full bg-white/15 text-white hover:bg-white/25 transition">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <img id="photo-modal-img" src="" alt="Dokumentasi" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain border border-white/10">
+        <p id="photo-modal-caption" class="text-white/90 text-sm text-center mt-3 bg-white/10 px-4 py-2 rounded-xl"></p>
+      </div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 px-4 pt-4">
+
+      <!-- TAB 1: CATAT KEGIATAN -->
+      <section id="tab-catat" class="tab-content space-y-4">
+        <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 rounded-3xl p-4 text-white shadow-md relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-amber-500/15 blur-xl"></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-emerald-200 font-medium" id="greeting-date">Hari ini</p>
+              <h2 class="font-display font-bold text-lg mt-0.5" id="greeting-name">Dr. Andis Sugrani, M.Si</h2>
+              <p class="text-xs text-emerald-100/80 mt-0.5 line-clamp-1" id="greeting-role">Plt. Ketua Umum / Wakil Ketua Bidang Akademik dan Kurikulum</p>
+            </div>
+            <div class="text-right bg-white/10 backdrop-blur-sm px-3.5 py-2 rounded-2xl border border-white/15 shrink-0">
+              <span class="block text-xl font-display font-extrabold text-amber-300" id="stat-month-count">8</span>
+              <span class="text-[10px] uppercase tracking-wider text-emerald-100">Log Bulan Ini</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-amber-600"></span>
+              <h3 id="form-heading" class="font-display font-bold text-base text-slate-800">Catat Kegiatan Harian</h3>
+            </div>
+            <button type="button" id="cancel-edit-btn" onclick="resetActivityForm()" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-xl hover:bg-rose-100 transition">
+              Batal Edit
+            </button>
+          </div>
+
+          <form id="activity-form" onsubmit="handleSaveActivity(event)" class="space-y-4">
+            <input type="hidden" id="edit-activity-id" value="">
+
+            <div>
+              <label for="input-date" class="block text-xs font-semibold text-slate-700 mb-1.5">Tanggal Kegiatan</label>
+              <input type="date" id="input-date" required class="w-full rounded-2xl border border-slate-300 bg-slate-50/70 px-4 py-3 text-sm font-medium text-slate-800 focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+            </div>
+
+            <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-3 flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-xl bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs text-emerald-950 leading-relaxed">
+                <strong>Otomatisasi AI Aktif:</strong> Cukup tulis uraian kegiatan (boleh gabungan beberapa kegiatan sekaligus) &amp; kendalanya. AI otomatis mengelompokkan ke <strong>5 Bidang Utama</strong> dan merumuskan <strong>Solusi</strong>.
+              </div>
+            </div>
+
+            <div>
+              <label for="input-description" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Uraian Pelaksanaan Kegiatan <span class="text-rose-500">*</span>
+              </label>
+              <textarea id="input-description" rows="4" required placeholder="Tulis satu atau beberapa kegiatan hari ini secara bebas..." class="w-full rounded-2xl border border-slate-300 bg-slate-50/70 p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20 outline-none transition"></textarea>
+            </div>
+
+            <div class="bg-amber-50/60 border border-amber-200/70 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-amber-800">
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600"></i>
+                  <span class="text-xs font-bold">Kendala yang Dihadapi (Opsional)</span>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Solusi Otomatis AI</span>
+              </div>
+              <textarea id="input-issue" rows="2" placeholder="Tuliskan kendala di lapangan (jika ada). AI akan merumuskan solusinya..." class="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-amber-600 outline-none transition"></textarea>
+            </div>
+
+            <div id="edit-advanced-panel" class="hidden bg-slate-100/90 border border-slate-200 rounded-2xl p-3.5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-700"></i>
+                  Hasil Klasifikasi &amp; Solusi (Dapat Disunting)
+                </span>
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 cursor-pointer">
+                  <input type="checkbox" id="input-reanalyze-ai" class="rounded text-emerald-700 focus:ring-emerald-700">
+                  <span>Analisis Ulang AI</span>
+                </label>
+              </div>
+              <div>
+                <label for="input-category" class="block text-[11px] font-semibold text-slate-600 mb-1">Kelompok Bidang</label>
+                <select id="input-category" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-emerald-700 outline-none">
+                  <option value="1">1. Bidang Manajerial, Kelembagaan, dan Kebijakan</option>
+                  <option value="2">2. Bidang Akademik, Kurikulum &amp; Dosen</option>
+                  <option value="3">3. Bidang Keuangan, Tata Tertib &amp; Administrasi</option>
+                  <option value="4">4. Bidang Kemahasiswaan &amp; Pelayanan Akademik</option>
+                  <option value="5">5. Bidang Sarana, Prasarana &amp; Atribut</option>
+                </select>
+              </div>
+              <div>
+                <label for="input-solution" class="block text-[11px] font-semibold text-slate-600 mb-1">Rumusan Solusi</label>
+                <textarea id="input-solution" rows="2" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-emerald-700 outline-none"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-2">Dokumentasi Foto / Hasil Kamera (Opsional)</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border-2 border-dashed border-emerald-700/40 bg-emerald-50/60 hover:bg-emerald-50 active:scale-[0.98] cursor-pointer transition text-emerald-900">
+                  <div class="w-9 h-9 rounded-full bg-emerald-800 text-white flex items-center justify-center shadow-sm">
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                  </div>
+                  <span class="text-xs font-bold">Ambil Kamera</span>
+                  <span class="text-[10px] text-emerald-700">Foto Langsung</span>
+                  <input type="file" id="input-camera" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event)">
+                </label>
+
+                <label class="flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border-2 border-dashed border-amber-600/40 bg-amber-50/50 hover:bg-amber-50 active:scale-[0.98] cursor-pointer transition text-amber-900">
+                  <div class="w-9 h-9 rounded-full bg-amber-600 text-white flex items-center justify-center shadow-sm">
+                    <i data-lucide="image-plus" class="w-4 h-4"></i>
+                  </div>
+                  <span class="text-xs font-bold">Pilih Galeri</span>
+                  <span class="text-[10px] text-amber-700">JPG / PNG / WebP</span>
+                  <input type="file" id="input-gallery" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                </label>
+              </div>
+
+              <div id="image-preview-wrapper" class="hidden mt-3 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+                <img id="image-preview-el" src="" alt="Pratinjau Foto" class="w-full max-h-56 object-cover">
+                <button type="button" onclick="clearUploadedImage()" class="absolute top-2.5 right-2.5 bg-rose-600/90 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow-md">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Foto
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="save-activity-btn" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 active:scale-[0.99] text-white font-display font-bold text-sm shadow-lg shadow-emerald-800/25 flex items-center justify-center gap-2 transition">
+              <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+              <span>Simpan &amp; Analisis AI</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: LOG HARIAN -->
+      <section id="tab-log" class="tab-content space-y-4 hidden">
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-base text-slate-800 flex items-center gap-2">
+              <i data-lucide="history" class="w-5 h-5 text-emerald-800"></i>
+              Riwayat Log Harian
+            </h2>
+            <span id="log-total-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">0 Kegiatan</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Periode Bulan</label>
+              <input type="month" id="filter-month" onchange="renderLogList()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-emerald-700 outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Filter Bidang</label>
+              <select id="filter-category" onchange="renderLogList()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-emerald-700 outline-none">
+                <option value="ALL">Semua Bidang (1 - 5)</option>
+                <option value="1">1. Manajerial, Kelembagaan, dan Kebijakan</option>
+                <option value="2">2. Akademik, Kurikulum &amp; Dosen</option>
+                <option value="3">3. Keuangan, Tata Tertib &amp; Administrasi</option>
+                <option value="4">4. Kemahasiswaan &amp; Pelayanan Akademik</option>
+                <option value="5">5. Sarana, Prasarana &amp; Atribut</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="log-list-container" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 3: REKAP LAPORAN -->
+      <section id="tab-rekap" class="tab-content space-y-4 hidden">
+        <div class="no-print bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-800">Penyusunan Laporan Bulanan</h2>
+              <p class="text-xs text-slate-500">Pilih periode, susun rekap, lalu klik teks pada kertas jika ingin mengedit langsung.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="report-month" class="text-xs font-bold text-slate-600 shrink-0">Periode:</label>
+              <input type="month" id="report-month" onchange="generateStandardReport()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-emerald-900 focus:border-emerald-700 outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="generateStandardReport(true)" class="py-2.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold text-xs flex items-center justify-center gap-2 transition">
+              <i data-lucide="list-checks" class="w-4 h-4 text-emerald-700"></i>
+              <span>Susun dari Log Harian</span>
+            </button>
+
+            <button type="button" id="btn-ai-compose" onclick="generateReportWithAI()" class="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-2 transition">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-200"></i>
+              <span>Susun Otomatis dengan AI</span>
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="printReportPDF()" class="py-3 px-4 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-xs shadow-md shadow-emerald-800/20 flex items-center justify-center gap-2 transition">
+              <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i>
+              <span>Cetak / Simpan PDF</span>
+            </button>
+
+            <button type="button" onclick="exportToWordDoc()" class="py-3 px-4 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-xs shadow-md shadow-blue-700/20 flex items-center justify-center gap-2 transition">
+              <i data-lucide="file-text" class="w-4 h-4 text-blue-200"></i>
+              <span>Download Word (.doc)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="printable-document" class="document-paper bg-white rounded-2xl sm:rounded-3xl shadow-lg border border-slate-200 p-5 sm:p-10 mx-auto">
+          <div id="doc-kop-container" class="mb-4"></div>
+
+          <div class="text-center font-bold uppercase leading-snug mb-5 text-[12pt]">
+            <div>LAPORAN KEGIATAN BULANAN PIMPINAN</div>
+            <div id="doc-unit-title">MA'HAD ALY AS-SUNNAH MAKASSAR</div>
+            <div>PERIODE: <span id="doc-period-upper" contenteditable="true">NOVEMBER 2026</span></div>
+          </div>
+
+          <div class="mb-4 avoid-break">
+            <div class="font-bold uppercase mb-1">A. IDENTITAS PELAPOR</div>
+            <table class="w-full border-collapse text-[11.5pt]">
+              <tbody>
+                <tr>
+                  <td class="w-6 align-top pl-4">•</td>
+                  <td class="w-40 align-top">Nama Pelapor</td>
+                  <td class="w-4 align-top">:</td>
+                  <td class="align-top font-bold" id="doc-reporter-name" contenteditable="true">Dr. Andis Sugrani, M.Si</td>
+                </tr>
+                <tr>
+                  <td class="w-6 align-top pl-4">•</td>
+                  <td class="w-40 align-top">Jabatan</td>
+                  <td class="w-4 align-top">:</td>
+                  <td class="align-top" id="doc-reporter-role" contenteditable="true">Plt. Ketua Umum / Wakil Ketua Bidang Akademik dan Kurikulum</td>
+                </tr>
+                <tr>
+                  <td class="w-6 align-top pl-4">•</td>
+                  <td class="w-40 align-top">Unit Kerja</td>
+                  <td class="w-4 align-top">:</td>
+                  <td class="align-top" id="doc-reporter-unit" contenteditable="true">Ma'had Aly As-Sunnah Makassar</td>
+                </tr>
+                <tr>
+                  <td class="w-6 align-top pl-4">•</td>
+                  <td class="w-40 align-top">Periode Laporan</td>
+                  <td class="w-4 align-top">:</td>
+                  <td class="align-top" id="doc-period-title" contenteditable="true">November 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mb-4 avoid-break">
+            <div class="font-bold uppercase mb-1">B. PENGANTAR &amp; RINGKASAN EKSEKUTIF</div>
+            <p id="doc-executive-summary" contenteditable="true" class="text-justify leading-relaxed"></p>
+          </div>
+
+          <div class="mb-4">
+            <div class="font-bold uppercase mb-1.5">C. RINCIAN PELAKSANAAN KEGIATAN UTAMA</div>
+            
+            <div class="mb-2.5 avoid-break">
+              <div class="font-bold">1. Bidang Manajerial, Kelembagaan, dan Kebijakan</div>
+              <ul id="doc-cat-1" contenteditable="true" class="doc-list"></ul>
+            </div>
+
+            <div class="mb-2.5 avoid-break">
+              <div class="font-bold">2. Bidang Akademik, Kurikulum &amp; Dosen</div>
+              <ul id="doc-cat-2" contenteditable="true" class="doc-list"></ul>
+            </div>
+
+            <div class="mb-2.5 avoid-break">
+              <div class="font-bold">3. Bidang Keuangan, Tata Tertib &amp; Administrasi</div>
+              <ul id="doc-cat-3" contenteditable="true" class="doc-list"></ul>
+            </div>
+
+            <div class="mb-2.5 avoid-break">
+              <div class="font-bold">4. Bidang Kemahasiswaan &amp; Pelayanan Akademik</div>
+              <ul id="doc-cat-4" contenteditable="true" class="doc-list"></ul>
+            </div>
+
+            <div class="mb-2.5 avoid-break">
+              <div class="font-bold">5. Bidang Sarana, Prasarana &amp; Atribut</div>
+              <ul id="doc-cat-5" contenteditable="true" class="doc-list"></ul>
+            </div>
+          </div>
+
+          <div class="mb-4 avoid-break">
+            <div class="font-bold uppercase mb-1.5">D. KENDALA DAN SOLUSI</div>
+            <div id="doc-issues-container" contenteditable="true" class="space-y-2"></div>
+          </div>
+
+          <div class="mb-4 avoid-break">
+            <div class="font-bold uppercase mb-1">
+              E. RENCANA TINDAK LANJUT BULAN DEPAN (<span id="doc-next-period-upper" contenteditable="true">DESEMBER 2026</span>)
+            </div>
+            <div id="doc-next-plans" contenteditable="true" class="space-y-1 text-justify"></div>
+          </div>
+
+          <div class="mb-6 avoid-break">
+            <div class="font-bold uppercase mb-1">F. PENUTUP</div>
+            <p id="doc-closing" contenteditable="true" class="text-justify mb-6"></p>
+
+            <div class="flex justify-end mt-6">
+              <div class="w-72 text-left">
+                <div id="doc-sign-place-date" contenteditable="true">Makassar, 30 November 2026</div>
+                <div id="doc-sign-role" contenteditable="true">Plt. Ketua Umum / Wakil Ketua Bidang Akademik dan Kurikulum</div>
+                <div class="h-20"></div>
+                <div id="doc-sign-name" contenteditable="true" class="font-bold underline">Dr. Andis Sugrani, M.Si</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="doc-attachments-section" class="hidden page-break-before pt-4 border-t-2 border-black">
+            <div class="text-center font-bold uppercase mb-4 text-[12pt]">
+              <div>LAMPIRAN DOKUMENTASI KEGIATAN</div>
+              <div class="text-[10.5pt] font-normal">PERIODE: <span id="doc-att-period">NOVEMBER 2026</span></div>
+            </div>
+            <div id="doc-attachments-grid" class="grid grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROFIL & KOP SURAT -->
+      <section id="tab-pengaturan" class="tab-content space-y-4 hidden">
+        <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 rounded-3xl p-5 text-white shadow-md flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shrink-0 shadow-sm">
+              <img id="settings-app-icon-preview" src="" alt="Logo Ma'had Aly" class="w-full h-full object-contain">
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-sm sm:text-base">Pasang di Layar Utama Android</h2>
+              <p class="text-xs text-emerald-100/85 mt-0.5">Buka langsung dari ikon logo Ma'had Aly di HP Anda.</p>
+            </div>
+          </div>
+          <button type="button" onclick="openInstallGuideModal()" class="px-3.5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-display font-bold text-xs shrink-0 shadow-sm transition">
+            Cara Pasang
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="image" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-800">Kop Surat Resmi Instansi</h2>
+              <p class="text-xs text-slate-500">Unggah gambar Kop Surat Ma'had Aly As-Sunnah Makassar</p>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Pratinjau Kop Surat Aktif:</span>
+            <div id="settings-kop-preview" class="bg-white p-3 rounded-xl border border-slate-200/80 overflow-hidden"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <label class="flex-1 min-w-[160px] py-2.5 px-4 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition shadow-sm">
+              <i data-lucide="upload" class="w-4 h-4 text-amber-300"></i>
+              <span>Unggah Gambar Kop Surat</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleKopUpload(event)">
+            </label>
+            <button type="button" onclick="resetKopToDefault()" class="py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Gunakan Kop Standar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+              <i data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-800">Identitas Pelapor Default</h2>
+              <p class="text-xs text-slate-500">Otomatis terisi pada bagian Identitas &amp; Tanda Tangan</p>
+            </div>
+          </div>
+
+          <form onsubmit="saveProfileSettings(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap &amp; Gelar</label>
+              <input type="text" id="set-name" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-700 focus:bg-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan Pelapor</label>
+              <input type="text" id="set-role" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-700 focus:bg-white outline-none">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Unit Kerja / Instansi</label>
+                <input type="text" id="set-unit" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-700 focus:bg-white outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Kota Penandatanganan</label>
+                <input type="text" id="set-city" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-700 focus:bg-white outline-none">
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+              <i data-lucide="save" class="w-4 h-4 text-amber-300"></i>
+              <span>Simpan Pengaturan Profil</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+              <i data-lucide="database-backup" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-800">Cadangkan &amp; Pulihkan Data (JSON)</h2>
+              <p class="text-xs text-slate-500">Simpan seluruh log kegiatan &amp; foto ke file untuk dipindahkan ke perangkat lain</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="exportBackupJSON()" class="py-2.5 px-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="download" class="w-4 h-4 text-amber-300"></i>
+              <span>Export Backup</span>
+            </button>
+            <label class="py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition border border-slate-300">
+              <i data-lucide="upload-cloud" class="w-4 h-4 text-emerald-700"></i>
+              <span>Import Backup</span>
+              <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)">
+            </label>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
+            <button type="button" onclick="restoreSampleDataNovember2026()" class="text-xs font-semibold text-emerald-700 hover:underline">
+              + Muat Contoh Data Nov 2026
+            </button>
+            <button type="button" onclick="confirmClearAllData()" class="text-xs font-semibold text-rose-600 hover:underline">
+              Reset Semua Data
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="no-print fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-2 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('catat')" id="nav-catat" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition text-emerald-800 bg-emerald-50 font-bold">
+          <i data-lucide="plus-circle" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px]">Catat</span>
+        </button>
+        <button onclick="switchTab('log')" id="nav-log" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl hover:text-emerald-800 transition text-slate-500 font-medium">
+          <i data-lucide="clipboard-list" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px]">Log Harian</span>
+        </button>
+        <button onclick="switchTab('rekap')" id="nav-rekap" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl hover:text-emerald-800 transition text-slate-500 font-medium">
+          <i data-lucide="file-spreadsheet" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px]">Rekap Laporan</span>
+        </button>
+        <button onclick="switchTab('pengaturan')" id="nav-pengaturan" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl hover:text-emerald-800 transition text-slate-500 font-medium">
+          <i data-lucide="settings" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px]">Profil &amp; Kop</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const DB_NAME = 'MahadAlyELaporanDB';
+    const DB_VERSION = 1;
+    const STORE_ACTIVITIES = 'activities';
+
+    const STORAGE_PROFILE_KEY = 'mahad_aly_reporter_profile_v1';
+    const STORAGE_KOP_KEY = 'mahad_aly_kop_surat_v1';
+    const STORAGE_SEEDED_KEY = 'mahad_aly_seeded_nov2026_v2';
+
+    const CATEGORIES = {
+      '1': 'Bidang Manajerial, Kelembagaan, dan Kebijakan',
+      '2': 'Bidang Akademik, Kurikulum & Dosen',
+      '3': 'Bidang Keuangan, Tata Tertib & Administrasi',
+      '4': 'Bidang Kemahasiswaan & Pelayanan Akademik',
+      '5': 'Bidang Sarana, Prasarana & Atribut'
+    };
+
+    const MONTHS_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const DEFAULT_PROFILE = {
+      name: 'Dr. Andis Sugrani, M.Si',
+      role: 'Plt. Ketua Umum / Wakil Ketua Bidang Akademik dan Kurikulum',
+      unit: "Ma'had Aly As-Sunnah Makassar",
+      city: 'Makassar'
+    };
+
+    const MAHAD_ALY_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="512" height="512">
+      <rect width="200" height="220" rx="36" fill="#ffffff"/>
+      <path d="M100 10 C106 24 106 36 100 46 C94 36 94 24 100 10 Z" fill="#f59e0b"/>
+      <path d="M72 18 C81 30 85 41 82 52 C74 43 70 32 72 18 Z" fill="#f59e0b"/>
+      <path d="M128 18 C130 32 126 43 118 52 C115 41 119 30 128 18 Z" fill="#f59e0b"/>
+      <path d="M46 38 C59 46 66 55 67 65 C57 60 49 51 46 38 Z" fill="#f59e0b"/>
+      <path d="M154 38 C151 51 143 60 133 65 C134 55 141 46 154 38 Z" fill="#f59e0b"/>
+      <path d="M22 62 H56 V77 H37 V132 C37 168 65 193 100 198 C135 193 163 168 163 132 V77 H144 V62 H178 V132 C178 178 143 209 100 215 C57 209 22 178 22 132 Z" fill="#7c5218"/>
+      <path d="M98 52 C88 64 66 72 66 94 V128 L81 116 V93 C81 84 90 79 98 74 V148 L100 151 L102 148 V74 C110 79 119 84 119 93 V116 L134 128 V94 C134 72 112 64 102 52 L100 49 Z" fill="#5e6b32"/>
+      <path d="M47 94 L94 146 V183 C78 176 74 163 74 147 L62 134 V166 C51 154 47 139 47 122 Z" fill="#5e6b32"/>
+      <path d="M153 94 L106 146 V183 C122 176 126 163 126 147 L138 134 V166 C149 154 153 139 153 122 Z" fill="#5e6b32"/>
+    </svg>`;
+
+    let deferredInstallPrompt = null;
+
+    function setupAndroidPWAWithLogo() {
+      return new Promise((resolve) => {
+        const svgBlob = new Blob([MAHAD_ALY_LOGO_SVG], { type: 'image/svg+xml;charset=utf-8' });
+        const svgUrl = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 512, 512);
+          ctx.drawImage(img, 26, 16, 460, 480);
+          URL.revokeObjectURL(svgUrl);
+
+          const pngDataUrl = canvas.toDataURL('image/png');
+          const fav = document.getElementById('dynamic-favicon');
+          const apple = document.getElementById('dynamic-apple-icon');
+          if (fav) fav.href = pngDataUrl;
+          if (apple) apple.href = pngDataUrl;
+
+          const modalPreview = document.getElementById('install-modal-logo-preview');
+          const settingsPreview = document.getElementById('settings-app-icon-preview');
+          if (modalPreview) modalPreview.src = pngDataUrl;
+          if (settingsPreview) settingsPreview.src = pngDataUrl;
+
+          const manifestObj = {
+            name: "e-Laporan Pimpinan Ma'had Aly As-Sunnah",
+            short_name: "e-Laporan MA",
+            description: "Aplikasi Laporan Kegiatan Bulanan Pimpinan Ma'had Aly As-Sunnah Makassar",
+            start_url: window.location.href,
+            display: "standalone",
+            orientation: "portrait",
+            background_color: "#065f46",
+            theme_color: "#065f46",
+            icons: [
+              { src: pngDataUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+              { src: pngDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+            ]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const manifestLink = document.getElementById('dynamic-manifest');
+          if (manifestLink) manifestLink.href = manifestUrl;
+
+          resolve(pngDataUrl);
+        };
+        img.onerror = () => resolve('');
+        img.src = svgUrl;
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const installBtn = document.getElementById('btn-trigger-pwa-install');
+      if (installBtn) installBtn.classList.remove('hidden');
+    });
+
+    async function triggerNativePWAInstall() {
+      if (!deferredInstallPrompt) {
+        showToast('Gunakan menu titik tiga (⋮) Chrome > Tambahkan ke Layar utama.', 'info');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('Aplikasi berhasil ditambahkan ke layar utama Android!');
+        closeInstallGuideModal();
+      }
+      deferredInstallPrompt = null;
+    }
+
+    function openInstallGuideModal() {
+      const modal = document.getElementById('install-guide-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeInstallGuideModal() {
+      const modal = document.getElementById('install-guide-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const SAMPLE_ACTIVITIES_NOV_2026 = [
+      {
+        id: 'nov-2026-01',
+        date: '2026-11-03',
+        category: '2',
+        description: "Meminta agar para pengajar di-SK-kan untuk kegiatan pengajaran Ma'had Aly serta menginstruksikan pembuatan SK Mengajar Dosen.",
+        issue: '',
+        solution: '',
+        photo: null
+      },
+      {
+        id: 'nov-2026-02',
+        date: '2026-11-06',
+        category: '2',
+        description: "Menyampaikan pembaruan (update) jadwal mata kuliah di Ma'had Aly dan mekanisme perubahan jadwal nonpermanen melalui grup pengajar.",
+        issue: 'Penyesuaian perubahan jadwal perkuliahan yang bersifat nonpermanen di lapangan.',
+        solution: 'Mengomunikasikan mekanisme perubahan jadwal secara terbuka melalui grup pengajar.',
+        photo: null
+      },
+      {
+        id: 'nov-2026-03',
+        date: '2026-11-10',
+        category: '1',
+        description: 'Membahas terkait adanya mahasiswa yang ingin pindah saat ini dan sedang kuliah di tempat lain, sementara pihak jajaran tidak menerima kepindahan, serta mengomunikasikan cara melihat data mahasiswa di Forlap Dikti.',
+        issue: 'Permohonan pindah kuliah dari mahasiswa yang sedang aktif di kampus lain.',
+        solution: 'Menyelaraskan kebijakan penerimaan pindah sesuai ketentuan jajaran dan melakukan pengecekan data di Forlap Dikti.',
+        photo: null
+      },
+      {
+        id: 'nov-2026-04',
+        date: '2026-11-12',
+        category: '3',
+        description: "Mengomunikasikan terkait dengan pengajuan RAB operasional Ma'had Aly November 2026 serta membuat laporan singkat perkembangan Ma'had Aly kepada Sekretaris Yayasan As-Sunnah Makassar.",
+        issue: '',
+        solution: '',
+        photo: null
+      },
+      {
+        id: 'nov-2026-05',
+        date: '2026-11-16',
+        category: '5',
+        description: 'Menindaklanjuti (follow up) almamater dan KTM mahasiswa STAI JIC, serta mengomunikasikan kedatangan jas almamater dan memastikan kesesuaian jumlah serta ukurannya.',
+        issue: '',
+        solution: '',
+        photo: null
+      },
+      {
+        id: 'nov-2026-06',
+        date: '2026-11-19',
+        category: '5',
+        description: 'Menindaklanjuti saran rapat evaluasi terkait pengadaan print di asrama akhwat dan paralel pembelajaran (visual) dari ikhwan untuk sesi Dr. Umar dan Syaikh; menyimpulkan dan mengumumkan tidak disetujuinya print di asrama akhwat serta membahas saran kelas persiapan bahasa.',
+        issue: 'Sinkronisasi aspirasi/saran mahasantri dan asrama (fasilitas print di asrama akhwat dan kelas persiapan bahasa).',
+        solution: 'Melakukan pembahasan dan penyimpulan kebijakan secara jelas serta menindaklanjuti saran yang dapat difasilitasi.',
+        photo: null
+      },
+      {
+        id: 'nov-2026-07',
+        date: '2026-11-21',
+        category: '4',
+        description: 'Membahas bersama terkait masalah sakit yang dihadapi mahasiswa dan sering tidak hadir di perkuliahan.',
+        issue: 'Penanganan mahasiswa yang mengalami kendala kesehatan dan sering tidak hadir perkuliahan.',
+        solution: 'Melakukan pembahasan bersama jajaran untuk merespons kondisi kesehatan dan absensi mahasiswa secara proporsional.',
+        photo: null
+      },
+      {
+        id: 'nov-2026-08',
+        date: '2026-11-24',
+        category: '1',
+        description: 'Membahas terkait rencana dauroh Ustadz Dzulqarnain tanggal 26 November–2 Desember serta rencana pelibatan mahasiswa sebagai panitia di dauroh atase tanggal 16–18 Desember 2026.',
+        issue: '',
+        solution: '',
+        photo: null
+      }
+    ];
+
+    let dbInstance = null;
+    let allActivitiesCache = [];
+    let currentUploadedPhotoBase64 = null;
+
+    function initDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_ACTIVITIES)) {
+            const store = db.createObjectStore(STORE_ACTIVITIES, { keyPath: 'id' });
+            store.createIndex('date', 'date', { unique: false });
+          }
+        };
+        request.onsuccess = (event) => {
+          dbInstance = event.target.result;
+          resolve(dbInstance);
+        };
+        request.onerror = (event) => reject(event.target.error);
+      });
+    }
+
+    function dbGetAllActivities() {
+      return new Promise((resolve, reject) => {
+        if (!dbInstance) { resolve([]); return; }
+        const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readonly');
+        const store = tx.objectStore(STORE_ACTIVITIES);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          const items = req.result || [];
+          items.sort((a, b) => b.date.localeCompare(a.date));
+          allActivitiesCache = items;
+          resolve(items);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbSaveActivity(activity) {
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readwrite');
+        const store = tx.objectStore(STORE_ACTIVITIES);
+        const req = store.put(activity);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbDeleteActivity(id) {
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readwrite');
+        const store = tx.objectStore(STORE_ACTIVITIES);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbClearAll() {
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(STORE_ACTIVITIES, 'readwrite');
+        const store = tx.objectStore(STORE_ACTIVITIES);
+        const req = store.clear();
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        error: 'bg-rose-700 text-white border-rose-500',
+        info: 'bg-slate-800 text-white border-slate-600'
+      };
+      toast.className = `${styles[type] || styles.success} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold flex items-center gap-2.5 transition-all duration-300`;
+      toast.innerHTML = `
+        <i data-lucide="${type === 'error' ? 'alert-circle' : type === 'info' ? 'info' : 'check-circle-2'}" class="w-4 h-4 shrink-0 text-amber-300"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const okBtn = document.getElementById('confirm-ok-btn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => { cleanup(); onConfirm(); };
+    }
+
+    function openPhotoModal(src, caption) {
+      const modal = document.getElementById('photo-modal');
+      document.getElementById('photo-modal-img').src = src;
+      document.getElementById('photo-modal-caption').textContent = caption || 'Dokumentasi Kegiatan';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById('photo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function compressImageFile(file, maxWidth = 1024, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function formatIndonesianDate(isoDateStr) {
+      if (!isoDateStr) return '-';
+      const [y, m, d] = isoDateStr.split('-').map(Number);
+      if (!y || !m || !d) return isoDateStr;
+      return `${d} ${MONTHS_ID[m - 1]} ${y}`;
+    }
+
+    function formatMonthYearIndo(ymStr) {
+      if (!ymStr) return 'November 2026';
+      const [y, m] = ymStr.split('-').map(Number);
+      return `${MONTHS_ID[m - 1]} ${y}`;
+    }
+
+    function getNextMonthYearIndo(ymStr) {
+      if (!ymStr) return 'Desember 2026';
+      let [y, m] = ymStr.split('-').map(Number);
+      m += 1;
+      if (m > 12) { m = 1; y += 1; }
+      return `${MONTHS_ID[m - 1]} ${y}`;
+    }
+
+    function getLastDayOfMonthFormatted(ymStr, city) {
+      const [y, m] = ymStr.split('-').map(Number);
+      const lastDay = new Date(y, m, 0).getDate();
+      return `${city}, ${lastDay} ${MONTHS_ID[m - 1]} ${y}`;
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['catat', 'log', 'rekap', 'pengaturan'];
+      tabs.forEach(t => {
+        const section = document.getElementById(`tab-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          section.classList.remove('hidden');
+          navBtn.classList.add('text-emerald-800', 'bg-emerald-50', 'font-bold');
+          navBtn.classList.remove('text-slate-500', 'font-medium');
+        } else {
+          section.classList.add('hidden');
+          navBtn.classList.remove('text-emerald-800', 'bg-emerald-50', 'font-bold');
+          navBtn.classList.add('text-slate-500', 'font-medium');
+        }
+      });
+
+      if (tabName === 'log') renderLogList();
+      else if (tabName === 'rekap') generateStandardReport(false);
+      else if (tabName === 'pengaturan') loadProfileToSettingsForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getProfile() {
+      try {
+        const saved = localStorage.getItem(STORAGE_PROFILE_KEY);
+        return saved ? { ...DEFAULT_PROFILE, ...JSON.parse(saved) } : { ...DEFAULT_PROFILE };
+      } catch {
+        return { ...DEFAULT_PROFILE };
+      }
+    }
+
+    function updateHeaderAndDashboardProfile() {
+      const profile = getProfile();
+      document.getElementById('greeting-name').textContent = profile.name;
+      document.getElementById('greeting-role').textContent = profile.role;
+
+      const todayISO = new Date().toISOString().split('T')[0];
+      document.getElementById('greeting-date').textContent = `Hari ini, ${formatIndonesianDate(todayISO)}`;
+
+      const activeMonth = document.getElementById('report-month')?.value || '2026-11';
+      const monthCount = allActivitiesCache.filter(a => a.date.startsWith(activeMonth)).length;
+      document.getElementById('stat-month-count').textContent = monthCount;
+    }
+
+    function renderKopSuratHTML() {
+      const kopBase64 = localStorage.getItem(STORAGE_KOP_KEY);
+      if (kopBase64) {
+        return `<img src="${kopBase64}" alt="Kop Surat Ma'had Aly As-Sunnah Makassar" class="w-full max-h-36 object-contain mx-auto block" />`;
+      }
+      return `
+        <div class="border-b-[3px] border-double border-black pb-2.5 mb-3 flex items-center gap-3 text-center">
+          <div class="w-16 h-16 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+            <svg viewBox="0 0 200 220" class="w-15 h-16" xmlns="http://www.w3.org/2000/svg">
+              <path d="M100 10 C106 24 106 36 100 46 C94 36 94 24 100 10 Z" fill="#f59e0b"/>
+              <path d="M72 18 C81 30 85 41 82 52 C74 43 70 32 72 18 Z" fill="#f59e0b"/>
+              <path d="M128 18 C130 32 126 43 118 52 C115 41 119 30 128 18 Z" fill="#f59e0b"/>
+              <path d="M46 38 C59 46 66 55 67 65 C57 60 49 51 46 38 Z" fill="#f59e0b"/>
+              <path d="M154 38 C151 51 143 60 133 65 C134 55 141 46 154 38 Z" fill="#f59e0b"/>
+              <path d="M22 62 H56 V77 H37 V132 C37 168 65 193 100 198 C135 193 163 168 163 132 V77 H144 V62 H178 V132 C178 178 143 209 100 215 C57 209 22 178 22 132 Z" fill="#7c5218"/>
+              <path d="M98 52 C88 64 66 72 66 94 V128 L81 116 V93 C81 84 90 79 98 74 V148 L100 151 L102 148 V74 C110 79 119 84 119 93 V116 L134 128 V94 C134 72 112 64 102 52 L100 49 Z" fill="#5e6b32"/>
+              <path d="M47 94 L94 146 V183 C78 176 74 163 74 147 L62 134 V166 C51 154 47 139 47 122 Z" fill="#5e6b32"/>
+              <path d="M153 94 L106 146 V183 C122 176 126 163 126 147 L138 134 V166 C149 154 153 139 153 122 Z" fill="#5e6b32"/>
+            </svg>
+          </div>
+          <div class="flex-1 text-center">
+            <div class="text-[10pt] font-bold tracking-wide uppercase">YAYASAN AS-SUNNAH MAKASSAR</div>
+            <div class="text-[14pt] font-bold tracking-wider uppercase leading-tight">MA'HAD ALY AS-SUNNAH MAKASSAR</div>
+            <div class="text-[9pt] italic mt-0.5">Jl. Baji Rupa No. 8 Makassar, Sulawesi Selatan • Telp/WA: (0411) 854211 • Email: mahadaly@assunnahmakassar.or.id</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadProfileToSettingsForm() {
+      const profile = getProfile();
+      document.getElementById('set-name').value = profile.name;
+      document.getElementById('set-role').value = profile.role;
+      document.getElementById('set-unit').value = profile.unit;
+      document.getElementById('set-city').value = profile.city;
+      document.getElementById('settings-kop-preview').innerHTML = renderKopSuratHTML();
+    }
+
+    function saveProfileSettings(e) {
+      e.preventDefault();
+      const updated = {
+        name: document.getElementById('set-name').value.trim(),
+        role: document.getElementById('set-role').value.trim(),
+        unit: document.getElementById('set-unit').value.trim(),
+        city: document.getElementById('set-city').value.trim()
+      };
+      localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(updated));
+      updateHeaderAndDashboardProfile();
+      generateStandardReport(false);
+      showToast('Identitas pelapor berhasil disimpan!');
+    }
+
+    async function handleKopUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 1400, 0.85);
+        localStorage.setItem(STORAGE_KOP_KEY, compressed);
+        document.getElementById('settings-kop-preview').innerHTML = renderKopSuratHTML();
+        generateStandardReport(false);
+        showToast('Gambar Kop Surat resmi berhasil diperbarui!');
+      } catch (err) {
+        showToast('Gagal memproses gambar Kop Surat.', 'error');
+      }
+      event.target.value = '';
+    }
+
+    function resetKopToDefault() {
+      localStorage.removeItem(STORAGE_KOP_KEY);
+      document.getElementById('settings-kop-preview').innerHTML = renderKopSuratHTML();
+      generateStandardReport(false);
+      showToast('Kop Surat dikembalikan ke format standar.', 'info');
+    }
+
+    async function handleImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        showToast('Memproses gambar...', 'info');
+        const compressedBase64 = await compressImageFile(file, 1024, 0.78);
+        currentUploadedPhotoBase64 = compressedBase64;
+        document.getElementById('image-preview-el').src = compressedBase64;
+        document.getElementById('image-preview-wrapper').classList.remove('hidden');
+      } catch (err) {
+        showToast('Gagal memuat foto. Silakan coba lagi.', 'error');
+      }
+    }
+
+    function clearUploadedImage() {
+      currentUploadedPhotoBase64 = null;
+      document.getElementById('image-preview-el').src = '';
+      document.getElementById('image-preview-wrapper').classList.add('hidden');
+      document.getElementById('input-camera').value = '';
+      document.getElementById('input-gallery').value = '';
+    }
+
+    function fallbackClassifyAndSolve(description, issue) {
+      const textLower = `${description} ${issue}`.toLowerCase();
+      let category = '1';
+
+      if (/(rab|anggaran|keuangan|dana|gaji|upah|honor|tata tertib|administrasi|surat|persuratan|pencairan|pembayaran|sekretaris)/.test(textLower)) {
+        category = '3';
+      } else if (/(almamater|ktm|sarana|prasarana|fasilitas|print|printer|visual|asrama|gedung|inventaris|atribut|perlengkapan)/.test(textLower)) {
+        category = '5';
+      } else if (/(mahasiswa|mahasantri|sakit|kesehatan|pelayanan akademik|forlap|dikti|pddikti|kelas persiapan|absensi|presensi|pindah kuliah)/.test(textLower)) {
+        category = '4';
+      } else if (/(kurikulum|dosen|pengajar|mata kuliah|jadwal kuliah|sk mengajar|perkuliahan|ujian|silabus|rps)/.test(textLower)) {
+        category = '2';
+      } else {
+        category = '1';
+      }
+
+      let generatedSolution = '';
+      if (issue && issue.trim() !== '') {
+        const issueLow = issue.toLowerCase();
+        if (issueLow.includes('jadwal')) {
+          generatedSolution = 'Mengomunikasikan mekanisme penyesuaian jadwal secara terbuka melalui grup pengajar serta menyelaraskan koordinasi akademik.';
+        } else if (issueLow.includes('sakit') || issueLow.includes('absen') || issueLow.includes('hadir')) {
+          generatedSolution = 'Melakukan pembahasan bersama jajaran pimpinan dan musyrif asrama untuk memantau kondisi kesehatan serta memberikan kebijakan presensi yang proporsional.';
+        } else if (issueLow.includes('pindah')) {
+          generatedSolution = 'Menyelaraskan kebijakan penerimaan mahasiswa pindahan sesuai ketentuan pimpinan serta memverifikasi data pada pangkalan data pendidikan tinggi.';
+        } else {
+          generatedSolution = 'Melakukan pembahasan dan koordinasi bersama jajaran pimpinan serta unit terkait untuk menetapkan langkah penyelesaian yang efektif dan terukur.';
+        }
+      }
+
+      return {
+        items: [{ category, description: description.trim() }],
+        refinedIssue: issue ? issue.trim() : '',
+        solution: generatedSolution
+      };
+    }
+
+    async function analyzeDailyInputWithAI(description, issue) {
+      const systemInstruction = `Anda adalah asisten manajerial dan tata naskah dinas untuk Pimpinan Ma'had Aly As-Sunnah Makassar.
+Tugas Anda:
+1. Analisis uraian kegiatan harian yang diinput pengguna. Jika di dalamnya terdapat beberapa kegiatan yang berbeda, pecah menjadi beberapa butir kegiatan yang rapi, formal, dan baku.
+2. Klasifikasikan SETIAP butir kegiatan ke dalam salah satu dari 5 kode bidang resmi berikut saja:
+   - "1": Bidang Manajerial, Kelembagaan, dan Kebijakan
+   - "2": Bidang Akademik, Kurikulum & Dosen
+   - "3": Bidang Keuangan, Tata Tertib & Administrasi
+   - "4": Bidang Kemahasiswaan & Pelayanan Akademik
+   - "5": Bidang Sarana, Prasarana & Atribut
+3. Jika pengguna mengisi kolom Kendala (tidak kosong), rapikan redaksi kendala tersebut dan rumuskan "solution" berupa solusi manajerial yang konkret. Jika kendala kosong, isi "refinedIssue" dan "solution" dengan string kosong "".`;
+
+      const userPrompt = `Uraian Kegiatan Harian:\n"${description}"\n\nKendala yang Dihadapi:\n"${issue || '(Tidak ada kendala)'}"`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              items: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    category: { type: "STRING", enum: ["1", "2", "3", "4", "5"] },
+                    description: { type: "STRING" }
+                  },
+                  required: ["category", "description"]
+                }
+              },
+              refinedIssue: { type: "STRING" },
+              solution: { type: "STRING" }
+            },
+            required: ["items", "refinedIssue", "solution"]
+          }
+        }
+      };
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error('Respons AI kosong');
+      return JSON.parse(rawText);
+    }
+
+    async function handleSaveActivity(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-activity-id').value;
+      const date = document.getElementById('input-date').value;
+      const description = document.getElementById('input-description').value.trim();
+      const issue = document.getElementById('input-issue').value.trim();
+
+      if (!date || !description) {
+        showToast('Tanggal dan uraian kegiatan wajib diisi.', 'error');
+        return;
+      }
+
+      const submitBtn = document.getElementById('save-activity-btn');
+      const originalBtnHTML = submitBtn.innerHTML;
+
+      if (editId && !document.getElementById('input-reanalyze-ai').checked) {
+        const category = document.getElementById('input-category').value || '1';
+        const solution = document.getElementById('input-solution').value.trim();
+        const activityObj = {
+          id: editId, date, category, description, issue, solution,
+          photo: currentUploadedPhotoBase64
+        };
+        await dbSaveActivity(activityObj);
+        await dbGetAllActivities();
+        const ym = date.substring(0, 7);
+        document.getElementById('filter-month').value = ym;
+        document.getElementById('report-month').value = ym;
+        resetActivityForm();
+        updateHeaderAndDashboardProfile();
+        showToast('Perubahan catatan berhasil disimpan!');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin text-amber-300"></i><span>Menganalisis bidang &amp; solusi...</span>`;
+      lucide.createIcons();
+
+      try {
+        let aiResult = null;
+        let usedFallback = false;
+
+        try {
+          aiResult = await analyzeDailyInputWithAI(description, issue);
+        } catch (aiErr) {
+          aiResult = fallbackClassifyAndSolve(description, issue);
+          usedFallback = true;
+        }
+
+        const items = (aiResult?.items && aiResult.items.length > 0)
+          ? aiResult.items
+          : [{ category: '1', description }];
+        const finalIssue = issue ? (aiResult?.refinedIssue || issue) : '';
+        const finalSolution = issue ? (aiResult?.solution || '') : '';
+
+        if (editId) await dbDeleteActivity(editId);
+
+        const baseTimestamp = Date.now();
+        for (let idx = 0; idx < items.length; idx++) {
+          const item = items[idx];
+          const validCat = ['1', '2', '3', '4', '5'].includes(item.category) ? item.category : '1';
+          const activityObj = {
+            id: (idx === 0 && editId) ? editId : `act-${baseTimestamp}-${idx}-${Math.random().toString(36).substring(2, 6)}`,
+            date,
+            category: validCat,
+            description: item.description.trim(),
+            issue: idx === 0 ? finalIssue : '',
+            solution: idx === 0 ? finalSolution : '',
+            photo: idx === 0 ? currentUploadedPhotoBase64 : null,
+            aiGenerated: !usedFallback
+          };
+          await dbSaveActivity(activityObj);
+        }
+
+        await dbGetAllActivities();
+        const ym = date.substring(0, 7);
+        document.getElementById('filter-month').value = ym;
+        document.getElementById('report-month').value = ym;
+
+        resetActivityForm();
+        updateHeaderAndDashboardProfile();
+
+        const bidangSummary = [...new Set(items.map(i => `Bidang ${i.category}`))].join(', ');
+        showToast(`Tersimpan ke ${bidangSummary}${finalSolution ? ' + Solusi otomatis!' : '!'}`);
+      } catch (err) {
+        showToast('Terjadi kesalahan saat menyimpan.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+        lucide.createIcons();
+      }
+    }
+
+    function resetActivityForm() {
+      document.getElementById('edit-activity-id').value = '';
+      document.getElementById('form-heading').textContent = 'Catat Kegiatan Harian';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+      document.getElementById('edit-advanced-panel').classList.add('hidden');
+      document.getElementById('input-reanalyze-ai').checked = false;
+      document.getElementById('save-activity-btn').innerHTML = `
+        <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+        <span>Simpan &amp; Analisis AI</span>
+      `;
+      document.getElementById('input-description').value = '';
+      document.getElementById('input-issue').value = '';
+      document.getElementById('input-solution').value = '';
+      clearUploadedImage();
+      lucide.createIcons();
+    }
+
+    function startEditActivity(id) {
+      const item = allActivitiesCache.find(a => a.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-activity-id').value = item.id;
+      document.getElementById('input-date').value = item.date;
+      document.getElementById('input-category').value = item.category;
+      document.getElementById('input-description').value = item.description;
+      document.getElementById('input-issue').value = item.issue || '';
+      document.getElementById('input-solution').value = item.solution || '';
+      document.getElementById('input-reanalyze-ai').checked = false;
+
+      if (item.photo) {
+        currentUploadedPhotoBase64 = item.photo;
+        document.getElementById('image-preview-el').src = item.photo;
+        document.getElementById('image-preview-wrapper').classList.remove('hidden');
+      } else {
+        clearUploadedImage();
+      }
+
+      document.getElementById('form-heading').textContent = 'Sunting Catatan Kegiatan';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('edit-advanced-panel').classList.remove('hidden');
+      document.getElementById('save-activity-btn').innerHTML = `
+        <i data-lucide="save" class="w-5 h-5 text-amber-300"></i>
+        <span>Simpan Perubahan</span>
+      `;
+      lucide.createIcons();
+      switchTab('catat');
+    }
+
+    function deleteActivityById(id) {
+      showConfirm(
+        'Hapus Catatan Kegiatan?',
+        'Catatan kegiatan beserta foto dokumentasi ini akan dihapus permanen.',
+        async () => {
+          await dbDeleteActivity(id);
+          await dbGetAllActivities();
+          renderLogList();
+          updateHeaderAndDashboardProfile();
+          showToast('Catatan kegiatan dihapus.', 'info');
+        }
+      );
+    }
+
+    function renderLogList() {
+      const container = document.getElementById('log-list-container');
+      const filterMonth = document.getElementById('filter-month').value;
+      const filterCat = document.getElementById('filter-category').value;
+
+      const filtered = allActivitiesCache.filter(item => {
+        const matchMonth = !filterMonth || item.date.startsWith(filterMonth);
+        const matchCat = filterCat === 'ALL' || item.category === filterCat;
+        return matchMonth && matchCat;
+      });
+
+      document.getElementById('log-total-badge').textContent = `${filtered.length} Kegiatan`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center border border-slate-200/80">
+            <h3 class="font-display font-bold text-sm text-slate-700">Belum Ada Catatan Kegiatan</h3>
+            <p class="text-xs text-slate-500 mt-1">Silakan tambah kegiatan melalui menu Catat.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const badgeColors = {
+          '1': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          '2': 'bg-blue-100 text-blue-800 border-blue-200',
+          '3': 'bg-amber-100 text-amber-800 border-amber-200',
+          '4': 'bg-purple-100 text-purple-800 border-purple-200',
+          '5': 'bg-teal-100 text-teal-800 border-teal-200'
+        };
+        const badgeClass = badgeColors[item.category] || badgeColors['1'];
+
+        return `
+          <article class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                  ${item.category}. ${CATEGORIES[item.category]}
+                </span>
+                <div class="text-xs font-bold text-slate-500 flex items-center gap-1">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-700"></i>
+                  ${formatIndonesianDate(item.date)}
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="startEditActivity('${item.id}')" title="Edit" class="p-2 rounded-xl text-slate-500 hover:text-emerald-800 hover:bg-emerald-50 transition">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button onclick="deleteActivityById('${item.id}')" title="Hapus" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-800 leading-relaxed">${escapeHTML(item.description)}</p>
+
+            ${item.issue ? `
+              <div class="bg-amber-50/80 border border-amber-200/70 rounded-2xl p-2.5 text-xs space-y-1">
+                <div class="text-amber-900"><strong>Kendala:</strong> ${escapeHTML(item.issue)}</div>
+                ${item.solution ? `<div class="text-emerald-900"><strong>Solusi:</strong> ${escapeHTML(item.solution)}</div>` : ''}
+              </div>
+            ` : ''}
+
+            ${item.photo ? `
+              <div onclick="openPhotoModal('${item.photo}', '${escapeHTML(formatIndonesianDate(item.date) + ' - ' + item.description)}')" class="cursor-pointer rounded-2xl overflow-hidden border border-slate-200 max-h-44">
+                <img src="${item.photo}" alt="Dokumentasi" class="w-full h-40 object-cover" />
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function generateStandardReport(notify = false) {
+      const profile = getProfile();
+      const ym = document.getElementById('report-month').value || '2026-11';
+      const periodTitle = formatMonthYearIndo(ym);
+      const periodUpper = periodTitle.toUpperCase();
+      const nextPeriodUpper = getNextMonthYearIndo(ym).toUpperCase();
+
+      document.getElementById('doc-kop-container').innerHTML = renderKopSuratHTML();
+      document.getElementById('doc-unit-title').textContent = profile.unit.toUpperCase();
+      document.getElementById('doc-period-upper').textContent = periodUpper;
+      document.getElementById('doc-reporter-name').textContent = profile.name;
+      document.getElementById('doc-reporter-role').textContent = profile.role;
+      document.getElementById('doc-reporter-unit').textContent = profile.unit;
+      document.getElementById('doc-period-title').textContent = periodTitle;
+
+      const logs = allActivitiesCache
+        .filter(item => item.date.startsWith(ym))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      document.getElementById('doc-executive-summary').textContent =
+        `Laporan kegiatan bulanan ini disusun sebagai bentuk akuntabilitas pelaksanaan tugas manajerial dan akademik di ${profile.unit} selama bulan ${periodTitle}. Fokus kegiatan meliputi legalitas dan administrasi pengajaran serta kemahasiswaan, pengelolaan anggaran dan penjadwalan perkuliahan, tindak lanjut hasil rapat evaluasi serta aspirasi mahasantri, penanganan dinamika akademik dan kemahasiswaan, hingga koordinasi rencana dauroh dan pelaporan kepada yayasan.`;
+
+      ['1', '2', '3', '4', '5'].forEach(catId => {
+        const ul = document.getElementById(`doc-cat-${catId}`);
+        const items = logs.filter(l => l.category === catId);
+        if (items.length === 0) {
+          ul.innerHTML = `<li class="italic text-gray-600">Tidak ada catatan kegiatan khusus pada bidang ini selama periode ${periodTitle}.</li>`;
+        } else {
+          ul.innerHTML = items.map(it => `<li>${escapeHTML(it.description)}</li>`).join('');
+        }
+      });
+
+      const issuesContainer = document.getElementById('doc-issues-container');
+      const itemsWithIssues = logs.filter(l => l.issue && l.issue.trim() !== '');
+      if (itemsWithIssues.length === 0) {
+        issuesContainer.innerHTML = `
+          <div>
+            <div>1. <strong>Kendala 1:</strong> Dinamika penyesuaian jadwal perkuliahan serta sinkronisasi administrasi akademik dan kemahasiswaan di lapangan.</div>
+            <div class="pl-4">• <strong>Solusi:</strong> Melakukan komunikasi dan koordinasi intensif bersama jajaran pimpinan, dosen pengampu, serta pengurus asrama.</div>
+          </div>
+        `;
+      } else {
+        issuesContainer.innerHTML = itemsWithIssues.map((it, idx) => `
+          <div class="mb-2">
+            <div>${idx + 1}. <strong>Kendala ${idx + 1}:</strong> ${escapeHTML(it.issue)}</div>
+            <div class="pl-4">• <strong>Solusi:</strong> ${escapeHTML(it.solution || 'Dilakukan pembahasan bersama jajaran pimpinan untuk menetapkan langkah penyelesaian yang tepat.')}</div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('doc-next-period-upper').textContent = nextPeriodUpper;
+      document.getElementById('doc-next-plans').innerHTML = `
+        <p>Penyelesaian administrasi legalitas pengajar, SK mengajar dosen, serta distribusi kelengkapan akademik mahasiswa.</p>
+        <p>Pelaksanaan dan pengawalan rangkaian agenda akademik maupun dauroh yang telah dijadwalkan pada bulan ${getNextMonthYearIndo(ym)}.</p>
+        <p>Pemantauan lanjutan terkait pendataan mahasiswa, kondisi kesehatan/kehadiran perkuliahan, serta evaluasi kebutuhan akademik dan asrama.</p>
+      `;
+
+      document.getElementById('doc-closing').textContent =
+        `Demikian laporan kegiatan bulanan ini disusun dengan sebenarnya sebagai bentuk pertanggungjawaban pelaksanaan tugas serta bahan pertimbangan bagi pengurus Yayasan As-Sunnah Makassar dalam proses pencairan hak dan upah bulanan periode ${periodTitle}.`;
+      document.getElementById('doc-sign-place-date').textContent = getLastDayOfMonthFormatted(ym, profile.city);
+      document.getElementById('doc-sign-role').textContent = profile.role;
+      document.getElementById('doc-sign-name').textContent = profile.name;
+
+      const photosLogs = logs.filter(l => l.photo);
+      const attSection = document.getElementById('doc-attachments-section');
+      const attGrid = document.getElementById('doc-attachments-grid');
+
+      if (photosLogs.length > 0) {
+        attSection.classList.remove('hidden');
+        document.getElementById('doc-att-period').textContent = periodUpper;
+        attGrid.innerHTML = photosLogs.map((it, idx) => `
+          <div class="border border-black p-2 avoid-break text-center">
+            <img src="${it.photo}" alt="Lampiran ${idx + 1}" class="w-full h-44 object-cover mb-1.5" />
+            <div class="text-[9.5pt] font-bold">Dokumentasi ${idx + 1} (${formatIndonesianDate(it.date)})</div>
+            <div class="text-[9pt] text-left mt-0.5">${escapeHTML(it.description)}</div>
+          </div>
+        `).join('');
+      } else {
+        attSection.classList.add('hidden');
+        attGrid.innerHTML = '';
+      }
+
+      if (notify) showToast(`Rekap laporan periode ${periodTitle} berhasil disusun!`);
+    }
+
+    async function generateReportWithAI() {
+      const ym = document.getElementById('report-month').value || '2026-11';
+      const periodTitle = formatMonthYearIndo(ym);
+      const nextPeriodTitle = getNextMonthYearIndo(ym);
+      const profile = getProfile();
+
+      const logs = allActivitiesCache
+        .filter(item => item.date.startsWith(ym))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (logs.length === 0) {
+        showToast(`Belum ada log harian di bulan ${periodTitle} untuk dirangkum AI.`, 'error');
+        return;
+      }
+
+      generateStandardReport(false);
+      const btn = document.getElementById('btn-ai-compose');
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyusun Narasi AI...</span>`;
+      lucide.createIcons();
+
+      try {
+        const logSummaryText = logs.map((l, i) =>
+          `${i + 1}. [${l.date}] Bidang ${l.category} (${CATEGORIES[l.category]}): ${l.description}` +
+          (l.issue ? ` | Kendala: ${l.issue}` : '') +
+          (l.solution ? ` | Solusi: ${l.solution}` : '')
+        ).join('\n');
+
+        const payload = {
+          contents: [{ parts: [{ text: `Susun rekap laporan bulanan periode ${periodTitle} untuk ${profile.unit} berdasarkan log berikut:\n\n${logSummaryText}` }] }],
+          systemInstruction: { parts: [{ text: `Susun ulang catatan kegiatan harian pimpinan menjadi bahasa laporan resmi perguruan tinggi dalam Bahasa Indonesia. Kelompokkan HANYA ke 5 bidang: bidang1 (Manajerial), bidang2 (Akademik), bidang3 (Keuangan & Adm), bidang4 (Kemahasiswaan), bidang5 (Sarpras & Atribut).` }] },
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                ringkasanEksekutif: { type: "STRING" },
+                bidang1: { type: "ARRAY", items: { type: "STRING" } },
+                bidang2: { type: "ARRAY", items: { type: "STRING" } },
+                bidang3: { type: "ARRAY", items: { type: "STRING" } },
+                bidang4: { type: "ARRAY", items: { type: "STRING" } },
+                bidang5: { type: "ARRAY", items: { type: "STRING" } },
+                kendalaSolusi: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: { kendala: { type: "STRING" }, solusi: { type: "STRING" } },
+                    required: ["kendala", "solusi"]
+                  }
+                },
+                rencanaTindakLanjut: { type: "ARRAY", items: { type: "STRING" } }
+              },
+              required: ["ringkasanEksekutif", "bidang1", "bidang2", "bidang3", "bidang4", "bidang5", "kendalaSolusi", "rencanaTindakLanjut"]
+            }
+          }
+        };
+
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text);
+
+        document.getElementById('doc-executive-summary').textContent = parsed.ringkasanEksekutif;
+        const mapList = (elId, arr) => {
+          const el = document.getElementById(elId);
+          if (arr && arr.length > 0) el.innerHTML = arr.map(txt => `<li>${escapeHTML(txt)}</li>`).join('');
+        };
+        mapList('doc-cat-1', parsed.bidang1);
+        mapList('doc-cat-2', parsed.bidang2);
+        mapList('doc-cat-3', parsed.bidang3);
+        mapList('doc-cat-4', parsed.bidang4);
+        mapList('doc-cat-5', parsed.bidang5);
+
+        if (parsed.kendalaSolusi?.length > 0) {
+          document.getElementById('doc-issues-container').innerHTML = parsed.kendalaSolusi.map((ks, idx) => `
+            <div class="mb-2">
+              <div>${idx + 1}. <strong>Kendala ${idx + 1}:</strong> ${escapeHTML(ks.kendala)}</div>
+              <div class="pl-4">• <strong>Solusi:</strong> ${escapeHTML(ks.solusi)}</div>
+            </div>
+          `).join('');
+        }
+        if (parsed.rencanaTindakLanjut?.length > 0) {
+          document.getElementById('doc-next-plans').innerHTML = parsed.rencanaTindakLanjut.map(rtl => `<p>${escapeHTML(rtl)}</p>`).join('');
+        }
+        showToast('Laporan bulanan berhasil disusun rapi oleh AI!');
+      } catch (err) {
+        showToast('Menampilkan rekap otomatis standar.', 'info');
+        generateStandardReport(false);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        lucide.createIcons();
+      }
+    }
+
+    function printReportPDF() {
+      showToast('Membuka dialog Cetak / Simpan sebagai PDF...', 'info');
+      setTimeout(() => window.print(), 300);
+    }
+
+    function exportToWordDoc() {
+      const ym = document.getElementById('report-month').value || '2026-11';
+      const periodTitle = formatMonthYearIndo(ym);
+      const kopBase64 = localStorage.getItem(STORAGE_KOP_KEY);
+
+      const kopSection = kopBase64
+        ? `<div style="text-align:center; margin-bottom:12pt;"><img src="${kopBase64}" style="width:100%; max-height:130px;" /></div>`
+        : `<table style="width:100%; border-bottom: 3pt double #000000; padding-bottom: 6pt; margin-bottom: 12pt;"><tr><td style="text-align:center;"><div style="font-size:10pt; font-weight:bold;">YAYASAN AS-SUNNAH MAKASSAR</div><div style="font-size:14pt; font-weight:bold;">MA'HAD ALY AS-SUNNAH MAKASSAR</div><div style="font-size:9pt; font-style:italic;">Jl. Baji Rupa No. 8 Makassar, Sulawesi Selatan • Telp/WA: (0411) 854211</div></td></tr></table>`;
+
+      const unitTitle = document.getElementById('doc-unit-title').innerText;
+      const periodUpper = document.getElementById('doc-period-upper').innerText;
+      const repName = document.getElementById('doc-reporter-name').innerText;
+      const repRole = document.getElementById('doc-reporter-role').innerText;
+      const repUnit = document.getElementById('doc-reporter-unit').innerText;
+      const repPeriod = document.getElementById('doc-period-title').innerText;
+      const execSummary = document.getElementById('doc-executive-summary').innerHTML;
+      const cat1HTML = document.getElementById('doc-cat-1').innerHTML;
+      const cat2HTML = document.getElementById('doc-cat-2').innerHTML;
+      const cat3HTML = document.getElementById('doc-cat-3').innerHTML;
+      const cat4HTML = document.getElementById('doc-cat-4').innerHTML;
+      const cat5HTML = document.getElementById('doc-cat-5').innerHTML;
+      const issuesHTML = document.getElementById('doc-issues-container').innerHTML;
+      const nextPeriodUpper = document.getElementById('doc-next-period-upper').innerText;
+      const nextPlansHTML = document.getElementById('doc-next-plans').innerHTML;
+      const closingHTML = document.getElementById('doc-closing').innerHTML;
+      const signDate = document.getElementById('doc-sign-place-date').innerText;
+      const signRole = document.getElementById('doc-sign-role').innerText;
+      const signName = document.getElementById('doc-sign-name').innerText;
+
+      const wordDocumentContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Laporan Kegiatan Bulanan - ${periodTitle}</title>
+        <style>@page { size: A4 portrait; margin: 2cm; } body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.4; color: #000; } p { margin: 0 0 6pt 0; text-align: justify; } ul { margin: 2pt 0 8pt 18pt; padding: 0; } li { margin-bottom: 3pt; text-align: justify; } .section-title { font-weight: bold; text-transform: uppercase; margin-top: 10pt; margin-bottom: 4pt; }</style>
+        </head><body>
+          ${kopSection}
+          <div style="text-align:center; font-weight:bold; font-size:12pt; margin-bottom:14pt;">LAPORAN KEGIATAN BULANAN PIMPINAN<br/>${unitTitle}<br/>PERIODE: ${periodUpper}</div>
+          <div class="section-title">A. IDENTITAS PELAPOR</div>
+          <table style="width:100%; border-collapse:collapse; margin-bottom:8pt;">
+            <tr><td style="width:18pt;">•</td><td style="width:120pt;">Nama Pelapor</td><td style="width:10pt;">:</td><td style="font-weight:bold;">${repName}</td></tr>
+            <tr><td>•</td><td>Jabatan</td><td>:</td><td>${repRole}</td></tr>
+            <tr><td>•</td><td>Unit Kerja</td><td>:</td><td>${repUnit}</td></tr>
+            <tr><td>•</td><td>Periode Laporan</td><td>:</td><td>${repPeriod}</td></tr>
+          </table>
+          <div class="section-title">B. PENGANTAR &amp; RINGKASAN EKSEKUTIF</div><p>${execSummary}</p>
+          <div class="section-title">C. RINCIAN PELAKSANAAN KEGIATAN UTAMA</div>
+          <div style="font-weight:bold; margin-top:4pt;">1. Bidang Manajerial, Kelembagaan, dan Kebijakan</div><ul>${cat1HTML}</ul>
+          <div style="font-weight:bold; margin-top:4pt;">2. Bidang Akademik, Kurikulum &amp; Dosen</div><ul>${cat2HTML}</ul>
+          <div style="font-weight:bold; margin-top:4pt;">3. Bidang Keuangan, Tata Tertib &amp; Administrasi</div><ul>${cat3HTML}</ul>
+          <div style="font-weight:bold; margin-top:4pt;">4. Bidang Kemahasiswaan &amp; Pelayanan Akademik</div><ul>${cat4HTML}</ul>
+          <div style="font-weight:bold; margin-top:4pt;">5. Bidang Sarana, Prasarana &amp; Atribut</div><ul>${cat5HTML}</ul>
+          <div class="section-title">D. KENDALA DAN SOLUSI</div><div>${issuesHTML}</div>
+          <div class="section-title">E. RENCANA TINDAK LANJUT BULAN DEPAN (${nextPeriodUpper})</div><div>${nextPlansHTML}</div>
+          <div class="section-title">F. PENUTUP</div><p>${closingHTML}</p>
+          <table style="width:100%; margin-top:20pt; border-collapse:collapse;"><tr><td style="width:52%;"></td><td style="width:48%; vertical-align:top;">${signDate}<br/>${signRole}<br/><br/><br/><br/><span style="font-weight:bold; text-decoration:underline;">${signName}</span></td></tr></table>
+        </body></html>
+      `;
+
+      const blob = new Blob(['\ufeff', wordDocumentContent], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Laporan_Bulanan_Pimpinan_${periodTitle.replace(/\s+/g, '_')}.doc`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Dokumen Word berhasil diunduh!');
+    }
+
+    async function exportBackupJSON() {
+      const backupObj = {
+        app: 'e-Laporan Pimpinan Mahad Aly As-Sunnah Makassar',
+        exportedAt: new Date().toISOString(),
+        profile: getProfile(),
+        kopImage: localStorage.getItem(STORAGE_KOP_KEY) || null,
+        activities: allActivitiesCache
+      };
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_eLaporan_MahadAly_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File backup JSON berhasil diunduh!');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.activities)) throw new Error('Format JSON tidak valid');
+          if (data.profile) localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(data.profile));
+          if (data.kopImage) localStorage.setItem(STORAGE_KOP_KEY, data.kopImage);
+          for (const act of data.activities) await dbSaveActivity(act);
+          await dbGetAllActivities();
+          updateHeaderAndDashboardProfile();
+          loadProfileToSettingsForm();
+          showToast(`Berhasil memulihkan ${data.activities.length} catatan kegiatan!`);
+        } catch (err) {
+          showToast('File backup tidak valid.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    async function restoreSampleDataNovember2026() {
+      for (const item of SAMPLE_ACTIVITIES_NOV_2026) await dbSaveActivity(item);
+      await dbGetAllActivities();
+      document.getElementById('filter-month').value = '2026-11';
+      document.getElementById('report-month').value = '2026-11';
+      updateHeaderAndDashboardProfile();
+      showToast('Contoh data kegiatan November 2026 berhasil dimuat!');
+    }
+
+    function confirmClearAllData() {
+      showConfirm('Hapus Seluruh Data?', 'Semua catatan dan foto akan dihapus dari perangkat ini.', async () => {
+        await dbClearAll();
+        localStorage.removeItem(STORAGE_PROFILE_KEY);
+        localStorage.removeItem(STORAGE_KOP_KEY);
+        await dbGetAllActivities();
+        updateHeaderAndDashboardProfile();
+        loadProfileToSettingsForm();
+        showToast('Seluruh data berhasil dibersihkan.', 'info');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      await setupAndroidPWAWithLogo();
+
+      const todayISO = new Date().toISOString().split('T')[0];
+      document.getElementById('input-date').value = todayISO;
+      document.getElementById('filter-month').value = '2026-11';
+      document.getElementById('report-month').value = '2026-11';
+
+      await initDB();
+      const existing = await dbGetAllActivities();
+
+      if (existing.length === 0 && !localStorage.getItem(STORAGE_SEEDED_KEY)) {
+        for (const item of SAMPLE_ACTIVITIES_NOV_2026) await dbSaveActivity(item);
+        localStorage.setItem(STORAGE_SEEDED_KEY, 'true');
+        await dbGetAllActivities();
+      }
+
+      updateHeaderAndDashboardProfile();
+      generateStandardReport(false);
+    });
+  </script>
+</body>
+</html>
