@@ -261,7 +261,7 @@
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
               </div>
               <div class="text-xs text-emerald-950 leading-relaxed">
-                <strong>Otomatisasi AI &amp; Simpan Permanen:</strong> Setiap catatan kegiatan &amp; kendala langsung tersimpan ganda di perangkat Anda, dikelompokkan ke <strong>5 Bidang Utama</strong>, dirumuskan solusinya, serta diperbarui ke <strong>Ringkasan Eksekutif &amp; Rencana Tindak Lanjut</strong>.
+                <strong>Otomatisasi AI &amp; Simpan Permanen:</strong> Cukup tulis kegiatan &amp; kendala. AI mengelompokkan ke <strong>5 Bidang</strong>, merumuskan <strong>Solusi</strong>, membuat ringkasan bidang singkat, dan menyusun tindak lanjut dari kendala/solusi.
               </div>
             </div>
 
@@ -387,7 +387,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-bold text-base text-slate-800">Penyusunan Laporan Bulanan</h2>
-              <p class="text-xs text-slate-500">Pilih periode, susun rekap otomatis sesuai data terbaru, lalu simpan perubahan.</p>
+              <p class="text-xs text-slate-500">Ringkasan merujuk bidang laporan &amp; tindak lanjut merujuk kendala/solusi.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="report-month" class="text-xs font-bold text-slate-600 shrink-0">Periode:</label>
@@ -686,7 +686,7 @@
     const STORAGE_PROFILE_KEY = 'mahad_aly_reporter_profile_v1';
     const STORAGE_KOP_KEY = 'mahad_aly_kop_surat_v1';
     const STORAGE_SEEDED_KEY = 'mahad_aly_seeded_nov2026_v2';
-    const STORAGE_AI_CACHE_KEY = 'mahad_aly_ai_report_cache_v1';
+    const STORAGE_AI_CACHE_KEY = 'mahad_aly_ai_report_cache_v2';
     const STORAGE_ACTIVITIES_BACKUP_KEY = 'mahad_aly_activities_local_backup_v1';
     const STORAGE_MANUAL_EDITS_KEY = 'mahad_aly_manual_report_edits_v1';
     const STORAGE_LAST_MONTH_KEY = 'mahad_aly_last_selected_month_v1';
@@ -1810,55 +1810,42 @@ Tugas Anda:
     function buildDynamicNarrativeFromLogs(logs, profile, periodTitle, nextPeriodTitle) {
       if (!logs || logs.length === 0) {
         return {
-          execSummary: `Laporan kegiatan bulanan ini disusun sebagai bentuk akuntabilitas pelaksanaan tugas manajerial dan akademik di ${profile.unit} selama bulan ${periodTitle}. Belum terdapat catatan kegiatan yang diinput pada periode ini.`,
+          execSummary: `Laporan bulanan ${periodTitle} ini memuat rekapitulasi pelaksanaan tugas di ${profile.unit} berdasarkan bidang yang dilaporkan. Belum ada kegiatan tercatat pada periode ini.`,
           nextPlans: [
-            `Penyusunan dan pengawalan program kerja prioritas di lingkungan ${profile.unit} untuk periode ${nextPeriodTitle}.`,
-            `Penguatan koordinasi manajerial, akademik, administrasi, dan pelayanan kemahasiswaan secara berkala.`
+            `Melaksanakan pemantauan dan tindak lanjut program kerja ${profile.unit} pada periode ${nextPeriodTitle}.`
           ]
         };
       }
 
-      const activeCatNames = [];
-      ['1', '2', '3', '4', '5'].forEach(catId => {
-        if (logs.some(l => l.category === catId)) {
-          activeCatNames.push(CATEGORIES[catId].replace(/^Bidang\s+/i, '').toLowerCase());
-        }
-      });
+      // Ringkasan eksekutif singkat merujuk pada bidang-bidang yang dilaporkan (bukan mengulang uraian butir)
+      const activeFields = ['1', '2', '3', '4', '5']
+        .filter(catId => logs.some(l => l.category === catId))
+        .map(catId => `${catId}. ${CATEGORIES[catId]}`);
 
-      const highlights = logs.slice(0, 4).map(l => {
-        let clean = l.description.trim().replace(/\.$/, '');
-        return clean.charAt(0).toLowerCase() + clean.slice(1);
-      });
+      const fieldsText = activeFields.length > 0
+        ? `mencakup ${activeFields.join('; ')}`
+        : 'pada bidang tugas yang dilaporkan';
 
-      const bidangPhrase = activeCatNames.length > 0
-        ? `yang mencakup ${activeCatNames.join(', ')}`
-        : 'pada seluruh lini manajerial dan akademik';
+      const execSummary = `Laporan kegiatan bulanan periode ${periodTitle} ini menyajikan ringkasan pelaksanaan tugas di ${profile.unit} (${logs.length} kegiatan) yang ${fieldsText}, sebagai bentuk pertanggungjawaban kinerja pimpinan.`;
 
-      const highlightPhrase = highlights.length > 0
-        ? ` Adapun capaian dan pelaksanaan kegiatan utama meliputi upaya ${highlights.join('; ')}.`
-        : '';
-
-      const execSummary = `Laporan kegiatan bulanan ini disusun sebagai bentuk pertanggungjawaban dan akuntabilitas pelaksanaan tugas pimpinan di ${profile.unit} selama periode ${periodTitle} (${logs.length} agenda tercatat), ${bidangPhrase}.${highlightPhrase}`;
-
+      // Rencana tindak lanjut singkat & spesifik dari kendala / solusi yang ada
       const nextPlans = [];
-      const itemsWithIssues = logs.filter(l => l.issue && l.issue.trim() !== '');
+      const itemsWithIssues = logs.filter(l => (l.issue && l.issue.trim() !== '') || (l.solution && l.solution.trim() !== ''));
+
       if (itemsWithIssues.length > 0) {
-        const issueTopics = itemsWithIssues
-          .slice(0, 2)
-          .map(it => it.issue.trim().replace(/\.$/, '').toLowerCase())
-          .join(' serta ');
-        nextPlans.push(`Evaluasi dan pemantauan berkelanjutan atas implementasi solusi terhadap dinamika ${issueTopics} pada periode ${nextPeriodTitle}.`);
-      }
-
-      const recentLogs = [...logs].reverse().slice(0, 2);
-      recentLogs.forEach(rl => {
-        const cleanDesc = rl.description.trim().replace(/\.$/, '');
-        const lowerFirst = cleanDesc.charAt(0).toLowerCase() + cleanDesc.slice(1);
-        nextPlans.push(`Tindak lanjut, pengawalan, dan finalisasi pelaksanaan terkait ${lowerFirst} pada bulan ${nextPeriodTitle}.`);
-      });
-
-      if (nextPlans.length < 3) {
-        nextPlans.push(`Konsolidasi laporan kinerja dan penyelarasan program kerja pimpinan bersama jajaran pengelola ${profile.unit} di bulan ${nextPeriodTitle}.`);
+        itemsWithIssues.forEach(it => {
+          const sol = (it.solution || '').trim().replace(/\.$/, '');
+          const iss = (it.issue || '').trim().replace(/\.$/, '');
+          if (sol) {
+            const lowerSol = sol.charAt(0).toLowerCase() + sol.slice(1);
+            nextPlans.push(`Menindaklanjuti solusi (${lowerSol}) pada ${nextPeriodTitle}.`);
+          } else if (iss) {
+            const lowerIss = iss.charAt(0).toLowerCase() + iss.slice(1);
+            nextPlans.push(`Menyelesaikan dan memantau penanganan kendala (${lowerIss}) pada ${nextPeriodTitle}.`);
+          }
+        });
+      } else {
+        nextPlans.push(`Mempertahankan kelancaran pelaksanaan tugas pada ${activeFields.join(', ') || 'seluruh bidang'} di bulan ${nextPeriodTitle}.`);
       }
 
       return { execSummary, nextPlans };
@@ -1933,8 +1920,8 @@ Tugas Anda:
       if (itemsWithIssues.length === 0) {
         issuesContainer.innerHTML = `
           <div>
-            <div>1. <strong>Kendala 1:</strong> Tidak ditemukan kendala signifikan yang menghambat pelaksanaan program kerja selama periode ${periodTitle}.</div>
-            <div class="pl-4">• <strong>Solusi:</strong> Mempertahankan koordinasi rutin antarbidang dan pemantauan berkala guna menjaga kelancaran operasional.</div>
+            <div>1. <strong>Kendala 1:</strong> Tidak ada kendala signifikan pada periode ${periodTitle}.</div>
+            <div class="pl-4">• <strong>Solusi:</strong> Menjaga koordinasi rutin antarbidang agar pelaksanaan program tetap berjalan sesuai rencana.</div>
           </div>
         `;
       } else {
@@ -2012,20 +1999,20 @@ Tugas Anda:
           (l.solution ? ` | Solusi: ${l.solution}` : '')
         ).join('\n');
 
-        const systemInstruction = `Anda adalah sekretaris eksekutif dan penyusun laporan resmi pimpinan perguruan tinggi Islam (${profile.unit}).
-Tugas Anda adalah meregenerate seluruh bagian laporan bulanan secara DINAMIS dan SPESIFIK berdasarkan daftar kegiatan harian bulan ${periodTitle} yang diberikan pengguna (JANGAN pernah menyalin contoh bulan lain yang tidak ada dalam daftar log):
-1. "ringkasanEksekutif": 1 paragraf formal dan padat yang merangkum keseluruhan fokus kegiatan nyata pada bulan ${periodTitle} berdasarkan log di bawah.
+        const systemInstruction = `Anda adalah sekretaris eksekutif untuk pimpinan ${profile.unit}.
+Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
+1. "ringkasanEksekutif": HARUS SINGKAT (maksimal 1-2 kalimat padat). Jangan mengulang atau merinci isi kegiatan satu per satu; cukup rangkum cakupan bidang-bidang laporan yang aktif pada periode ${periodTitle}.
 2. "bidang1" s.d. "bidang5": Kelompokkan butir-butir kegiatan secara baku ke 5 bidang resmi:
    - bidang1: Bidang Manajerial, Kelembagaan, dan Kebijakan
    - bidang2: Bidang Akademik, Kurikulum & Dosen
    - bidang3: Bidang Keuangan, Tata Tertib & Administrasi
    - bidang4: Bidang Kemahasiswaan & Pelayanan Akademik
    - bidang5: Bidang Sarana, Prasarana & Atribut
-3. "kendalaSolusi": Rangkum kendala nyata yang tercatat beserta solusi manajerialnya.
-4. "rencanaTindakLanjut": Susun 3 sampai 4 poin rencana tindak lanjut konkret untuk bulan depan (${nextPeriodTitle}) yang merupakan kelanjutan langsung dari kegiatan dan kendala pada bulan ${periodTitle}.`;
+3. "kendalaSolusi": Rangkum kendala yang ada beserta solusinya secara ringkas dan jelas.
+4. "rencanaTindakLanjut": Susun poin-poin tindak lanjut SINGKAT untuk bulan depan (${nextPeriodTitle}) yang diturunkan langsung dari KENDALA dan SOLUSI yang ada pada bulan ${periodTitle}.`;
 
         const payload = {
-          contents: [{ parts: [{ text: `Regenerate laporan bulanan periode ${periodTitle} untuk ${profile.unit} (tindak lanjut untuk ${nextPeriodTitle}) berdasarkan data log aktual berikut:\n\n${logSummaryText}` }] }],
+          contents: [{ parts: [{ text: `Susun laporan periode ${periodTitle} untuk ${profile.unit} (tindak lanjut ${nextPeriodTitle}) dari data log berikut:\n\n${logSummaryText}` }] }],
           systemInstruction: { parts: [{ text: systemInstruction }] },
           generationConfig: {
             responseMimeType: "application/json",
@@ -2063,9 +2050,9 @@ Tugas Anda adalah meregenerate seluruh bagian laporan bulanan secara DINAMIS dan
         applyAINarrativeToDocument(parsed);
         saveCachedAIReport(ym, computeLogsSignature(logs), parsed);
 
-        if (manualTrigger) showToast(`Pengantar, rincian, & tindak lanjut ${periodTitle} berhasil diregenerate AI!`);
+        if (manualTrigger) showToast(`Ringkasan singkat & tindak lanjut ${periodTitle} diperbarui oleh AI!`);
       } catch (err) {
-        if (manualTrigger) showToast('Mode offline: Pengantar & tindak lanjut disusun dinamis dari log terbaru.', 'info');
+        if (manualTrigger) showToast('Mode offline: Ringkasan bidang & tindak lanjut solusi disusun otomatis.', 'info');
         generateSmartReport(false);
       } finally {
         btn.disabled = false;
