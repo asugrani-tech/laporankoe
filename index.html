@@ -137,7 +137,7 @@
             <i data-lucide="smartphone" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Pasang App</span>
           </button>
-          <button type="button" onclick="switchTab('pengaturan')" title="Profil &amp; Kop Surat" class="p-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-900 active:scale-95 transition border border-emerald-700/50">
+          <button type="button" onclick="switchTab('pengaturan')" title="Profil, API Key &amp; Kop Surat" class="p-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-900 active:scale-95 transition border border-emerald-700/50">
             <i data-lucide="building-2" class="w-4 h-4 text-emerald-100"></i>
           </button>
           <button type="button" onclick="exitApplication()" title="Simpan &amp; Keluar Aplikasi" class="px-2.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 transition text-white font-bold text-xs flex items-center gap-1 shadow-sm border border-rose-500/50">
@@ -261,7 +261,7 @@
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
               </div>
               <div class="text-xs text-emerald-950 leading-relaxed">
-                <strong>Smart Tata Naskah Dinas:</strong> Tulis catatan kegiatan &amp; kendala secara ringkas. Sistem otomatis memformalkan bahasa pimpinan, memetakan ke <strong>5 Bidang</strong>, merumuskan <strong>Solusi</strong> spesifik, serta menyusun pengantar &amp; tindak lanjut.
+                <strong>Input Bahasa Santai Sehari-hari:</strong> Cukup ketik catatan apa adanya. AI otomatis mengubah menjadi bahasa pimpinan yang formal, mengelompokkan ke <strong>5 Bidang</strong>, dan menjawab kendala secara nyambung.
               </div>
             </div>
 
@@ -269,7 +269,7 @@
               <label for="input-description" class="block text-xs font-semibold text-slate-700 mb-1.5">
                 Uraian Pelaksanaan Kegiatan <span class="text-rose-500">*</span>
               </label>
-              <textarea id="input-description" rows="4" required placeholder="Tulis satu atau beberapa kegiatan hari ini secara bebas..." class="w-full rounded-2xl border border-slate-300 bg-slate-50/70 p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20 outline-none transition"></textarea>
+              <textarea id="input-description" rows="4" required placeholder="Tulis satu atau beberapa kegiatan hari ini dengan bahasa santai..." class="w-full rounded-2xl border border-slate-300 bg-slate-50/70 p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/20 outline-none transition"></textarea>
             </div>
 
             <div class="bg-amber-50/60 border border-amber-200/70 rounded-2xl p-3.5 space-y-2.5">
@@ -278,9 +278,9 @@
                   <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600"></i>
                   <span class="text-xs font-bold">Kendala yang Dihadapi (Opsional)</span>
                 </div>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Solusi Spesifik Otomatis</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Solusi Otomatis AI</span>
               </div>
-              <textarea id="input-issue" rows="2" placeholder="Tuliskan kendala di lapangan (jika ada). Sistem akan merumuskan solusinya..." class="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-amber-600 outline-none transition"></textarea>
+              <textarea id="input-issue" rows="2" placeholder="Tuliskan kendala/pertanyaan di lapangan (jika ada). AI akan merumuskan solusinya..." class="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-amber-600 outline-none transition"></textarea>
             </div>
 
             <div id="edit-advanced-panel" class="hidden bg-slate-100/90 border border-slate-200 rounded-2xl p-3.5 space-y-3">
@@ -387,7 +387,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-bold text-base text-slate-800">Penyusunan Laporan Bulanan</h2>
-              <p class="text-xs text-slate-500">Bahasa formal pimpinan, solusi spesifik &amp; tindak lanjut anti-duplikasi.</p>
+              <p class="text-xs text-slate-500">Bahasa formal pimpinan, solusi nyambung &amp; tindak lanjut anti-duplikasi.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="report-month" class="text-xs font-bold text-slate-600 shrink-0">Periode:</label>
@@ -398,12 +398,12 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button type="button" onclick="generateSmartReport(true)" class="py-2.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold text-xs flex items-center justify-center gap-2 transition">
               <i data-lucide="list-checks" class="w-4 h-4 text-emerald-700"></i>
-              <span>Rekap Dinamis dari Log</span>
+              <span>Rekap Tata Naskah Lokal</span>
             </button>
 
             <button type="button" id="btn-ai-compose" onclick="generateReportWithAI(true)" class="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-2 transition">
               <i data-lucide="sparkles" class="w-4 h-4 text-amber-200"></i>
-              <span>Regenerate Narasi Formal</span>
+              <span>Regenerate Lengkap AI Gemini</span>
             </button>
           </div>
 
@@ -536,8 +536,35 @@
         </div>
       </section>
 
-      <!-- TAB 4: PROFIL & KOP SURAT -->
+      <!-- TAB 4: PROFIL, API KEY & KOP SURAT -->
       <section id="tab-pengaturan" class="tab-content space-y-4 hidden">
+        <!-- Kartu Pengaturan Gemini API Key -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border-2 border-amber-400/90 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="key-round" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-base text-slate-800">Koneksi AI Gemini Penuh (Gratis)</h2>
+                <p class="text-xs text-slate-500">Agar catatan santai Anda diolah langsung oleh otak AI Gemini seperti saat chat.</p>
+              </div>
+            </div>
+            <span id="api-key-status-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0">Belum Diisi</span>
+          </div>
+
+          <div class="flex gap-2">
+            <input type="text" id="set-gemini-key" autocomplete="off" spellcheck="false" placeholder="Tempel Gemini API Key (AIzaSy...)" class="flex-1 rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:border-emerald-700 focus:bg-white outline-none">
+            <button type="button" onclick="saveGeminiApiKey()" class="px-4 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-display font-bold text-xs shrink-0 shadow-sm transition">
+              Simpan Key
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Dapatkan kunci gratis di <strong>aistudio.google.com/apikey</strong>. Jika dikosongkan, aplikasi tetap berjalan memakai mesin tata naskah lokal.
+          </p>
+        </div>
+
+        <!-- Kartu Pasang PWA -->
         <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 rounded-3xl p-5 text-white shadow-md flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shrink-0 shadow-sm">
@@ -553,6 +580,7 @@
           </button>
         </div>
 
+        <!-- Kartu Kop Surat -->
         <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-4">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
@@ -582,6 +610,7 @@
           </div>
         </div>
 
+        <!-- Kartu Identitas Pelapor -->
         <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-4">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
@@ -619,6 +648,7 @@
           </form>
         </div>
 
+        <!-- Kartu Backup JSON -->
         <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-3.5">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
@@ -690,6 +720,7 @@
     const STORAGE_ACTIVITIES_BACKUP_KEY = 'mahad_aly_activities_local_backup_v1';
     const STORAGE_MANUAL_EDITS_KEY = 'mahad_aly_manual_report_edits_v1';
     const STORAGE_LAST_MONTH_KEY = 'mahad_aly_last_selected_month_v1';
+    const STORAGE_GEMINI_API_KEY = 'mahad_aly_gemini_api_key_v1';
 
     const CATEGORIES = {
       '1': 'Bidang Manajerial, Kelembagaan, dan Kebijakan',
@@ -825,7 +856,7 @@
         id: 'nov-2026-01',
         date: '2026-11-03',
         category: '2',
-        description: "Meminta agar para pengajar di-SK-kan untuk kegiatan pengajaran Ma'had Aly serta menginstruksikan pembuatan SK Mengajar Dosen.",
+        description: "Meminta agar para pengajar diterbitkan Surat Keputusan (SK) penugasannya untuk kegiatan pengajaran Ma'had Aly serta menginstruksikan pembuatan SK Mengajar Dosen.",
         issue: '',
         solution: '',
         photo: null
@@ -834,7 +865,7 @@
         id: 'nov-2026-02',
         date: '2026-11-06',
         category: '2',
-        description: "Menyampaikan pembaruan (update) jadwal mata kuliah di Ma'had Aly dan mekanisme perubahan jadwal nonpermanen melalui grup pengajar.",
+        description: "Menyampaikan pembaruan jadwal mata kuliah di Ma'had Aly dan mekanisme perubahan jadwal nonpermanen melalui grup pengajar.",
         issue: 'Penyesuaian perubahan jadwal perkuliahan yang bersifat nonpermanen di lapangan.',
         solution: 'Mengomunikasikan mekanisme perubahan jadwal secara terbuka melalui grup pengajar.',
         photo: null
@@ -843,9 +874,9 @@
         id: 'nov-2026-03',
         date: '2026-11-10',
         category: '4',
-        description: 'Membahas terkait adanya mahasiswa yang ingin pindah saat ini dan sedang kuliah di tempat lain, sementara pihak jajaran tidak menerima kepindahan, serta mengomunikasikan cara melihat data mahasiswa di Forlap Dikti.',
+        description: 'Membahas terkait adanya mahasiswa yang ingin pindah saat ini dan sedang kuliah di tempat lain, sementara pihak jajaran tidak menerima kepindahan, serta mengomunikasikan cara melihat data mahasiswa di Forlap Dikti (PDDikti).',
         issue: 'Permohonan pindah kuliah dari mahasiswa yang sedang aktif di kampus lain.',
-        solution: 'Menyelaraskan kebijakan penerimaan pindah sesuai ketentuan jajaran dan melakukan pengecekan data di Forlap Dikti.',
+        solution: 'Menyelaraskan kebijakan penerimaan pindah sesuai ketentuan jajaran dan melakukan pengecekan data di PDDikti.',
         photo: null
       },
       {
@@ -861,7 +892,7 @@
         id: 'nov-2026-05',
         date: '2026-11-16',
         category: '5',
-        description: 'Menindaklanjuti (follow up) almamater dan KTM mahasiswa STAI JIC, serta mengomunikasikan kedatangan jas almamater dan memastikan kesesuaian jumlah serta ukurannya.',
+        description: 'Menindaklanjuti almamater dan KTM mahasiswa STAI JIC, serta mengomunikasikan kedatangan jas almamater dan memastikan kesesuaian jumlah serta ukurannya.',
         issue: '',
         solution: '',
         photo: null
@@ -870,8 +901,8 @@
         id: 'nov-2026-06',
         date: '2026-11-19',
         category: '5',
-        description: 'Menindaklanjuti saran rapat evaluasi terkait pengadaan print di asrama akhwat dan paralel pembelajaran (visual) dari ikhwan untuk sesi Dr. Umar dan Syaikh; menyimpulkan dan mengumumkan tidak disetujuinya print di asrama akhwat serta membahas saran kelas persiapan bahasa.',
-        issue: 'Sinkronisasi aspirasi/saran mahasantri dan asrama (fasilitas print di asrama akhwat dan kelas persiapan bahasa).',
+        description: 'Menindaklanjuti saran rapat evaluasi terkait pengadaan fasilitas pencetakan (printer) di asrama akhwat dan paralel pembelajaran (visual) dari ikhwan untuk sesi Dr. Umar dan Syaikh; menyimpulkan dan mengumumkan tidak disetujuinya printer di asrama akhwat serta membahas saran kelas persiapan bahasa.',
+        issue: 'Sinkronisasi aspirasi/saran mahasantri dan asrama (fasilitas printer di asrama akhwat dan kelas persiapan bahasa).',
         solution: 'Melakukan pembahasan dan penyimpulan kebijakan secara jelas serta menindaklanjuti saran yang dapat difasilitasi.',
         photo: null
       },
@@ -1364,7 +1395,9 @@
         return;
       }
 
-      await generateReportWithAI(false);
+      if (getGeminiApiKey()) {
+        await generateReportWithAI(false);
+      }
     }
 
     function getProfile() {
@@ -1373,6 +1406,39 @@
         return saved ? { ...DEFAULT_PROFILE, ...JSON.parse(saved) } : { ...DEFAULT_PROFILE };
       } catch {
         return { ...DEFAULT_PROFILE };
+      }
+    }
+
+    function getGeminiApiKey() {
+      return (localStorage.getItem(STORAGE_GEMINI_API_KEY) || '').trim();
+    }
+
+    function updateApiKeyStatusBadge() {
+      const badge = document.getElementById('api-key-status-badge');
+      if (!badge) return;
+      const key = getGeminiApiKey();
+      if (key) {
+        badge.textContent = 'Terhubung AI';
+        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 shrink-0';
+      } else {
+        badge.textContent = 'Mode Lokal';
+        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0';
+      }
+    }
+
+    function saveGeminiApiKey() {
+      const input = document.getElementById('set-gemini-key');
+      if (!input) return;
+      const val = input.value.trim();
+      if (val) {
+        localStorage.setItem(STORAGE_GEMINI_API_KEY, val);
+        localStorage.removeItem(STORAGE_AI_CACHE_KEY);
+        updateApiKeyStatusBadge();
+        showToast('Kunci AI Gemini berhasil disimpan! Aplikasi kini terhubung ke AI penuh.');
+      } else {
+        localStorage.removeItem(STORAGE_GEMINI_API_KEY);
+        updateApiKeyStatusBadge();
+        showToast('Kunci AI Gemini dihapus (menggunakan mode tata naskah lokal).', 'info');
       }
     }
 
@@ -1425,6 +1491,9 @@
       document.getElementById('set-role').value = profile.role;
       document.getElementById('set-unit').value = profile.unit;
       document.getElementById('set-city').value = profile.city;
+      const keyInput = document.getElementById('set-gemini-key');
+      if (keyInput) keyInput.value = getGeminiApiKey();
+      updateApiKeyStatusBadge();
       document.getElementById('settings-kop-preview').innerHTML = renderKopSuratHTML();
     }
 
@@ -1486,14 +1555,6 @@
       document.getElementById('input-gallery').value = '';
     }
 
-    /**
-     * SMART OFFLINE ENGINE (Mesin Analisis & Tata Naskah Dinas Lokal)
-     * 1. Mereformulasi bahasa catatan santai menjadi bahasa laporan pimpinan yang formal & baku.
-     * 2. Memecah multi-kegiatan & mengelompokkan ke 5 bidang resmi.
-     * 3. Menghapus duplikasi/kemiripan butir kegiatan dalam bulan yang sama.
-     * 4. Menganalisis konteks spesifik kendala (pin/logo/almamater, contoh SK, beasiswa, absen, dll)
-     *    untuk menghasilkan solusi & rencana tindak lanjut yang unik (anti-template kembar).
-     */
     function polishFormalExecutiveText(rawText, isIssue = false) {
       if (!rawText) return '';
       let text = String(rawText).trim().replace(/\s+/g, ' ');
@@ -1564,26 +1625,34 @@
 
     function detectCategoryByContext(text) {
       const textLower = text.toLowerCase();
-      if (/(beasiswa|ukt|rab|anggaran|keuangan|dana|gaji|upah|honor|tata tertib|administrasi|surat|persuratan|pencairan|pembayaran|sekretaris)/.test(textLower)) {
+      if (/\b(beasiswa|ukt|rab|anggaran|keuangan|dana|gaji|upah|honor|tata tertib|administrasi|surat|persuratan|pencairan|pembayaran|sekretaris)\b/.test(textLower)) {
         return '3';
       }
-      if (/(almamater|jas|bordir|logo|pin|ktm|sarana|prasarana|fasilitas|print|printer|visual|asrama|gedung|inventaris|atribut|perlengkapan|pembelanjaan)/.test(textLower)) {
+      if (/\b(almamater|jas|bordir|logo|pin|ktm|sarana|prasarana|fasilitas|print|printer|visual|asrama|gedung|inventaris|atribut|perlengkapan|pembelanjaan)\b/.test(textLower)) {
         return '5';
       }
-      if (/(mahasiswa|mahasantri|sakit|kesehatan|pelayanan akademik|forlap|dikti|pddikti|kelas persiapan|pindah kuliah|ketua kelas|melengkapi absen)/.test(textLower)) {
+      if (/\b(mahasiswa|mahasantri|sakit|kesehatan|pelayanan akademik|forlap|dikti|pddikti|kelas persiapan|pindah kuliah|ketua kelas|melengkapi absen)\b/.test(textLower)) {
         return '4';
       }
-      if (/(kurikulum|dosen|pengajar|mata kuliah|jadwal kuliah|sk mengajar|sk penugasan|perkuliahan|ujian|silabus|rps|setor.*absen|menyetorkan absen)/.test(textLower)) {
+      if (/\b(kurikulum|dosen|pengajar|mata kuliah|jadwal kuliah|sk mengajar|sk penugasan|perkuliahan|ujian|silabus|rps|setor.*absen|menyetorkan absen)\b/.test(textLower)) {
         return '2';
       }
       return '1';
     }
 
     function generateSpecificSolutionAndFollowUp(issueText, contextDesc = '', nextPeriodTitle = 'bulan depan') {
-      const combined = `${issueText} ${contextDesc}`.toLowerCase();
+      const issueOnly = String(issueText || '').toLowerCase();
+      const fullContext = `${issueText} ${contextDesc}`.toLowerCase();
 
-      if (/(pin|bordir|logo|almamater|jas)/.test(combined)) {
-        if (/(kurang|kekurangan|ukuran|xl|shafiyah|shofiyah|maulana)/.test(combined)) {
+      if (/\b(dauroh|panitia|peserta|kuota|terpilih|15 mahasantri|atase)\b/.test(issueOnly)) {
+        return {
+          solution: "Berkoordinasi dengan panitia pelaksana dan pihak Atase guna memastikan status keikutsertaan (panitia atau peserta) bagi 15 mahasantri terpilih serta mengupayakan mekanisme partisipasi bagi mahasantri lainnya.",
+          followUp: `Mengevaluasi pelaksanaan serta pelaporan partisipasi mahasantri pada kegiatan dauroh dan menyelaraskan skema keterlibatan seluruh angkatan pada ${nextPeriodTitle}.`
+        };
+      }
+
+      if (/\b(pin|bordir|logo|almamater|jas)\b/.test(issueOnly)) {
+        if (/\b(kurang|kekurangan|ukuran|xl|shafiyah|shofiyah|maulana)\b/.test(issueOnly)) {
           return {
             solution: "Mengajukan klaim kekurangan 2 (dua) jas almamater sesuai rincian ukuran mahasiswa kepada pihak STAI JIC agar segera dikirimkan pada gelombang susulan.",
             followUp: `Memastikan penerimaan dan pendistribusian 2 (dua) jas almamater susulan mahasiswa dari STAI JIC pada ${nextPeriodTitle}.`
@@ -1595,53 +1664,53 @@
         };
       }
 
-      if (/(contoh\s*sk|format\s*sk|sk\s*penugasan|sk\s*mengajar|divisi\s*pendidikan)/.test(combined)) {
+      if (/(contoh\s*sk|format\s*sk|\bsk\b|penugasan|divisi\s*pendidikan)/.test(issueOnly)) {
         return {
           solution: "Menyiapkan dan mengirimkan draf contoh format Surat Keputusan (SK) Penugasan Mengajar Dosen kepada Divisi Pendidikan Yayasan As-Sunnah Makassar sebagai acuan penerbitan.",
           followUp: `Mengawal proses finalisasi dan penerbitan SK Penugasan Mengajar seluruh dosen oleh Divisi Pendidikan Yayasan pada ${nextPeriodTitle}.`
         };
       }
 
-      if (/(beasiswa|ukt|fakhrullah|fahrullah|pemerintah)/.test(combined)) {
+      if (/\b(beasiswa|ukt|fakhrullah|fahrullah|pemerintah)\b/.test(issueOnly)) {
         return {
           solution: "Menyelaraskan mekanisme administrasi dan rincian pembiayaan UKT antara Bagian Keuangan Ma'had Aly dengan Bagian Kemahasiswaan dan Keuangan STAI JIC agar penyaluran dana beasiswa berjalan tertib.",
           followUp: `Memverifikasi realisasi transfer dan penyelesaian administrasi UKT penerima Beasiswa Daerah bersama pihak STAI JIC pada ${nextPeriodTitle}.`
         };
       }
 
-      if (/(absen|presensi|pertemuan|hadir|sakit)/.test(combined)) {
+      if (/\b(absen|presensi|pertemuan|hadir|sakit)\b/.test(issueOnly)) {
         return {
           solution: "Melakukan monitoring rekapitulasi presensi perkuliahan hingga pertemuan ke-15 bersama para dosen pengampu serta memberikan tindak lanjut pembinaan bagi mahasiswa yang terkendala kehadiran.",
           followUp: `Melakukan rekapitulasi akhir kelengkapan presensi perkuliahan semester berjalan sebagai syarat evaluasi akademik pada ${nextPeriodTitle}.`
         };
       }
 
-      if (/(jadwal|mata kuliah|kuliah)/.test(combined)) {
+      if (/\b(jadwal|mata kuliah|kuliah)\b/.test(issueOnly)) {
         return {
           solution: "Mengomunikasikan mekanisme penyesuaian jadwal secara terbuka melalui forum koordinasi pengajar agar kegiatan belajar mengajar tetap berjalan efektif.",
           followUp: `Mengevaluasi stabilitas pelaksanaan jadwal perkuliahan dan kesiapan agenda akademik pada ${nextPeriodTitle}.`
         };
       }
 
-      if (/(pindah|forlap|dikti|pddikti)/.test(combined)) {
+      if (/\b(pindah|forlap|dikti|pddikti)\b/.test(issueOnly)) {
         return {
           solution: "Menegakkan ketentuan penerimaan mahasiswa sesuai kebijakan pimpinan serta memverifikasi status kemahasiswaan pada PDDikti.",
           followUp: `Memastikan tertib administrasi dan pemutakhiran data kemahasiswaan pada sistem PDDikti di ${nextPeriodTitle}.`
         };
       }
 
-      if (/(print|printer|asrama|fasilitas|sarana|prasarana|belanja)/.test(combined)) {
+      if (/\b(print|printer|asrama|fasilitas|sarana|prasarana|belanja)\b/.test(fullContext) && /\b(print|printer|asrama|fasilitas|sarana|prasarana|belanja)\b/.test(issueOnly)) {
         return {
           solution: "Menetapkan skala prioritas pengadaan sarana operasional sesuai kebutuhan mendesak dan ketersediaan anggaran Ma'had Aly.",
           followUp: `Mengevaluasi pemanfaatan sarana prasarana operasional dan menindaklanjuti kebutuhan fasilitas prioritas pada ${nextPeriodTitle}.`
         };
       }
 
-      const cleanIssueCore = issueText.replace(/\.$/, '').trim();
+      const cleanIssueCore = issueText.replace(/[.?!]+$/, '').trim();
       const lowerCore = cleanIssueCore.charAt(0).toLowerCase() + cleanIssueCore.slice(1);
       return {
-        solution: `Melakukan koordinasi teknis bersama unit terkait guna merumuskan langkah penyelesaian atas kendala ${lowerCore}.`,
-        followUp: `Mengevaluasi efektivitas penyelesaian kendala terkait ${lowerCore} pada ${nextPeriodTitle}.`
+        solution: `Melakukan koordinasi dan klarifikasi resmi bersama pihak penyelenggara serta unit terkait guna menetapkan kejelasan kebijakan atas kendala ${lowerCore}.`,
+        followUp: `Menindaklanjuti kepastian kebijakan dan evaluasi teknis terkait ${lowerCore} pada ${nextPeriodTitle}.`
       };
     }
 
@@ -1699,18 +1768,22 @@
     }
 
     async function analyzeDailyInputWithAI(description, issue) {
-      const systemInstruction = `Anda adalah asisten manajerial dan tata naskah dinas untuk Pimpinan Ma'had Aly As-Sunnah Makassar.
+      const apiKey = getGeminiApiKey();
+      if (!apiKey) throw new Error('API Key belum diatur');
+
+      const systemInstruction = `Anda adalah sekretaris eksekutif dan ahli tata naskah dinas untuk Pimpinan Ma'had Aly As-Sunnah Makassar.
+Pengguna akan memasukkan catatan harian dengan bahasa santai/percakapan sehari-hari apa adanya.
 Tugas Anda:
-1. Analisis uraian kegiatan harian yang diinput pengguna. Jika di dalamnya terdapat beberapa kegiatan yang berbeda, pecah menjadi beberapa butir kegiatan yang rapi, formal, dan baku.
-2. Klasifikasikan SETIAP butir kegiatan ke dalam salah satu dari 5 kode bidang resmi berikut saja:
+1. Pahami maksud catatan santai pengguna, pecah jika memuat beberapa kegiatan berbeda, lalu tulis ulang menjadi kalimat laporan pimpinan yang SANGAT FORMAL, BAKU, ELEGAN, dan PROFESIONAL.
+2. Kelompokkan SETIAP butir kegiatan ke dalam salah satu dari 5 kode bidang resmi berikut saja:
    - "1": Bidang Manajerial, Kelembagaan, dan Kebijakan
    - "2": Bidang Akademik, Kurikulum & Dosen
    - "3": Bidang Keuangan, Tata Tertib & Administrasi
    - "4": Bidang Kemahasiswaan & Pelayanan Akademik
    - "5": Bidang Sarana, Prasarana & Atribut
-3. Jika pengguna mengisi kolom Kendala (tidak kosong), rapikan redaksi kendala tersebut dan rumuskan "solution" berupa solusi manajerial yang konkret. Jika kendala kosong, isi "refinedIssue" dan "solution" dengan string kosong "".`;
+3. Jika pengguna mengisi kolom Kendala (tidak kosong), ubah kalimat tanya/santai pada kendala menjadi rumusan masalah formal ("refinedIssue") dan buatkan "solution" berupa solusi manajerial yang NYAMBUNG, spesifik, dan solutif sesuai konteks kendala tersebut. Jika kendala kosong, isi keduanya dengan "".`;
 
-      const userPrompt = `Uraian Kegiatan Harian:\n"${description}"\n\nKendala yang Dihadapi:\n"${issue || '(Tidak ada kendala)'}"`;
+      const userPrompt = `Catatan Santai Kegiatan Harian:\n"${description}"\n\nCatatan Kendala:\n"${issue || '(Tidak ada kendala)'}"`;
 
       const payload = {
         contents: [{ parts: [{ text: userPrompt }] }],
@@ -1739,8 +1812,7 @@ Tugas Anda:
         }
       };
 
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       const res = await fetch(apiUrl, {
         method: 'POST',
@@ -2212,7 +2284,7 @@ Tugas Anda:
 
       if (notify) {
         clearManualReportEdits(ym);
-        showToast(`Rekap formal periode ${periodTitle} berhasil disusun!`);
+        showToast(`Rekap tata naskah lokal periode ${periodTitle} berhasil disusun!`);
       }
     }
 
@@ -2236,10 +2308,13 @@ Tugas Anda:
       const btn = document.getElementById('btn-ai-compose');
       const originalHTML = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyusun Narasi...</span>`;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyusun Narasi AI...</span>`;
       refreshIcons();
 
       try {
+        const apiKey = getGeminiApiKey();
+        if (!apiKey) throw new Error('API Key belum diatur');
+
         const logSummaryText = logs.map((l, i) =>
           `${i + 1}. [${l.date}] Bidang ${l.category} (${CATEGORIES[l.category]}): ${l.description}` +
           (l.issue ? ` | Kendala: ${l.issue}` : '') +
@@ -2247,11 +2322,11 @@ Tugas Anda:
         ).join('\n');
 
         const systemInstruction = `Anda adalah sekretaris eksekutif untuk pimpinan ${profile.unit}.
-Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
-1. "ringkasanEksekutif": HARUS SINGKAT (maksimal 1-2 kalimat padat). Jangan mengulang rincian kegiatan; rangkum fokus bidang laporan pada periode ${periodTitle}.
-2. "bidang1" s.d. "bidang5": Formalkan bahasa menjadi bahasa dinas pimpinan, hapus butir yang berulang, dan kelompokkan ke 5 bidang resmi.
-3. "kendalaSolusi": Rangkum kendala beserta solusi spesifik dan konkret (dilarang memakai kalimat template yang sama).
-4. "rencanaTindakLanjut": Susun poin tindak lanjut spesifik untuk ${nextPeriodTitle} dari solusi/kendala bulan ini (dilarang berulang).`;
+Pengguna menginput catatan dengan bahasa santai/sehari-hari. Susun laporan bulanan periode ${periodTitle} dengan standar tata naskah dinas pimpinan:
+1. "ringkasanEksekutif": HARUS SINGKAT & BERWIBAWA (maksimal 2 kalimat padat). Rangkum fokus bidang-bidang yang dikerjakan berdasarkan struktur kegiatan formal yang dihasilkan tanpa mengulang rincian per butir.
+2. "bidang1" s.d. "bidang5": Ubah seluruh catatan santai menjadi bahasa laporan pimpinan yang formal, baku, dan terstruktur; lebur/hapus butir yang duplikat; kelompokkan ke 5 bidang resmi.
+3. "kendalaSolusi": Ubah setiap kendala menjadi rumusan masalah formal, lalu berikan solusi manajerial yang SPESIFIK dan NYAMBUNG dengan masing-masing kendala (dilarang keras mengulang solusi yang sama untuk kendala berbeda).
+4. "rencanaTindakLanjut": Turunkan rencana tindak lanjut konkret untuk bulan depan (${nextPeriodTitle}) berdasarkan solusi dan kendala bulan ini (dilarang ada poin yang sama/berulang).`;
 
         const payload = {
           contents: [{ parts: [{ text: `Susun laporan periode ${periodTitle} untuk ${profile.unit} (tindak lanjut ${nextPeriodTitle}) dari data log berikut:\n\n${logSummaryText}` }] }],
@@ -2282,8 +2357,7 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
           }
         };
 
-        const apiKey = "";
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
         const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
@@ -2292,10 +2366,18 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
         applyAINarrativeToDocument(parsed);
         saveCachedAIReport(ym, computeLogsSignature(logs), parsed);
 
-        if (manualTrigger) showToast(`Narasi formal & tindak lanjut ${periodTitle} berhasil diperbarui!`);
+        if (manualTrigger) showToast(`Narasi formal & tindak lanjut ${periodTitle} berhasil diperbarui oleh AI Gemini!`);
       } catch {
         generateSmartReport(false);
-        if (manualTrigger) showToast(`Narasi formal, solusi spesifik & tindak lanjut ${periodTitle} berhasil diregenerate!`);
+        if (manualTrigger) {
+          const hasKey = Boolean(getGeminiApiKey());
+          showToast(
+            hasKey
+              ? 'Koneksi AI terganggu, menggunakan mesin tata naskah lokal.'
+              : 'Mode Lokal aktif. Masukkan Gemini API Key di tab Profil & Kop agar AI penuh seperti chat!',
+            'info'
+          );
+        }
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalHTML;
@@ -2485,6 +2567,7 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
     window.addEventListener('DOMContentLoaded', async () => {
       refreshIcons();
       setupAndroidPWAWithLogo();
+      updateApiKeyStatusBadge();
 
       const todayISO = new Date().toISOString().split('T')[0];
       const currentYM = todayISO.slice(0, 7);
