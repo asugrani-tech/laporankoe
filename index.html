@@ -137,7 +137,7 @@
             <i data-lucide="smartphone" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Pasang App</span>
           </button>
-          <button type="button" onclick="switchTab('pengaturan')" title="Profil, API Key &amp; Kop Surat" class="p-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-900 active:scale-95 transition border border-emerald-700/50">
+          <button type="button" onclick="switchTab('pengaturan')" title="Profil &amp; Kop Surat" class="p-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-900 active:scale-95 transition border border-emerald-700/50">
             <i data-lucide="building-2" class="w-4 h-4 text-emerald-100"></i>
           </button>
           <button type="button" onclick="exitApplication()" title="Simpan &amp; Keluar Aplikasi" class="px-2.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 transition text-white font-bold text-xs flex items-center gap-1 shadow-sm border border-rose-500/50">
@@ -147,6 +147,35 @@
         </div>
       </div>
     </header>
+
+    <!-- Modal Tempel Hasil AI -->
+    <div id="paste-ai-modal" onclick="closePasteAIModal()" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+      <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4" onclick="event.stopPropagation()">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">100% Akurat Tanpa API Key</span>
+            <h3 class="font-display font-bold text-base text-slate-900 mt-1">Tempel Hasil Jawaban AI Gemini</h3>
+          </div>
+          <button type="button" onclick="closePasteAIModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Salin seluruh blok kode JSON yang diberikan AI Gemini di chat, lalu tempel (Paste) pada kotak di bawah ini. Seluruh bagian laporan akan terisi otomatis!
+        </p>
+        <textarea id="paste-ai-textarea" rows="6" placeholder='Tempel hasil dari AI di sini (diawali tanda { dan diakhiri })...' class="w-full rounded-2xl border border-slate-300 bg-slate-50 p-3 text-xs font-mono text-slate-800 focus:border-emerald-700 focus:bg-white outline-none"></textarea>
+        <div class="flex gap-2">
+          <button type="button" onclick="pasteFromClipboardDirect()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs flex items-center gap-1.5 transition">
+            <i data-lucide="clipboard-paste" class="w-4 h-4 text-emerald-700"></i>
+            <span>Ambil dari Clipboard</span>
+          </button>
+          <button type="button" onclick="applyPastedAIJson()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-300"></i>
+            <span>Masukkan ke Laporan</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Modal Panduan Instalasi Android -->
     <div id="install-guide-modal" onclick="closeInstallGuideModal()" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
@@ -261,7 +290,7 @@
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
               </div>
               <div class="text-xs text-emerald-950 leading-relaxed">
-                <strong>Input Bahasa Santai Sehari-hari:</strong> Cukup ketik catatan apa adanya. AI otomatis mengubah menjadi bahasa pimpinan yang formal, mengelompokkan ke <strong>5 Bidang</strong>, dan menjawab kendala secara nyambung.
+                <strong>Input Bahasa Santai Sehari-hari:</strong> Cukup ketik catatan apa adanya. Sistem otomatis merapikan bahasa dan mengelompokkannya ke <strong>5 Bidang</strong>.
               </div>
             </div>
 
@@ -278,9 +307,9 @@
                   <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600"></i>
                   <span class="text-xs font-bold">Kendala yang Dihadapi (Opsional)</span>
                 </div>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Solusi Otomatis AI</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Solusi Otomatis</span>
               </div>
-              <textarea id="input-issue" rows="2" placeholder="Tuliskan kendala/pertanyaan di lapangan (jika ada). AI akan merumuskan solusinya..." class="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-amber-600 outline-none transition"></textarea>
+              <textarea id="input-issue" rows="2" placeholder="Tuliskan kendala/pertanyaan di lapangan (jika ada)..." class="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-amber-600 outline-none transition"></textarea>
             </div>
 
             <div id="edit-advanced-panel" class="hidden bg-slate-100/90 border border-slate-200 rounded-2xl p-3.5 space-y-3">
@@ -291,7 +320,7 @@
                 </span>
                 <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 cursor-pointer">
                   <input type="checkbox" id="input-reanalyze-ai" class="rounded text-emerald-700 focus:ring-emerald-700">
-                  <span>Analisis Ulang AI</span>
+                  <span>Analisis Ulang</span>
                 </label>
               </div>
               <div>
@@ -341,8 +370,8 @@
             </div>
 
             <button type="submit" id="save-activity-btn" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 active:scale-[0.99] text-white font-display font-bold text-sm shadow-lg shadow-emerald-800/25 flex items-center justify-center gap-2 transition">
-              <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
-              <span>Simpan &amp; Analisis AI</span>
+              <i data-lucide="save" class="w-5 h-5 text-amber-300"></i>
+              <span>Simpan Catatan Kegiatan</span>
             </button>
           </form>
         </div>
@@ -387,7 +416,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-bold text-base text-slate-800">Penyusunan Laporan Bulanan</h2>
-              <p class="text-xs text-slate-500">Bahasa formal pimpinan, solusi nyambung &amp; tindak lanjut anti-duplikasi.</p>
+              <p class="text-xs text-slate-500">Langkah 1: Salin Data ke AI Chat • Langkah 2: Tempel Hasil AI ke Laporan.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="report-month" class="text-xs font-bold text-slate-600 shrink-0">Periode:</label>
@@ -395,30 +424,30 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" onclick="generateSmartReport(true)" class="py-2.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold text-xs flex items-center justify-center gap-2 transition">
-              <i data-lucide="list-checks" class="w-4 h-4 text-emerald-700"></i>
-              <span>Rekap Tata Naskah Lokal</span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="btn-ai-compose" onclick="copyPromptForGeminiChat()" class="py-2.5 px-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="copy" class="w-4 h-4 text-amber-100 shrink-0"></i>
+              <span>1. Salin Data ke Chat</span>
             </button>
 
-            <button type="button" id="btn-ai-compose" onclick="generateReportWithAI(true)" class="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-2 transition">
-              <i data-lucide="sparkles" class="w-4 h-4 text-amber-200"></i>
-              <span>Regenerate Lengkap AI Gemini</span>
+            <button type="button" onclick="openPasteAIModal()" class="py-2.5 px-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="clipboard-paste" class="w-4 h-4 text-amber-300 shrink-0"></i>
+              <span>2. Tempel Hasil AI</span>
             </button>
           </div>
 
           <div class="pt-2 border-t border-slate-100 grid grid-cols-3 gap-2">
-            <button type="button" onclick="saveCurrentReportEdits()" class="py-3 px-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-display font-bold text-xs shadow-md shadow-amber-600/20 flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="save" class="w-4 h-4 text-amber-100"></i>
+            <button type="button" onclick="saveCurrentReportEdits()" class="py-3 px-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-display font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="save" class="w-4 h-4 text-amber-300"></i>
               <span>Simpan</span>
             </button>
 
-            <button type="button" onclick="printReportPDF()" class="py-3 px-2.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-xs shadow-md shadow-emerald-800/20 flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i>
+            <button type="button" onclick="printReportPDF()" class="py-3 px-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-display font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="printer" class="w-4 h-4 text-amber-200"></i>
               <span>Cetak / PDF</span>
             </button>
 
-            <button type="button" onclick="exportToWordDoc()" class="py-3 px-2.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-xs shadow-md shadow-blue-700/20 flex items-center justify-center gap-1.5 transition">
+            <button type="button" onclick="exportToWordDoc()" class="py-3 px-2.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-display font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
               <i data-lucide="file-text" class="w-4 h-4 text-blue-200"></i>
               <span>Word (.doc)</span>
             </button>
@@ -536,34 +565,8 @@
         </div>
       </section>
 
-      <!-- TAB 4: PROFIL, API KEY & KOP SURAT -->
+      <!-- TAB 4: PROFIL & KOP SURAT -->
       <section id="tab-pengaturan" class="tab-content space-y-4 hidden">
-        <!-- Kartu Pengaturan Gemini API Key -->
-        <div class="bg-white rounded-3xl p-5 shadow-sm border-2 border-amber-400/90 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                <i data-lucide="key-round" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h2 class="font-display font-bold text-base text-slate-800">Koneksi AI Gemini Penuh (Gratis)</h2>
-                <p class="text-xs text-slate-500">Agar catatan santai Anda diolah langsung oleh otak AI Gemini seperti saat chat.</p>
-              </div>
-            </div>
-            <span id="api-key-status-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0">Belum Diisi</span>
-          </div>
-
-          <div class="flex gap-2">
-            <input type="text" id="set-gemini-key" autocomplete="off" spellcheck="false" placeholder="Tempel Gemini API Key (AIzaSy...)" class="flex-1 rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:border-emerald-700 focus:bg-white outline-none">
-            <button type="button" onclick="saveGeminiApiKey()" class="px-4 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-display font-bold text-xs shrink-0 shadow-sm transition">
-              Simpan Key
-            </button>
-          </div>
-          <p class="text-[11px] text-slate-500 leading-relaxed">
-            Dapatkan kunci gratis di <strong>aistudio.google.com/apikey</strong>. Jika dikosongkan, aplikasi tetap berjalan memakai mesin tata naskah lokal.
-          </p>
-        </div>
-
         <!-- Kartu Pasang PWA -->
         <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 rounded-3xl p-5 text-white shadow-md flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -720,7 +723,6 @@
     const STORAGE_ACTIVITIES_BACKUP_KEY = 'mahad_aly_activities_local_backup_v1';
     const STORAGE_MANUAL_EDITS_KEY = 'mahad_aly_manual_report_edits_v1';
     const STORAGE_LAST_MONTH_KEY = 'mahad_aly_last_selected_month_v1';
-    const STORAGE_GEMINI_API_KEY = 'mahad_aly_gemini_api_key_v1';
 
     const CATEGORIES = {
       '1': 'Bidang Manajerial, Kelembagaan, dan Kebijakan',
@@ -751,8 +753,8 @@
       <path d="M154 38 C151 51 143 60 133 65 C134 55 141 46 154 38 Z" fill="#f59e0b"/>
       <path d="M22 62 H56 V77 H37 V132 C37 168 65 193 100 198 C135 193 163 168 163 132 V77 H144 V62 H178 V132 C178 178 143 209 100 215 C57 209 22 178 22 132 Z" fill="#7c5218"/>
       <path d="M98 52 C88 64 66 72 66 94 V128 L81 116 V93 C81 84 90 79 98 74 V148 L100 151 L102 148 V74 C110 79 119 84 119 93 V116 L134 128 V94 C134 72 112 64 102 52 L100 49 Z" fill="#5e6b32"/>
-      <path d="M47 94 L94 146 V183 C78 176 74 163 74 147 L62 134 V166 C51 154 47 139 47 122 Z" fill="#5e6b32"/>
-      <path d="M153 94 L106 146 V183 C122 176 126 163 126 147 L138 134 V166 C149 154 153 139 153 122 Z" fill="#5e6b32"/>
+              <path d="M47 94 L94 146 V183 C78 176 74 163 74 147 L62 134 V166 C51 154 47 139 47 122 Z" fill="#5e6b32"/>
+              <path d="M153 94 L106 146 V183 C122 176 126 163 126 147 L138 134 V166 C149 154 153 139 153 122 Z" fill="#5e6b32"/>
     </svg>`;
 
     let deferredInstallPrompt = null;
@@ -849,6 +851,57 @@
       const modal = document.getElementById('install-guide-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+    }
+
+    function openPasteAIModal() {
+      const modal = document.getElementById('paste-ai-modal');
+      document.getElementById('paste-ai-textarea').value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closePasteAIModal() {
+      const modal = document.getElementById('paste-ai-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function pasteFromClipboardDirect() {
+      try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById('paste-ai-textarea').value = text;
+        showToast('Teks dari clipboard berhasil ditempel!', 'info');
+      } catch {
+        showToast('Silakan tempel manual (tahan lama > Tempel) di kotak teks.', 'info');
+      }
+    }
+
+    function applyPastedAIJson() {
+      const raw = document.getElementById('paste-ai-textarea').value.trim();
+      if (!raw) {
+        showToast('Kotak teks masih kosong. Tempel hasil dari AI terlebih dahulu.', 'error');
+        return;
+      }
+      try {
+        const firstBrace = raw.indexOf('{');
+        const lastBrace = raw.lastIndexOf('}');
+        if (firstBrace === -1 || lastBrace === -1) {
+          throw new Error('Format JSON tidak ditemukan');
+        }
+        const jsonString = raw.slice(firstBrace, lastBrace + 1);
+        const parsed = JSON.parse(jsonString);
+
+        const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
+        clearManualReportEdits(ym);
+        generateSmartReport(false);
+        applyAINarrativeToDocument(parsed);
+        saveCurrentReportEdits();
+        closePasteAIModal();
+        showToast('Hasil AI berhasil dimasukkan ke dalam Laporan & disimpan permanen!');
+      } catch {
+        showToast('Format belum sesuai. Pastikan Anda menyalin seluruh jawaban JSON dari AI.', 'error');
+      }
     }
 
     const SAMPLE_ACTIVITIES_NOV_2026 = [
@@ -1088,40 +1141,6 @@
       });
     }
 
-    function getCachedAIReport(ym) {
-      try {
-        const raw = localStorage.getItem(STORAGE_AI_CACHE_KEY);
-        if (!raw) return null;
-        const map = JSON.parse(raw);
-        return map[ym] || null;
-      } catch {
-        return null;
-      }
-    }
-
-    function saveCachedAIReport(ym, signature, data) {
-      try {
-        const raw = localStorage.getItem(STORAGE_AI_CACHE_KEY);
-        const map = raw ? JSON.parse(raw) : {};
-        map[ym] = { signature, data, updatedAt: Date.now() };
-        localStorage.setItem(STORAGE_AI_CACHE_KEY, JSON.stringify(map));
-      } catch {}
-    }
-
-    function invalidateCachedAIReport(ym) {
-      try {
-        const raw = localStorage.getItem(STORAGE_AI_CACHE_KEY);
-        if (!raw) return;
-        const map = JSON.parse(raw);
-        delete map[ym];
-        localStorage.setItem(STORAGE_AI_CACHE_KEY, JSON.stringify(map));
-      } catch {}
-    }
-
-    function computeLogsSignature(logs) {
-      return logs.map(l => `${l.id}:${l.date}:${l.category}:${l.description}:${l.issue || ''}:${l.solution || ''}`).join('|');
-    }
-
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -1141,7 +1160,7 @@
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(-8px)';
         setTimeout(() => toast.remove(), 300);
-      }, 3200);
+      }, 3400);
     }
 
     function showConfirm(title, message, onConfirm) {
@@ -1253,7 +1272,7 @@
       if (tabName === 'log') {
         renderLogList();
       } else if (tabName === 'rekap') {
-        await refreshReportWithAutoAI();
+        refreshReportView();
       } else if (tabName === 'pengaturan') {
         loadProfileToSettingsForm();
       }
@@ -1261,14 +1280,14 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function handleReportMonthChange() {
+    function handleReportMonthChange() {
       const ym = document.getElementById('report-month').value;
       if (ym) {
         localStorage.setItem(STORAGE_LAST_MONTH_KEY, ym);
         document.getElementById('filter-month').value = ym;
         updateHeaderAndDashboardProfile();
       }
-      await refreshReportWithAutoAI();
+      refreshReportView();
     }
 
     function saveCurrentReportEdits() {
@@ -1297,7 +1316,7 @@
         localStorage.setItem(STORAGE_MANUAL_EDITS_KEY, JSON.stringify(map));
         localStorage.setItem(STORAGE_LAST_MONTH_KEY, ym);
         syncActivitiesToLocalStorage(allActivitiesCache);
-        showToast(`Laporan ${formatMonthYearIndo(ym)} berhasil disimpan permanen ke perangkat!`);
+        showToast(`Laporan ${formatMonthYearIndo(ym)} berhasil disimpan permanen!`);
       } catch {
         showToast('Gagal menyimpan perubahan laporan.', 'error');
       }
@@ -1374,30 +1393,10 @@
       );
     }
 
-    async function refreshReportWithAutoAI() {
+    function refreshReportView() {
       const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
-      const logs = allActivitiesCache
-        .filter(item => (item.date || '').startsWith(ym))
-        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-
       generateSmartReport(false);
-
-      if (loadManualReportEdits(ym)) {
-        return;
-      }
-
-      if (logs.length === 0) return;
-
-      const sig = computeLogsSignature(logs);
-      const cached = getCachedAIReport(ym);
-      if (cached && cached.signature === sig && cached.data) {
-        applyAINarrativeToDocument(cached.data);
-        return;
-      }
-
-      if (getGeminiApiKey()) {
-        await generateReportWithAI(false);
-      }
+      loadManualReportEdits(ym);
     }
 
     function getProfile() {
@@ -1406,79 +1405,6 @@
         return saved ? { ...DEFAULT_PROFILE, ...JSON.parse(saved) } : { ...DEFAULT_PROFILE };
       } catch {
         return { ...DEFAULT_PROFILE };
-      }
-    }
-
-    function getGeminiApiKey() {
-      return (localStorage.getItem(STORAGE_GEMINI_API_KEY) || '').trim();
-    }
-
-    async function callGeminiUniversalEndpoint(apiKey, payload) {
-      const isVertexExpressKey = apiKey.startsWith('AQ.');
-      const endpoints = isVertexExpressKey
-        ? [
-            `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-            `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`
-          ]
-        : [
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`
-          ];
-
-      let lastError = null;
-      for (const url of endpoints) {
-        try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) {
-            const errText = await res.text().catch(() => '');
-            lastError = new Error(`HTTP ${res.status}: ${errText.slice(0, 120)}`);
-            continue;
-          }
-          const data = await res.json();
-          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawText) {
-            lastError = new Error('Respons AI kosong');
-            continue;
-          }
-          return JSON.parse(rawText);
-        } catch (err) {
-          lastError = err;
-        }
-      }
-      throw lastError || new Error('Gagal menghubungi server AI');
-    }
-
-    function updateApiKeyStatusBadge() {
-      const badge = document.getElementById('api-key-status-badge');
-      if (!badge) return;
-      const key = getGeminiApiKey();
-      if (key) {
-        badge.textContent = 'Terhubung AI';
-        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 shrink-0';
-      } else {
-        badge.textContent = 'Mode Lokal';
-        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0';
-      }
-    }
-
-    function saveGeminiApiKey() {
-      const input = document.getElementById('set-gemini-key');
-      if (!input) return;
-      const val = input.value.trim();
-      if (val) {
-        localStorage.setItem(STORAGE_GEMINI_API_KEY, val);
-        localStorage.removeItem(STORAGE_AI_CACHE_KEY);
-        updateApiKeyStatusBadge();
-        showToast('Kunci AI Gemini berhasil disimpan! Aplikasi kini terhubung ke AI penuh.');
-      } else {
-        localStorage.removeItem(STORAGE_GEMINI_API_KEY);
-        updateApiKeyStatusBadge();
-        showToast('Kunci AI Gemini dihapus (menggunakan mode tata naskah lokal).', 'info');
       }
     }
 
@@ -1531,9 +1457,6 @@
       document.getElementById('set-role').value = profile.role;
       document.getElementById('set-unit').value = profile.unit;
       document.getElementById('set-city').value = profile.city;
-      const keyInput = document.getElementById('set-gemini-key');
-      if (keyInput) keyInput.value = getGeminiApiKey();
-      updateApiKeyStatusBadge();
       document.getElementById('settings-kop-preview').innerHTML = renderKopSuratHTML();
     }
 
@@ -1613,50 +1536,12 @@
         [/\bpert\.?\s*(\d+)/gi, "pertemuan ke-$1"],
         [/\bpertemuan\s+(\d+)/gi, "pertemuan ke-$1"],
         [/\ban\.?\s+/gi, "a.n. "],
-        [/\byang\s+di[\s-]*sk[\s-]*kan\b/gi, "diterbitkan Surat Keputusan (SK) penugasannya"],
-        [/\bmengkomunikasikan\b/gi, "Mengomunikasikan"],
-        [/\bmengkonfirmasi\b/gi, "Mengonfirmasi"],
-        [/\bmenghimbau\b/gi, "Mengimbau"],
-        [/\bjas\s+almamater\s+tersebut\s+yang\s+dikirim\b/gi, "jas almamater yang dikirimkan oleh"],
-        [/\bkurang\s+2\s+yaitu\b/gi, "sebanyak 2 (dua) buah, yakni"],
-        [/\bfull\b/gi, "secara lengkap"],
-        [/\bfollow\s*up\b/gi, "menindaklanjuti"],
-        [/\bupdate\b/gi, "pembaruan"],
-        [/\bprint\b/gi, "fasilitas pencetakan (printer)"],
-        [/\bmakassar\b/gi, "Makassar"],
-        [/\bjanuari\b/gi, "Januari"], [/\bfebruari\b/gi, "Februari"], [/\bmaret\b/gi, "Maret"],
-        [/\bapril\b/gi, "April"], [/\bmei\b/gi, "Mei"], [/\bjuni\b/gi, "Juni"],
-        [/\bjuli\b/gi, "Juli"], [/\bagustus\b/gi, "Agustus"], [/\bseptember\b/gi, "September"],
-        [/\boktober\b/gi, "Oktober"], [/\bnovember\b/gi, "November"], [/\bdesember\b/gi, "Desember"]
+        [/\bmakassar\b/gi, "Makassar"]
       ];
 
       replacements.forEach(([pattern, replacement]) => {
         text = text.replace(pattern, replacement);
       });
-
-      text = text.replace(/\s+,/g, ',').replace(/,([^\s0-9])/g, ', $1');
-      text = text.replace(/(\d+)\s*-\s*(\d+)/g, '$1–$2');
-
-      if (!isIssue) {
-        text = text
-          .replace(/^cek\s+/i, 'Melakukan pengecekan terhadap ')
-          .replace(/^mengecek\s+/i, 'Melakukan pengecekan dan verifikasi terhadap ')
-          .replace(/^tanya\s+/i, 'Melakukan koordinasi dan konfirmasi terkait ')
-          .replace(/^mempertanyakan\s+ke\s+STAI JIC\s+bolehkah\s+/i, 'Melakukan konfirmasi kepada pihak STAI JIC terkait ketentuan penambahan ')
-          .replace(/^mempertanyakan\s+/i, 'Melakukan klarifikasi dan koordinasi terkait ')
-          .replace(/^mengonfirmasi\s+ke\s+STAI JIC\s+ada\s+/i, 'Mengonfirmasi kepada pihak STAI JIC mengenai adanya ')
-          .replace(/^mengingatkan\s+kepada\s+para\s+pengajar\s+Ma'had Aly\s*\([^)]+\)\s*untuk\s+menyampaikan\s+kepada\s+para\s+mahasiswa\s+untuk\s+/i, "Menginstruksikan kepada seluruh dosen/pengajar Ma'had Aly agar mengarahkan mahasiswa untuk ")
-          .replace(/^mengimbau\s+kepada\s+bapak\s+ibu\s+dosen\s+Ma'had Aly,?\s*untuk\s+menyampaikan\s+kepada\s+masing-masing\s+ketua\s+kelas\s+untuk\s+/i, "Mengimbau seluruh dosen pengampu Ma'had Aly melalui masing-masing ketua kelas agar ")
-          .replace(/^mengomunikasikan\s+kembali\s+pada\s+divisi\s+pendidikan\s+yayasan\s+As-Sunnah\s+Makassar\s+untuk\s+diakomodir\s+pembuatan\s+/i, 'Menindaklanjuti koordinasi dengan Divisi Pendidikan Yayasan As-Sunnah Makassar terkait penerbitan ')
-          .replace(/^mengarahkan\s+bagian\s+keuangan\s+Ma'had Aly\s+untuk\s+langsung\s+berkomunikasi\s+dengan\s+/i, "Menginstruksikan staf Bagian Keuangan Ma'had Aly untuk berkoordinasi langsung dengan ")
-          .replace(/^membicarakan\s+bersama\s+/i, 'Melaksanakan pembahasan dan koordinasi bersama ')
-          .replace(/^memfollow\s*up\s+terkait\s+hasil\s+pembicaraan\s+/i, 'Menindaklanjuti hasil koordinasi ');
-      } else {
-        text = text
-          .replace(/^jawaban\s+dari\s+pihak\s+STAI JIC\s+tidak\s+boleh\s+/i, 'Pihak STAI JIC tidak mengizinkan ')
-          .replace(/^gak\s+boleh\s+/i, 'Tidak diperkenankan ')
-          .replace(/^tidak\s+boleh\s+/i, 'Tidak diperkenankan ');
-      }
 
       text = text.charAt(0).toUpperCase() + text.slice(1);
       if (!/[.!?]$/.test(text)) text += '.';
@@ -1680,109 +1565,6 @@
       return '1';
     }
 
-    function generateSpecificSolutionAndFollowUp(issueText, contextDesc = '', nextPeriodTitle = 'bulan depan') {
-      const issueOnly = String(issueText || '').toLowerCase();
-      const fullContext = `${issueText} ${contextDesc}`.toLowerCase();
-
-      if (/\b(dauroh|panitia|peserta|kuota|terpilih|15 mahasantri|atase)\b/.test(issueOnly)) {
-        return {
-          solution: "Berkoordinasi dengan panitia pelaksana dan pihak Atase guna memastikan status keikutsertaan (panitia atau peserta) bagi 15 mahasantri terpilih serta mengupayakan mekanisme partisipasi bagi mahasantri lainnya.",
-          followUp: `Mengevaluasi pelaksanaan serta pelaporan partisipasi mahasantri pada kegiatan dauroh dan menyelaraskan skema keterlibatan seluruh angkatan pada ${nextPeriodTitle}.`
-        };
-      }
-
-      if (/\b(pin|bordir|logo|almamater|jas)\b/.test(issueOnly)) {
-        if (/\b(kurang|kekurangan|ukuran|xl|shafiyah|shofiyah|maulana)\b/.test(issueOnly)) {
-          return {
-            solution: "Mengajukan klaim kekurangan 2 (dua) jas almamater sesuai rincian ukuran mahasiswa kepada pihak STAI JIC agar segera dikirimkan pada gelombang susulan.",
-            followUp: `Memastikan penerimaan dan pendistribusian 2 (dua) jas almamater susulan mahasiswa dari STAI JIC pada ${nextPeriodTitle}.`
-          };
-        }
-        return {
-          solution: "Mengalihkan pemasangan identitas Ma'had Aly As-Sunnah dari bordir permanen menjadi pengadaan pin logo resmi yang dapat dilepas-pasang pada jas almamater sesuai ketentuan STAI JIC.",
-          followUp: `Merealisasikan pengadaan serta pendistribusian pin logo resmi Ma'had Aly As-Sunnah untuk seluruh mahasantri pada ${nextPeriodTitle}.`
-        };
-      }
-
-      if (/(contoh\s*sk|format\s*sk|\bsk\b|penugasan|divisi\s*pendidikan)/.test(issueOnly)) {
-        return {
-          solution: "Menyiapkan dan mengirimkan draf contoh format Surat Keputusan (SK) Penugasan Mengajar Dosen kepada Divisi Pendidikan Yayasan As-Sunnah Makassar sebagai acuan penerbitan.",
-          followUp: `Mengawal proses finalisasi dan penerbitan SK Penugasan Mengajar seluruh dosen oleh Divisi Pendidikan Yayasan pada ${nextPeriodTitle}.`
-        };
-      }
-
-      if (/\b(beasiswa|ukt|fakhrullah|fahrullah|pemerintah)\b/.test(issueOnly)) {
-        return {
-          solution: "Menyelaraskan mekanisme administrasi dan rincian pembiayaan UKT antara Bagian Keuangan Ma'had Aly dengan Bagian Kemahasiswaan dan Keuangan STAI JIC agar penyaluran dana beasiswa berjalan tertib.",
-          followUp: `Memverifikasi realisasi transfer dan penyelesaian administrasi UKT penerima Beasiswa Daerah bersama pihak STAI JIC pada ${nextPeriodTitle}.`
-        };
-      }
-
-      if (/\b(absen|presensi|pertemuan|hadir|sakit)\b/.test(issueOnly)) {
-        return {
-          solution: "Melakukan monitoring rekapitulasi presensi perkuliahan hingga pertemuan ke-15 bersama para dosen pengampu serta memberikan tindak lanjut pembinaan bagi mahasiswa yang terkendala kehadiran.",
-          followUp: `Melakukan rekapitulasi akhir kelengkapan presensi perkuliahan semester berjalan sebagai syarat evaluasi akademik pada ${nextPeriodTitle}.`
-        };
-      }
-
-      if (/\b(jadwal|mata kuliah|kuliah)\b/.test(issueOnly)) {
-        return {
-          solution: "Mengomunikasikan mekanisme penyesuaian jadwal secara terbuka melalui forum koordinasi pengajar agar kegiatan belajar mengajar tetap berjalan efektif.",
-          followUp: `Mengevaluasi stabilitas pelaksanaan jadwal perkuliahan dan kesiapan agenda akademik pada ${nextPeriodTitle}.`
-        };
-      }
-
-      if (/\b(pindah|forlap|dikti|pddikti)\b/.test(issueOnly)) {
-        return {
-          solution: "Menegakkan ketentuan penerimaan mahasiswa sesuai kebijakan pimpinan serta memverifikasi status kemahasiswaan pada PDDikti.",
-          followUp: `Memastikan tertib administrasi dan pemutakhiran data kemahasiswaan pada sistem PDDikti di ${nextPeriodTitle}.`
-        };
-      }
-
-      if (/\b(print|printer|asrama|fasilitas|sarana|prasarana|belanja)\b/.test(fullContext) && /\b(print|printer|asrama|fasilitas|sarana|prasarana|belanja)\b/.test(issueOnly)) {
-        return {
-          solution: "Menetapkan skala prioritas pengadaan sarana operasional sesuai kebutuhan mendesak dan ketersediaan anggaran Ma'had Aly.",
-          followUp: `Mengevaluasi pemanfaatan sarana prasarana operasional dan menindaklanjuti kebutuhan fasilitas prioritas pada ${nextPeriodTitle}.`
-        };
-      }
-
-      const cleanIssueCore = issueText.replace(/[.?!]+$/, '').trim();
-      const lowerCore = cleanIssueCore.charAt(0).toLowerCase() + cleanIssueCore.slice(1);
-      return {
-        solution: `Melakukan koordinasi dan klarifikasi resmi bersama pihak penyelenggara serta unit terkait guna menetapkan kejelasan kebijakan atas kendala ${lowerCore}.`,
-        followUp: `Menindaklanjuti kepastian kebijakan dan evaluasi teknis terkait ${lowerCore} pada ${nextPeriodTitle}.`
-      };
-    }
-
-    function computeTextSimilarity(strA, strB) {
-      const stopWords = new Set(['yang', 'untuk', 'pada', 'dengan', 'kepada', 'dalam', 'dari', 'dan', 'atau', 'agar', 'oleh', 'para', 'mahad', 'aly', 'makassar', 'assunnah', 'sunnah']);
-      const tokenize = (s) => new Set(
-        s.toLowerCase()
-          .replace(/[^a-z0-9\s]/g, ' ')
-          .split(/\s+/)
-          .filter(w => w.length > 2 && !stopWords.has(w))
-      );
-      const setA = tokenize(strA);
-      const setB = tokenize(strB);
-      if (setA.size === 0 || setB.size === 0) return 0;
-      let intersection = 0;
-      setA.forEach(w => { if (setB.has(w)) intersection++; });
-      return intersection / Math.min(setA.size, setB.size);
-    }
-
-    function deduplicateFormalItems(items) {
-      const unique = [];
-      items.forEach(item => {
-        const idx = unique.findIndex(existing => computeTextSimilarity(existing, item) >= 0.65);
-        if (idx < 0) {
-          unique.push(item);
-        } else if (item.length > unique[idx].length + 12) {
-          unique[idx] = item;
-        }
-      });
-      return unique;
-    }
-
     function fallbackClassifyAndSolve(description, issue) {
       const rawSegments = description
         .split(/\n+|;\s*/)
@@ -1801,58 +1583,10 @@
         : '';
 
       const solution = refinedIssue
-        ? generateSpecificSolutionAndFollowUp(refinedIssue, description).solution
+        ? 'Melakukan koordinasi dan tindak lanjut bersama unit terkait untuk menyelesaikan kendala tersebut.'
         : '';
 
       return { items, refinedIssue, solution };
-    }
-
-    async function analyzeDailyInputWithAI(description, issue) {
-      const apiKey = getGeminiApiKey();
-      if (!apiKey) throw new Error('API Key belum diatur');
-
-      const systemInstruction = `Anda adalah sekretaris eksekutif dan ahli tata naskah dinas untuk Pimpinan Ma'had Aly As-Sunnah Makassar.
-Pengguna akan memasukkan catatan harian dengan bahasa santai/percakapan sehari-hari apa adanya.
-Tugas Anda:
-1. Pahami maksud catatan santai pengguna, pecah jika memuat beberapa kegiatan berbeda, lalu tulis ulang menjadi kalimat laporan pimpinan yang SANGAT FORMAL, BAKU, ELEGAN, dan PROFESIONAL.
-2. Kelompokkan SETIAP butir kegiatan ke dalam salah satu dari 5 kode bidang resmi berikut saja:
-   - "1": Bidang Manajerial, Kelembagaan, dan Kebijakan
-   - "2": Bidang Akademik, Kurikulum & Dosen
-   - "3": Bidang Keuangan, Tata Tertib & Administrasi
-   - "4": Bidang Kemahasiswaan & Pelayanan Akademik
-   - "5": Bidang Sarana, Prasarana & Atribut
-3. Jika pengguna mengisi kolom Kendala (tidak kosong), ubah kalimat tanya/santai pada kendala menjadi rumusan masalah formal ("refinedIssue") dan buatkan "solution" berupa solusi manajerial yang NYAMBUNG, spesifik, dan solutif sesuai konteks kendala tersebut. Jika kendala kosong, isi keduanya dengan "".`;
-
-      const userPrompt = `Catatan Santai Kegiatan Harian:\n"${description}"\n\nCatatan Kendala:\n"${issue || '(Tidak ada kendala)'}"`;
-
-      const payload = {
-        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-        systemInstruction: { parts: [{ text: systemInstruction }] },
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "OBJECT",
-            properties: {
-              items: {
-                type: "ARRAY",
-                items: {
-                  type: "OBJECT",
-                  properties: {
-                    category: { type: "STRING", enum: ["1", "2", "3", "4", "5"] },
-                    description: { type: "STRING" }
-                  },
-                  required: ["category", "description"]
-                }
-              },
-              refinedIssue: { type: "STRING" },
-              solution: { type: "STRING" }
-            },
-            required: ["items", "refinedIssue", "solution"]
-          }
-        }
-      };
-
-      return await callGeminiUniversalEndpoint(apiKey, payload);
     }
 
     async function handleSaveActivity(e) {
@@ -1867,8 +1601,6 @@ Tugas Anda:
         return;
       }
 
-      const submitBtn = document.getElementById('save-activity-btn');
-      const originalBtnHTML = submitBtn.innerHTML;
       const ym = date.substring(0, 7);
 
       if (editId && !document.getElementById('input-reanalyze-ai').checked) {
@@ -1879,7 +1611,6 @@ Tugas Anda:
           photo: currentUploadedPhotoBase64
         };
         await dbSaveActivity(activityObj);
-        invalidateCachedAIReport(ym);
         clearManualReportEdits(ym);
         localStorage.setItem(STORAGE_LAST_MONTH_KEY, ym);
         await dbGetAllActivities();
@@ -1887,70 +1618,38 @@ Tugas Anda:
         document.getElementById('report-month').value = ym;
         resetActivityForm();
         updateHeaderAndDashboardProfile();
-        showToast('Perubahan catatan tersimpan permanen & rekap bulan diperbarui!');
+        showToast('Perubahan catatan tersimpan permanen!');
         return;
       }
 
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin text-amber-300"></i><span>Menyimpan &amp; Menganalisis...</span>`;
-      refreshIcons();
+      const parsed = fallbackClassifyAndSolve(description, issue);
+      if (editId) await dbDeleteActivity(editId);
 
-      try {
-        let aiResult = null;
-        let usedFallback = false;
-
-        try {
-          aiResult = await analyzeDailyInputWithAI(description, issue);
-        } catch {
-          aiResult = fallbackClassifyAndSolve(description, issue);
-          usedFallback = true;
-        }
-
-        const items = (aiResult?.items && aiResult.items.length > 0)
-          ? aiResult.items
-          : [{ category: detectCategoryByContext(description), description: polishFormalExecutiveText(description) }];
-        const finalIssue = issue ? (aiResult?.refinedIssue || polishFormalExecutiveText(issue, true)) : '';
-        const finalSolution = issue ? (aiResult?.solution || generateSpecificSolutionAndFollowUp(finalIssue, description).solution) : '';
-
-        if (editId) await dbDeleteActivity(editId);
-
-        const baseTimestamp = Date.now();
-        for (let idx = 0; idx < items.length; idx++) {
-          const item = items[idx];
-          const validCat = ['1', '2', '3', '4', '5'].includes(item.category) ? item.category : '1';
-          const activityObj = {
-            id: (idx === 0 && editId) ? editId : `act-${baseTimestamp}-${idx}-${Math.random().toString(36).substring(2, 6)}`,
-            date,
-            category: validCat,
-            description: (item.description || description).trim(),
-            issue: idx === 0 ? finalIssue : '',
-            solution: idx === 0 ? finalSolution : '',
-            photo: idx === 0 ? currentUploadedPhotoBase64 : null,
-            aiGenerated: !usedFallback
-          };
-          await dbSaveActivity(activityObj);
-        }
-
-        invalidateCachedAIReport(ym);
-        clearManualReportEdits(ym);
-        localStorage.setItem(STORAGE_LAST_MONTH_KEY, ym);
-        await dbGetAllActivities();
-
-        document.getElementById('filter-month').value = ym;
-        document.getElementById('report-month').value = ym;
-
-        resetActivityForm();
-        updateHeaderAndDashboardProfile();
-
-        const bidangSummary = [...new Set(items.map(i => `Bidang ${i.category}`))].join(', ');
-        showToast(`Tersimpan permanen ke ${bidangSummary}${finalSolution ? ' + Solusi spesifik!' : '!'}`);
-      } catch {
-        showToast('Terjadi kesalahan saat menyimpan.', 'error');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnHTML;
-        refreshIcons();
+      const baseTimestamp = Date.now();
+      for (let idx = 0; idx < parsed.items.length; idx++) {
+        const item = parsed.items[idx];
+        const activityObj = {
+          id: (idx === 0 && editId) ? editId : `act-${baseTimestamp}-${idx}-${Math.random().toString(36).substring(2, 6)}`,
+          date,
+          category: item.category,
+          description: item.description,
+          issue: idx === 0 ? parsed.refinedIssue : '',
+          solution: idx === 0 ? parsed.solution : '',
+          photo: idx === 0 ? currentUploadedPhotoBase64 : null
+        };
+        await dbSaveActivity(activityObj);
       }
+
+      clearManualReportEdits(ym);
+      localStorage.setItem(STORAGE_LAST_MONTH_KEY, ym);
+      await dbGetAllActivities();
+
+      document.getElementById('filter-month').value = ym;
+      document.getElementById('report-month').value = ym;
+
+      resetActivityForm();
+      updateHeaderAndDashboardProfile();
+      showToast('Catatan kegiatan tersimpan permanen!');
     }
 
     function resetActivityForm() {
@@ -1960,8 +1659,8 @@ Tugas Anda:
       document.getElementById('edit-advanced-panel').classList.add('hidden');
       document.getElementById('input-reanalyze-ai').checked = false;
       document.getElementById('save-activity-btn').innerHTML = `
-        <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
-        <span>Simpan &amp; Analisis AI</span>
+        <i data-lucide="save" class="w-5 h-5 text-amber-300"></i>
+        <span>Simpan Catatan Kegiatan</span>
       `;
       document.getElementById('input-description').value = '';
       document.getElementById('input-issue').value = '';
@@ -2008,9 +1707,7 @@ Tugas Anda:
         'Catatan kegiatan beserta foto dokumentasi ini akan dihapus permanen.',
         async () => {
           if (item?.date) {
-            const delYM = item.date.substring(0, 7);
-            invalidateCachedAIReport(delYM);
-            clearManualReportEdits(delYM);
+            clearManualReportEdits(item.date.substring(0, 7));
           }
           await dbDeleteActivity(id);
           await dbGetAllActivities();
@@ -2108,112 +1805,29 @@ Tugas Anda:
       return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    function buildDynamicNarrativeFromLogs(logs, profile, periodTitle, nextPeriodTitle) {
-      if (!logs || logs.length === 0) {
-        return {
-          execSummary: `Laporan bulanan periode ${periodTitle} ini memuat rekapitulasi pelaksanaan tugas di ${profile.unit}. Belum ada catatan kegiatan pada periode ini.`,
-          categorizedItems: { '1': [], '2': [], '3': [], '4': [], '5': [] },
-          refinedIssuesList: [],
-          nextPlans: [
-            `Melaksanakan pemantauan dan penguatan tata kelola program kerja ${profile.unit} pada periode ${nextPeriodTitle}.`
-          ]
-        };
-      }
-
-      const categorizedItems = { '1': [], '2': [], '3': [], '4': [], '5': [] };
-      logs.forEach(log => {
-        const cat = ['1', '2', '3', '4', '5'].includes(log.category)
-          ? log.category
-          : detectCategoryByContext(log.description);
-        const formalDesc = polishFormalExecutiveText(log.description, false);
-        categorizedItems[cat].push(formalDesc);
-      });
-
-      ['1', '2', '3', '4', '5'].forEach(catId => {
-        categorizedItems[catId] = deduplicateFormalItems(categorizedItems[catId]);
-      });
-
-      const allFormalTexts = Object.values(categorizedItems).flat().join(' ');
-      if (categorizedItems['1'].length === 0 && /(yayasan|stai jic|divisi pendidikan)/i.test(allFormalTexts)) {
-        categorizedItems['1'].push("Melaksanakan koordinasi kelembagaan bersama pengurus Yayasan As-Sunnah Makassar dan mitra penyelenggara (STAI JIC) guna memastikan kelancaran tata kelola akademik serta administrasi mahasantri.");
-      }
-
-      const totalPolishedCount = Object.values(categorizedItems).reduce((sum, arr) => sum + arr.length, 0);
-
-      const activeFieldNames = ['1', '2', '3', '4', '5']
-        .filter(catId => categorizedItems[catId].length > 0)
-        .map(catId => CATEGORIES[catId].replace(/^Bidang\s+/i, 'bidang '));
-
-      let formattedFieldsPhrase = 'seluruh bidang operasional';
-      if (activeFieldNames.length === 1) {
-        formattedFieldsPhrase = activeFieldNames[0];
-      } else if (activeFieldNames.length > 1) {
-        const lastField = activeFieldNames[activeFieldNames.length - 1];
-        const initialFields = activeFieldNames.slice(0, -1).join(', ');
-        formattedFieldsPhrase = `${initialFields}, serta ${lastField}`;
-      }
-
-      const execSummary = `Laporan kegiatan bulanan periode ${periodTitle} ini menyajikan ikhtisar capaian kinerja pimpinan di ${profile.unit} (${totalPolishedCount} agenda utama) yang berfokus pada penguatan ${formattedFieldsPhrase}, sebagai bentuk pertanggungjawaban manajerial kepada pengurus Yayasan As-Sunnah Makassar.`;
-
-      const itemsWithIssues = logs.filter(l => l.issue && l.issue.trim() !== '');
-      const refinedIssuesList = [];
-      const nextPlansRaw = [];
-
-      itemsWithIssues.forEach(it => {
-        const formalIssue = polishFormalExecutiveText(it.issue, true);
-        const smartPair = generateSpecificSolutionAndFollowUp(formalIssue, it.description, nextPeriodTitle);
-
-        const isOldGenericSolution = !it.solution ||
-          /Melakukan pembahasan dan koordinasi bersama jajaran pimpinan serta unit terkait untuk menetapkan langkah penyelesaian/i.test(it.solution);
-
-        const formalSolution = isOldGenericSolution
-          ? smartPair.solution
-          : polishFormalExecutiveText(it.solution, false);
-
-        refinedIssuesList.push({
-          kendala: formalIssue,
-          solusi: formalSolution
-        });
-
-        nextPlansRaw.push(smartPair.followUp);
-      });
-
-      if (/kekurangan.*almamater|almamater.*kurang/i.test(allFormalTexts)) {
-        nextPlansRaw.push(`Memastikan pemenuhan kekurangan 2 (dua) jas almamater mahasiswa dari pihak STAI JIC pada ${nextPeriodTitle}.`);
-      }
-      if (/sk\s*penugasan|sk\s*mengajar/i.test(allFormalTexts) && nextPlansRaw.length < 3) {
-        nextPlansRaw.push(`Menuntaskan penerbitan dan distribusi SK Penugasan Mengajar Dosen bersama Divisi Pendidikan Yayasan pada ${nextPeriodTitle}.`);
-      }
-      if (/beasiswa/i.test(allFormalTexts) && nextPlansRaw.length < 3) {
-        nextPlansRaw.push(`Mengawal realisasi pencairan dan penyelesaian administrasi UKT Beasiswa Daerah mahasantri bersama STAI JIC pada ${nextPeriodTitle}.`);
-      }
-
-      const nextPlans = deduplicateFormalItems(
-        nextPlansRaw.length > 0
-          ? nextPlansRaw
-          : [`Mempertahankan efektivitas koordinasi dan pelaksanaan program kerja pada ${formattedFieldsPhrase} di periode ${nextPeriodTitle}.`]
-      );
-
-      return { execSummary, categorizedItems, refinedIssuesList, nextPlans };
-    }
-
     function applyAINarrativeToDocument(parsed) {
       if (!parsed) return;
       if (parsed.ringkasanEksekutif) {
         document.getElementById('doc-executive-summary').textContent = parsed.ringkasanEksekutif;
       }
 
-      const mapList = (elId, arr) => {
+      const mapList = (elId, arr, periodTitle) => {
         const el = document.getElementById(elId);
         if (arr && arr.length > 0) {
           el.innerHTML = arr.map(txt => `<li>${escapeHTML(txt)}</li>`).join('');
+        } else {
+          el.innerHTML = `<li class="italic text-gray-600">Tidak ada catatan kegiatan khusus pada bidang ini selama periode ${periodTitle}.</li>`;
         }
       };
-      mapList('doc-cat-1', parsed.bidang1);
-      mapList('doc-cat-2', parsed.bidang2);
-      mapList('doc-cat-3', parsed.bidang3);
-      mapList('doc-cat-4', parsed.bidang4);
-      mapList('doc-cat-5', parsed.bidang5);
+
+      const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
+      const periodTitle = formatMonthYearIndo(ym);
+
+      mapList('doc-cat-1', parsed.bidang1, periodTitle);
+      mapList('doc-cat-2', parsed.bidang2, periodTitle);
+      mapList('doc-cat-3', parsed.bidang3, periodTitle);
+      mapList('doc-cat-4', parsed.bidang4, periodTitle);
+      mapList('doc-cat-5', parsed.bidang5, periodTitle);
 
       if (parsed.kendalaSolusi?.length > 0) {
         document.getElementById('doc-issues-container').innerHTML = parsed.kendalaSolusi.map((ks, idx) => `
@@ -2250,12 +1864,18 @@ Tugas Anda:
         .filter(item => (item.date || '').startsWith(ym))
         .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
-      const dynamicNarrative = buildDynamicNarrativeFromLogs(logs, profile, periodTitle, nextPeriodTitle);
-      document.getElementById('doc-executive-summary').textContent = dynamicNarrative.execSummary;
+      document.getElementById('doc-executive-summary').textContent =
+        `Laporan kegiatan bulanan periode ${periodTitle} ini menyajikan ikhtisar capaian kinerja pimpinan di ${profile.unit} sebagai bentuk pertanggungjawaban manajerial kepada pengurus Yayasan As-Sunnah Makassar.`;
+
+      const grouped = { '1': [], '2': [], '3': [], '4': [], '5': [] };
+      logs.forEach(l => {
+        const c = ['1', '2', '3', '4', '5'].includes(l.category) ? l.category : '1';
+        grouped[c].push(polishFormalExecutiveText(l.description));
+      });
 
       ['1', '2', '3', '4', '5'].forEach(catId => {
         const ul = document.getElementById(`doc-cat-${catId}`);
-        const items = dynamicNarrative.categorizedItems[catId] || [];
+        const items = grouped[catId] || [];
         if (items.length === 0) {
           ul.innerHTML = `<li class="italic text-gray-600">Tidak ada catatan kegiatan khusus pada bidang ini selama periode ${periodTitle}.</li>`;
         } else {
@@ -2264,8 +1884,8 @@ Tugas Anda:
       });
 
       const issuesContainer = document.getElementById('doc-issues-container');
-      const issuesList = dynamicNarrative.refinedIssuesList || [];
-      if (issuesList.length === 0) {
+      const itemsWithIssues = logs.filter(l => l.issue && l.issue.trim() !== '');
+      if (itemsWithIssues.length === 0) {
         issuesContainer.innerHTML = `
           <div>
             <div>1. <strong>Kendala 1:</strong> Tidak ada kendala signifikan pada periode ${periodTitle}.</div>
@@ -2273,18 +1893,17 @@ Tugas Anda:
           </div>
         `;
       } else {
-        issuesContainer.innerHTML = issuesList.map((ks, idx) => `
+        issuesContainer.innerHTML = itemsWithIssues.map((it, idx) => `
           <div class="mb-2">
-            <div>${idx + 1}. <strong>Kendala ${idx + 1}:</strong> ${escapeHTML(ks.kendala)}</div>
-            <div class="pl-4">• <strong>Solusi:</strong> ${escapeHTML(ks.solusi)}</div>
+            <div>${idx + 1}. <strong>Kendala ${idx + 1}:</strong> ${escapeHTML(it.issue)}</div>
+            <div class="pl-4">• <strong>Solusi:</strong> ${escapeHTML(it.solution || 'Menindaklanjuti koordinasi dengan pihak terkait.')}</div>
           </div>
         `).join('');
       }
 
       document.getElementById('doc-next-period-upper').textContent = nextPeriodUpper;
-      document.getElementById('doc-next-plans').innerHTML = dynamicNarrative.nextPlans
-        .map((p, idx) => `<p>${idx + 1}. ${escapeHTML(p)}</p>`)
-        .join('');
+      document.getElementById('doc-next-plans').innerHTML =
+        `<p>1. Melanjutkan koordinasi program kerja dan tindak lanjut evaluasi akademik maupun kelembagaan pada periode ${nextPeriodTitle}.</p>`;
 
       document.getElementById('doc-closing').textContent =
         `Demikian laporan kegiatan bulanan ini disusun dengan sebenarnya sebagai bentuk pertanggungjawaban pelaksanaan tugas serta bahan pertimbangan bagi pengurus Yayasan As-Sunnah Makassar dalam proses pencairan hak dan upah bulanan periode ${periodTitle}.`;
@@ -2313,11 +1932,11 @@ Tugas Anda:
 
       if (notify) {
         clearManualReportEdits(ym);
-        showToast(`Rekap tata naskah lokal periode ${periodTitle} berhasil disusun!`);
+        showToast(`Draf awal ${periodTitle} siap!`);
       }
     }
 
-    async function generateReportWithAI(manualTrigger = true) {
+    async function copyPromptForGeminiChat() {
       const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
       const periodTitle = formatMonthYearIndo(ym);
       const nextPeriodTitle = getNextMonthYearIndo(ym);
@@ -2328,85 +1947,44 @@ Tugas Anda:
         .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
       if (logs.length === 0) {
-        if (manualTrigger) showToast(`Belum ada log harian di bulan ${periodTitle} untuk dirangkum.`, 'error');
+        showToast(`Belum ada log harian di bulan ${periodTitle} untuk disalin.`, 'error');
         return;
       }
 
-      if (manualTrigger) clearManualReportEdits(ym);
-      generateSmartReport(false);
-      const btn = document.getElementById('btn-ai-compose');
-      const originalHTML = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyusun Narasi AI...</span>`;
-      refreshIcons();
+      const logSummaryText = logs.map((l, i) =>
+        `${i + 1}. [${l.date}] (${CATEGORIES[l.category]}): ${l.description}` +
+        (l.issue ? ` | Kendala: ${l.issue}` : '')
+      ).join('\n');
+
+      const promptText = `Susun Laporan Kegiatan Bulanan Pimpinan ${profile.unit} periode ${periodTitle} (tindak lanjut ${nextPeriodTitle}) dari catatan log harian berikut.
+PENTING: Berikan jawaban HANYA dalam satu blok kode JSON valid dengan struktur persis berikut agar dapat langsung saya tempel ke aplikasi laporan:
+{
+  "ringkasanEksekutif": "Maksimal 2 kalimat padat dan berwibawa sesuai fokus bidang yang dikerjakan",
+  "bidang1": ["Butir kegiatan formal Bidang Manajerial, Kelembagaan, dan Kebijakan"],
+  "bidang2": ["Butir kegiatan formal Bidang Akademik, Kurikulum & Dosen"],
+  "bidang3": ["Butir kegiatan formal Bidang Keuangan, Tata Tertib & Administrasi"],
+  "bidang4": ["Butir kegiatan formal Bidang Kemahasiswaan & Pelayanan Akademik"],
+  "bidang5": ["Butir kegiatan formal Bidang Sarana, Prasarana & Atribut"],
+  "kendalaSolusi": [
+    { "kendala": "Rumusan kendala formal", "solusi": "Solusi manajerial spesifik yang nyambung dengan kendala ini" }
+  ],
+  "rencanaTindakLanjut": ["Rencana tindak lanjut konkret untuk ${nextPeriodTitle} tanpa duplikasi"]
+}
+
+Data Log Harian ${periodTitle}:
+${logSummaryText}`;
 
       try {
-        const apiKey = getGeminiApiKey();
-        if (!apiKey) throw new Error('API Key belum diatur');
-
-        const logSummaryText = logs.map((l, i) =>
-          `${i + 1}. [${l.date}] Bidang ${l.category} (${CATEGORIES[l.category]}): ${l.description}` +
-          (l.issue ? ` | Kendala: ${l.issue}` : '') +
-          (l.solution ? ` | Solusi: ${l.solution}` : '')
-        ).join('\n');
-
-        const systemInstruction = `Anda adalah sekretaris eksekutif untuk pimpinan ${profile.unit}.
-Pengguna menginput catatan dengan bahasa santai/sehari-hari. Susun laporan bulanan periode ${periodTitle} dengan standar tata naskah dinas pimpinan:
-1. "ringkasanEksekutif": HARUS SINGKAT & BERWIBAWA (maksimal 2 kalimat padat). Rangkum fokus bidang-bidang yang dikerjakan berdasarkan struktur kegiatan formal yang dihasilkan tanpa mengulang rincian per butir.
-2. "bidang1" s.d. "bidang5": Ubah seluruh catatan santai menjadi bahasa laporan pimpinan yang formal, baku, dan terstruktur; lebur/hapus butir yang duplikat; kelompokkan ke 5 bidang resmi.
-3. "kendalaSolusi": Ubah setiap kendala menjadi rumusan masalah formal, lalu berikan solusi manajerial yang SPESIFIK dan NYAMBUNG dengan masing-masing kendala (dilarang keras mengulang solusi yang sama untuk kendala berbeda).
-4. "rencanaTindakLanjut": Turunkan rencana tindak lanjut konkret untuk bulan depan (${nextPeriodTitle}) berdasarkan solusi dan kendala bulan ini (dilarang ada poin yang sama/berulang).`;
-
-        const payload = {
-          contents: [{ role: 'user', parts: [{ text: `Susun laporan periode ${periodTitle} untuk ${profile.unit} (tindak lanjut ${nextPeriodTitle}) dari data log berikut:\n\n${logSummaryText}` }] }],
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "OBJECT",
-              properties: {
-                ringkasanEksekutif: { type: "STRING" },
-                bidang1: { type: "ARRAY", items: { type: "STRING" } },
-                bidang2: { type: "ARRAY", items: { type: "STRING" } },
-                bidang3: { type: "ARRAY", items: { type: "STRING" } },
-                bidang4: { type: "ARRAY", items: { type: "STRING" } },
-                bidang5: { type: "ARRAY", items: { type: "STRING" } },
-                kendalaSolusi: {
-                  type: "ARRAY",
-                  items: {
-                    type: "OBJECT",
-                    properties: { kendala: { type: "STRING" }, solusi: { type: "STRING" } },
-                    required: ["kendala", "solusi"]
-                  }
-                },
-                rencanaTindakLanjut: { type: "ARRAY", items: { type: "STRING" } }
-              },
-              required: ["ringkasanEksekutif", "bidang1", "bidang2", "bidang3", "bidang4", "bidang5", "kendalaSolusi", "rencanaTindakLanjut"]
-            }
-          }
-        };
-
-        const parsed = await callGeminiUniversalEndpoint(apiKey, payload);
-
-        applyAINarrativeToDocument(parsed);
-        saveCachedAIReport(ym, computeLogsSignature(logs), parsed);
-
-        if (manualTrigger) showToast(`Narasi formal & tindak lanjut ${periodTitle} berhasil diperbarui oleh AI Gemini!`);
-      } catch (err) {
-        generateSmartReport(false);
-        if (manualTrigger) {
-          const hasKey = Boolean(getGeminiApiKey());
-          showToast(
-            hasKey
-              ? `Gagal konek AI (${err?.message || 'Cek izin API Key'}), memakai mode lokal.`
-              : 'Mode Lokal aktif. Masukkan Gemini API Key di tab Profil & Kop!',
-            'info'
-          );
-        }
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalHTML;
-        refreshIcons();
+        await navigator.clipboard.writeText(promptText);
+        showToast('Data tersalin! Silakan tempel (Paste) di chat Gemini.');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = promptText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Data tersalin ke clipboard!');
       }
     }
 
@@ -2550,7 +2128,6 @@ Pengguna menginput catatan dengan bahasa santai/sehari-hari. Susun laporan bulan
           if (!Array.isArray(data.activities)) throw new Error('Format JSON tidak valid');
           if (data.profile) localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(data.profile));
           if (data.kopImage) localStorage.setItem(STORAGE_KOP_KEY, data.kopImage);
-          localStorage.removeItem(STORAGE_AI_CACHE_KEY);
           for (const act of data.activities) await dbSaveActivity(act);
           await dbGetAllActivities();
           updateHeaderAndDashboardProfile();
@@ -2566,7 +2143,6 @@ Pengguna menginput catatan dengan bahasa santai/sehari-hari. Susun laporan bulan
 
     async function restoreSampleDataNovember2026() {
       for (const item of SAMPLE_ACTIVITIES_NOV_2026) await dbSaveActivity(item);
-      invalidateCachedAIReport('2026-11');
       await dbGetAllActivities();
       document.getElementById('filter-month').value = '2026-11';
       document.getElementById('report-month').value = '2026-11';
@@ -2580,7 +2156,6 @@ Pengguna menginput catatan dengan bahasa santai/sehari-hari. Susun laporan bulan
         await dbClearAll();
         localStorage.removeItem(STORAGE_PROFILE_KEY);
         localStorage.removeItem(STORAGE_KOP_KEY);
-        localStorage.removeItem(STORAGE_AI_CACHE_KEY);
         localStorage.removeItem(STORAGE_LAST_MONTH_KEY);
         await dbGetAllActivities();
         updateHeaderAndDashboardProfile();
@@ -2592,7 +2167,6 @@ Pengguna menginput catatan dengan bahasa santai/sehari-hari. Susun laporan bulan
     window.addEventListener('DOMContentLoaded', async () => {
       refreshIcons();
       setupAndroidPWAWithLogo();
-      updateApiKeyStatusBadge();
 
       const todayISO = new Date().toISOString().split('T')[0];
       const currentYM = todayISO.slice(0, 7);
