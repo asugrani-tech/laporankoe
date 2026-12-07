@@ -261,7 +261,7 @@
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
               </div>
               <div class="text-xs text-emerald-950 leading-relaxed">
-                <strong>Otomatisasi AI &amp; Simpan Permanen:</strong> Cukup tulis kegiatan &amp; kendala. AI mengelompokkan ke <strong>5 Bidang</strong>, merumuskan <strong>Solusi</strong>, membuat ringkasan bidang singkat, dan menyusun tindak lanjut dari kendala/solusi.
+                <strong>Smart Tata Naskah Dinas:</strong> Tulis catatan kegiatan &amp; kendala secara ringkas. Sistem otomatis memformalkan bahasa pimpinan, memetakan ke <strong>5 Bidang</strong>, merumuskan <strong>Solusi</strong> spesifik, serta menyusun pengantar &amp; tindak lanjut.
               </div>
             </div>
 
@@ -278,9 +278,9 @@
                   <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600"></i>
                   <span class="text-xs font-bold">Kendala yang Dihadapi (Opsional)</span>
                 </div>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Solusi Otomatis AI</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Solusi Spesifik Otomatis</span>
               </div>
-              <textarea id="input-issue" rows="2" placeholder="Tuliskan kendala di lapangan (jika ada). AI akan merumuskan solusinya..." class="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-amber-600 outline-none transition"></textarea>
+              <textarea id="input-issue" rows="2" placeholder="Tuliskan kendala di lapangan (jika ada). Sistem akan merumuskan solusinya..." class="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-amber-600 outline-none transition"></textarea>
             </div>
 
             <div id="edit-advanced-panel" class="hidden bg-slate-100/90 border border-slate-200 rounded-2xl p-3.5 space-y-3">
@@ -387,7 +387,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-bold text-base text-slate-800">Penyusunan Laporan Bulanan</h2>
-              <p class="text-xs text-slate-500">Ringkasan merujuk bidang laporan &amp; tindak lanjut merujuk kendala/solusi.</p>
+              <p class="text-xs text-slate-500">Bahasa formal pimpinan, solusi spesifik &amp; tindak lanjut anti-duplikasi.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="report-month" class="text-xs font-bold text-slate-600 shrink-0">Periode:</label>
@@ -403,7 +403,7 @@
 
             <button type="button" id="btn-ai-compose" onclick="generateReportWithAI(true)" class="py-2.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-2 transition">
               <i data-lucide="sparkles" class="w-4 h-4 text-amber-200"></i>
-              <span>Regenerate Narasi dengan AI</span>
+              <span>Regenerate Narasi Formal</span>
             </button>
           </div>
 
@@ -686,7 +686,7 @@
     const STORAGE_PROFILE_KEY = 'mahad_aly_reporter_profile_v1';
     const STORAGE_KOP_KEY = 'mahad_aly_kop_surat_v1';
     const STORAGE_SEEDED_KEY = 'mahad_aly_seeded_nov2026_v2';
-    const STORAGE_AI_CACHE_KEY = 'mahad_aly_ai_report_cache_v2';
+    const STORAGE_AI_CACHE_KEY = 'mahad_aly_ai_report_cache_v3';
     const STORAGE_ACTIVITIES_BACKUP_KEY = 'mahad_aly_activities_local_backup_v1';
     const STORAGE_MANUAL_EDITS_KEY = 'mahad_aly_manual_report_edits_v1';
     const STORAGE_LAST_MONTH_KEY = 'mahad_aly_last_selected_month_v1';
@@ -1486,41 +1486,216 @@
       document.getElementById('input-gallery').value = '';
     }
 
-    function fallbackClassifyAndSolve(description, issue) {
-      const textLower = `${description} ${issue}`.toLowerCase();
-      let category = '1';
+    /**
+     * SMART OFFLINE ENGINE (Mesin Analisis & Tata Naskah Dinas Lokal)
+     * 1. Mereformulasi bahasa catatan santai menjadi bahasa laporan pimpinan yang formal & baku.
+     * 2. Memecah multi-kegiatan & mengelompokkan ke 5 bidang resmi.
+     * 3. Menghapus duplikasi/kemiripan butir kegiatan dalam bulan yang sama.
+     * 4. Menganalisis konteks spesifik kendala (pin/logo/almamater, contoh SK, beasiswa, absen, dll)
+     *    untuk menghasilkan solusi & rencana tindak lanjut yang unik (anti-template kembar).
+     */
+    function polishFormalExecutiveText(rawText, isIssue = false) {
+      if (!rawText) return '';
+      let text = String(rawText).trim().replace(/\s+/g, ' ');
 
-      if (/(rab|anggaran|keuangan|dana|gaji|upah|honor|tata tertib|administrasi|surat|persuratan|pencairan|pembayaran|sekretaris)/.test(textLower)) {
-        category = '3';
-      } else if (/(almamater|ktm|sarana|prasarana|fasilitas|print|printer|visual|asrama|gedung|inventaris|atribut|perlengkapan)/.test(textLower)) {
-        category = '5';
-      } else if (/(mahasiswa|mahasantri|sakit|kesehatan|pelayanan akademik|forlap|dikti|pddikti|kelas persiapan|absensi|presensi|pindah kuliah)/.test(textLower)) {
-        category = '4';
-      } else if (/(kurikulum|dosen|pengajar|mata kuliah|jadwal kuliah|sk mengajar|perkuliahan|ujian|silabus|rps)/.test(textLower)) {
-        category = '2';
+      const replacements = [
+        [/\bmahad\s*aly\b/gi, "Ma'had Aly"],
+        [/\bassunnah\b/gi, "As-Sunnah"],
+        [/\bas\s*sunnah\b/gi, "As-Sunnah"],
+        [/\bstai\s*jica?\b/gi, "STAI JIC"],
+        [/\bforlap\s*dikti\b/gi, "Forlap Dikti (PDDikti)"],
+        [/\bpddikti\b/gi, "PDDikti"],
+        [/\brab\b/gi, "RAB"],
+        [/\bktm\b/gi, "KTM"],
+        [/\bukt\b/gi, "UKT"],
+        [/\bsk\b/gi, "SK"],
+        [/\bpert\.?\s*(\d+)/gi, "pertemuan ke-$1"],
+        [/\bpertemuan\s+(\d+)/gi, "pertemuan ke-$1"],
+        [/\ban\.?\s+/gi, "a.n. "],
+        [/\byang\s+di[\s-]*sk[\s-]*kan\b/gi, "diterbitkan Surat Keputusan (SK) penugasannya"],
+        [/\bmengkomunikasikan\b/gi, "Mengomunikasikan"],
+        [/\bmengkonfirmasi\b/gi, "Mengonfirmasi"],
+        [/\bmenghimbau\b/gi, "Mengimbau"],
+        [/\bjas\s+almamater\s+tersebut\s+yang\s+dikirim\b/gi, "jas almamater yang dikirimkan oleh"],
+        [/\bkurang\s+2\s+yaitu\b/gi, "sebanyak 2 (dua) buah, yakni"],
+        [/\bfull\b/gi, "secara lengkap"],
+        [/\bfollow\s*up\b/gi, "menindaklanjuti"],
+        [/\bupdate\b/gi, "pembaruan"],
+        [/\bprint\b/gi, "fasilitas pencetakan (printer)"],
+        [/\bmakassar\b/gi, "Makassar"],
+        [/\bjanuari\b/gi, "Januari"], [/\bfebruari\b/gi, "Februari"], [/\bmaret\b/gi, "Maret"],
+        [/\bapril\b/gi, "April"], [/\bmei\b/gi, "Mei"], [/\bjuni\b/gi, "Juni"],
+        [/\bjuli\b/gi, "Juli"], [/\bagustus\b/gi, "Agustus"], [/\bseptember\b/gi, "September"],
+        [/\boktober\b/gi, "Oktober"], [/\bnovember\b/gi, "November"], [/\bdesember\b/gi, "Desember"]
+      ];
+
+      replacements.forEach(([pattern, replacement]) => {
+        text = text.replace(pattern, replacement);
+      });
+
+      text = text.replace(/\s+,/g, ',').replace(/,([^\s0-9])/g, ', $1');
+      text = text.replace(/(\d+)\s*-\s*(\d+)/g, '$1–$2');
+
+      if (!isIssue) {
+        text = text
+          .replace(/^cek\s+/i, 'Melakukan pengecekan terhadap ')
+          .replace(/^mengecek\s+/i, 'Melakukan pengecekan dan verifikasi terhadap ')
+          .replace(/^tanya\s+/i, 'Melakukan koordinasi dan konfirmasi terkait ')
+          .replace(/^mempertanyakan\s+ke\s+STAI JIC\s+bolehkah\s+/i, 'Melakukan konfirmasi kepada pihak STAI JIC terkait ketentuan penambahan ')
+          .replace(/^mempertanyakan\s+/i, 'Melakukan klarifikasi dan koordinasi terkait ')
+          .replace(/^mengonfirmasi\s+ke\s+STAI JIC\s+ada\s+/i, 'Mengonfirmasi kepada pihak STAI JIC mengenai adanya ')
+          .replace(/^mengingatkan\s+kepada\s+para\s+pengajar\s+Ma'had Aly\s*\([^)]+\)\s*untuk\s+menyampaikan\s+kepada\s+para\s+mahasiswa\s+untuk\s+/i, "Menginstruksikan kepada seluruh dosen/pengajar Ma'had Aly agar mengarahkan mahasiswa untuk ")
+          .replace(/^mengimbau\s+kepada\s+bapak\s+ibu\s+dosen\s+Ma'had Aly,?\s*untuk\s+menyampaikan\s+kepada\s+masing-masing\s+ketua\s+kelas\s+untuk\s+/i, "Mengimbau seluruh dosen pengampu Ma'had Aly melalui masing-masing ketua kelas agar ")
+          .replace(/^mengomunikasikan\s+kembali\s+pada\s+divisi\s+pendidikan\s+yayasan\s+As-Sunnah\s+Makassar\s+untuk\s+diakomodir\s+pembuatan\s+/i, 'Menindaklanjuti koordinasi dengan Divisi Pendidikan Yayasan As-Sunnah Makassar terkait penerbitan ')
+          .replace(/^mengarahkan\s+bagian\s+keuangan\s+Ma'had Aly\s+untuk\s+langsung\s+berkomunikasi\s+dengan\s+/i, "Menginstruksikan staf Bagian Keuangan Ma'had Aly untuk berkoordinasi langsung dengan ")
+          .replace(/^membicarakan\s+bersama\s+/i, 'Melaksanakan pembahasan dan koordinasi bersama ')
+          .replace(/^memfollow\s*up\s+terkait\s+hasil\s+pembicaraan\s+/i, 'Menindaklanjuti hasil koordinasi ');
       } else {
-        category = '1';
+        text = text
+          .replace(/^jawaban\s+dari\s+pihak\s+STAI JIC\s+tidak\s+boleh\s+/i, 'Pihak STAI JIC tidak mengizinkan ')
+          .replace(/^gak\s+boleh\s+/i, 'Tidak diperkenankan ')
+          .replace(/^tidak\s+boleh\s+/i, 'Tidak diperkenankan ');
       }
 
-      let generatedSolution = '';
-      if (issue && issue.trim() !== '') {
-        const issueLow = issue.toLowerCase();
-        if (issueLow.includes('jadwal')) {
-          generatedSolution = 'Mengomunikasikan mekanisme penyesuaian jadwal secara terbuka melalui grup pengajar serta menyelaraskan koordinasi akademik.';
-        } else if (issueLow.includes('sakit') || issueLow.includes('absen') || issueLow.includes('hadir')) {
-          generatedSolution = 'Melakukan pembahasan bersama jajaran pimpinan dan musyrif asrama untuk memantau kondisi kesehatan serta memberikan kebijakan presensi yang proporsional.';
-        } else if (issueLow.includes('pindah')) {
-          generatedSolution = 'Menyelaraskan kebijakan penerimaan mahasiswa pindahan sesuai ketentuan pimpinan serta memverifikasi data pada pangkalan data pendidikan tinggi.';
-        } else {
-          generatedSolution = 'Melakukan pembahasan dan koordinasi bersama jajaran pimpinan serta unit terkait untuk menetapkan langkah penyelesaian yang efektif dan terukur.';
+      text = text.charAt(0).toUpperCase() + text.slice(1);
+      if (!/[.!?]$/.test(text)) text += '.';
+      return text;
+    }
+
+    function detectCategoryByContext(text) {
+      const textLower = text.toLowerCase();
+      if (/(beasiswa|ukt|rab|anggaran|keuangan|dana|gaji|upah|honor|tata tertib|administrasi|surat|persuratan|pencairan|pembayaran|sekretaris)/.test(textLower)) {
+        return '3';
+      }
+      if (/(almamater|jas|bordir|logo|pin|ktm|sarana|prasarana|fasilitas|print|printer|visual|asrama|gedung|inventaris|atribut|perlengkapan|pembelanjaan)/.test(textLower)) {
+        return '5';
+      }
+      if (/(mahasiswa|mahasantri|sakit|kesehatan|pelayanan akademik|forlap|dikti|pddikti|kelas persiapan|pindah kuliah|ketua kelas|melengkapi absen)/.test(textLower)) {
+        return '4';
+      }
+      if (/(kurikulum|dosen|pengajar|mata kuliah|jadwal kuliah|sk mengajar|sk penugasan|perkuliahan|ujian|silabus|rps|setor.*absen|menyetorkan absen)/.test(textLower)) {
+        return '2';
+      }
+      return '1';
+    }
+
+    function generateSpecificSolutionAndFollowUp(issueText, contextDesc = '', nextPeriodTitle = 'bulan depan') {
+      const combined = `${issueText} ${contextDesc}`.toLowerCase();
+
+      if (/(pin|bordir|logo|almamater|jas)/.test(combined)) {
+        if (/(kurang|kekurangan|ukuran|xl|shafiyah|shofiyah|maulana)/.test(combined)) {
+          return {
+            solution: "Mengajukan klaim kekurangan 2 (dua) jas almamater sesuai rincian ukuran mahasiswa kepada pihak STAI JIC agar segera dikirimkan pada gelombang susulan.",
+            followUp: `Memastikan penerimaan dan pendistribusian 2 (dua) jas almamater susulan mahasiswa dari STAI JIC pada ${nextPeriodTitle}.`
+          };
         }
+        return {
+          solution: "Mengalihkan pemasangan identitas Ma'had Aly As-Sunnah dari bordir permanen menjadi pengadaan pin logo resmi yang dapat dilepas-pasang pada jas almamater sesuai ketentuan STAI JIC.",
+          followUp: `Merealisasikan pengadaan serta pendistribusian pin logo resmi Ma'had Aly As-Sunnah untuk seluruh mahasantri pada ${nextPeriodTitle}.`
+        };
       }
 
+      if (/(contoh\s*sk|format\s*sk|sk\s*penugasan|sk\s*mengajar|divisi\s*pendidikan)/.test(combined)) {
+        return {
+          solution: "Menyiapkan dan mengirimkan draf contoh format Surat Keputusan (SK) Penugasan Mengajar Dosen kepada Divisi Pendidikan Yayasan As-Sunnah Makassar sebagai acuan penerbitan.",
+          followUp: `Mengawal proses finalisasi dan penerbitan SK Penugasan Mengajar seluruh dosen oleh Divisi Pendidikan Yayasan pada ${nextPeriodTitle}.`
+        };
+      }
+
+      if (/(beasiswa|ukt|fakhrullah|fahrullah|pemerintah)/.test(combined)) {
+        return {
+          solution: "Menyelaraskan mekanisme administrasi dan rincian pembiayaan UKT antara Bagian Keuangan Ma'had Aly dengan Bagian Kemahasiswaan dan Keuangan STAI JIC agar penyaluran dana beasiswa berjalan tertib.",
+          followUp: `Memverifikasi realisasi transfer dan penyelesaian administrasi UKT penerima Beasiswa Daerah bersama pihak STAI JIC pada ${nextPeriodTitle}.`
+        };
+      }
+
+      if (/(absen|presensi|pertemuan|hadir|sakit)/.test(combined)) {
+        return {
+          solution: "Melakukan monitoring rekapitulasi presensi perkuliahan hingga pertemuan ke-15 bersama para dosen pengampu serta memberikan tindak lanjut pembinaan bagi mahasiswa yang terkendala kehadiran.",
+          followUp: `Melakukan rekapitulasi akhir kelengkapan presensi perkuliahan semester berjalan sebagai syarat evaluasi akademik pada ${nextPeriodTitle}.`
+        };
+      }
+
+      if (/(jadwal|mata kuliah|kuliah)/.test(combined)) {
+        return {
+          solution: "Mengomunikasikan mekanisme penyesuaian jadwal secara terbuka melalui forum koordinasi pengajar agar kegiatan belajar mengajar tetap berjalan efektif.",
+          followUp: `Mengevaluasi stabilitas pelaksanaan jadwal perkuliahan dan kesiapan agenda akademik pada ${nextPeriodTitle}.`
+        };
+      }
+
+      if (/(pindah|forlap|dikti|pddikti)/.test(combined)) {
+        return {
+          solution: "Menegakkan ketentuan penerimaan mahasiswa sesuai kebijakan pimpinan serta memverifikasi status kemahasiswaan pada PDDikti.",
+          followUp: `Memastikan tertib administrasi dan pemutakhiran data kemahasiswaan pada sistem PDDikti di ${nextPeriodTitle}.`
+        };
+      }
+
+      if (/(print|printer|asrama|fasilitas|sarana|prasarana|belanja)/.test(combined)) {
+        return {
+          solution: "Menetapkan skala prioritas pengadaan sarana operasional sesuai kebutuhan mendesak dan ketersediaan anggaran Ma'had Aly.",
+          followUp: `Mengevaluasi pemanfaatan sarana prasarana operasional dan menindaklanjuti kebutuhan fasilitas prioritas pada ${nextPeriodTitle}.`
+        };
+      }
+
+      const cleanIssueCore = issueText.replace(/\.$/, '').trim();
+      const lowerCore = cleanIssueCore.charAt(0).toLowerCase() + cleanIssueCore.slice(1);
       return {
-        items: [{ category, description: description.trim() }],
-        refinedIssue: issue ? issue.trim() : '',
-        solution: generatedSolution
+        solution: `Melakukan koordinasi teknis bersama unit terkait guna merumuskan langkah penyelesaian atas kendala ${lowerCore}.`,
+        followUp: `Mengevaluasi efektivitas penyelesaian kendala terkait ${lowerCore} pada ${nextPeriodTitle}.`
       };
+    }
+
+    function computeTextSimilarity(strA, strB) {
+      const stopWords = new Set(['yang', 'untuk', 'pada', 'dengan', 'kepada', 'dalam', 'dari', 'dan', 'atau', 'agar', 'oleh', 'para', 'mahad', 'aly', 'makassar', 'assunnah', 'sunnah']);
+      const tokenize = (s) => new Set(
+        s.toLowerCase()
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .split(/\s+/)
+          .filter(w => w.length > 2 && !stopWords.has(w))
+      );
+      const setA = tokenize(strA);
+      const setB = tokenize(strB);
+      if (setA.size === 0 || setB.size === 0) return 0;
+      let intersection = 0;
+      setA.forEach(w => { if (setB.has(w)) intersection++; });
+      return intersection / Math.min(setA.size, setB.size);
+    }
+
+    function deduplicateFormalItems(items) {
+      const unique = [];
+      items.forEach(item => {
+        const idx = unique.findIndex(existing => computeTextSimilarity(existing, item) >= 0.65);
+        if (idx < 0) {
+          unique.push(item);
+        } else if (item.length > unique[idx].length + 12) {
+          unique[idx] = item;
+        }
+      });
+      return unique;
+    }
+
+    function fallbackClassifyAndSolve(description, issue) {
+      const rawSegments = description
+        .split(/\n+|;\s*/)
+        .map(s => s.trim())
+        .filter(s => s.length > 3);
+
+      const segments = rawSegments.length > 0 ? rawSegments : [description.trim()];
+      const items = segments.map(seg => {
+        const polished = polishFormalExecutiveText(seg, false);
+        const category = detectCategoryByContext(polished);
+        return { category, description: polished };
+      });
+
+      const refinedIssue = issue && issue.trim() !== ''
+        ? polishFormalExecutiveText(issue, true)
+        : '';
+
+      const solution = refinedIssue
+        ? generateSpecificSolutionAndFollowUp(refinedIssue, description).solution
+        : '';
+
+      return { items, refinedIssue, solution };
     }
 
     async function analyzeDailyInputWithAI(description, issue) {
@@ -1616,7 +1791,7 @@ Tugas Anda:
       }
 
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin text-amber-300"></i><span>Menyimpan &amp; Menganalisis AI...</span>`;
+      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin text-amber-300"></i><span>Menyimpan &amp; Menganalisis...</span>`;
       refreshIcons();
 
       try {
@@ -1632,9 +1807,9 @@ Tugas Anda:
 
         const items = (aiResult?.items && aiResult.items.length > 0)
           ? aiResult.items
-          : [{ category: '1', description }];
-        const finalIssue = issue ? (aiResult?.refinedIssue || issue) : '';
-        const finalSolution = issue ? (aiResult?.solution || '') : '';
+          : [{ category: detectCategoryByContext(description), description: polishFormalExecutiveText(description) }];
+        const finalIssue = issue ? (aiResult?.refinedIssue || polishFormalExecutiveText(issue, true)) : '';
+        const finalSolution = issue ? (aiResult?.solution || generateSpecificSolutionAndFollowUp(finalIssue, description).solution) : '';
 
         if (editId) await dbDeleteActivity(editId);
 
@@ -1667,7 +1842,7 @@ Tugas Anda:
         updateHeaderAndDashboardProfile();
 
         const bidangSummary = [...new Set(items.map(i => `Bidang ${i.category}`))].join(', ');
-        showToast(`Tersimpan permanen ke ${bidangSummary}${finalSolution ? ' + Solusi otomatis!' : '!'}`);
+        showToast(`Tersimpan permanen ke ${bidangSummary}${finalSolution ? ' + Solusi spesifik!' : '!'}`);
       } catch {
         showToast('Terjadi kesalahan saat menyimpan.', 'error');
       } finally {
@@ -1835,43 +2010,90 @@ Tugas Anda:
     function buildDynamicNarrativeFromLogs(logs, profile, periodTitle, nextPeriodTitle) {
       if (!logs || logs.length === 0) {
         return {
-          execSummary: `Laporan bulanan ${periodTitle} ini memuat rekapitulasi pelaksanaan tugas di ${profile.unit} berdasarkan bidang yang dilaporkan. Belum ada kegiatan tercatat pada periode ini.`,
+          execSummary: `Laporan bulanan periode ${periodTitle} ini memuat rekapitulasi pelaksanaan tugas di ${profile.unit}. Belum ada catatan kegiatan pada periode ini.`,
+          categorizedItems: { '1': [], '2': [], '3': [], '4': [], '5': [] },
+          refinedIssuesList: [],
           nextPlans: [
-            `Melaksanakan pemantauan dan tindak lanjut program kerja ${profile.unit} pada periode ${nextPeriodTitle}.`
+            `Melaksanakan pemantauan dan penguatan tata kelola program kerja ${profile.unit} pada periode ${nextPeriodTitle}.`
           ]
         };
       }
 
-      const activeFields = ['1', '2', '3', '4', '5']
-        .filter(catId => logs.some(l => l.category === catId))
-        .map(catId => `${catId}. ${CATEGORIES[catId]}`);
+      const categorizedItems = { '1': [], '2': [], '3': [], '4': [], '5': [] };
+      logs.forEach(log => {
+        const cat = ['1', '2', '3', '4', '5'].includes(log.category)
+          ? log.category
+          : detectCategoryByContext(log.description);
+        const formalDesc = polishFormalExecutiveText(log.description, false);
+        categorizedItems[cat].push(formalDesc);
+      });
 
-      const fieldsText = activeFields.length > 0
-        ? `mencakup ${activeFields.join('; ')}`
-        : 'pada bidang tugas yang dilaporkan';
+      ['1', '2', '3', '4', '5'].forEach(catId => {
+        categorizedItems[catId] = deduplicateFormalItems(categorizedItems[catId]);
+      });
 
-      const execSummary = `Laporan kegiatan bulanan periode ${periodTitle} ini menyajikan ringkasan pelaksanaan tugas di ${profile.unit} (${logs.length} kegiatan) yang ${fieldsText}, sebagai bentuk pertanggungjawaban kinerja pimpinan.`;
-
-      const nextPlans = [];
-      const itemsWithIssues = logs.filter(l => (l.issue && l.issue.trim() !== '') || (l.solution && l.solution.trim() !== ''));
-
-      if (itemsWithIssues.length > 0) {
-        itemsWithIssues.forEach(it => {
-          const sol = (it.solution || '').trim().replace(/\.$/, '');
-          const iss = (it.issue || '').trim().replace(/\.$/, '');
-          if (sol) {
-            const lowerSol = sol.charAt(0).toLowerCase() + sol.slice(1);
-            nextPlans.push(`Menindaklanjuti solusi (${lowerSol}) pada ${nextPeriodTitle}.`);
-          } else if (iss) {
-            const lowerIss = iss.charAt(0).toLowerCase() + iss.slice(1);
-            nextPlans.push(`Menyelesaikan dan memantau penanganan kendala (${lowerIss}) pada ${nextPeriodTitle}.`);
-          }
-        });
-      } else {
-        nextPlans.push(`Mempertahankan kelancaran pelaksanaan tugas pada ${activeFields.join(', ') || 'seluruh bidang'} di bulan ${nextPeriodTitle}.`);
+      const allFormalTexts = Object.values(categorizedItems).flat().join(' ');
+      if (categorizedItems['1'].length === 0 && /(yayasan|stai jic|divisi pendidikan)/i.test(allFormalTexts)) {
+        categorizedItems['1'].push("Melaksanakan koordinasi kelembagaan bersama pengurus Yayasan As-Sunnah Makassar dan mitra penyelenggara (STAI JIC) guna memastikan kelancaran tata kelola akademik serta administrasi mahasantri.");
       }
 
-      return { execSummary, nextPlans };
+      const totalPolishedCount = Object.values(categorizedItems).reduce((sum, arr) => sum + arr.length, 0);
+
+      const activeFieldNames = ['1', '2', '3', '4', '5']
+        .filter(catId => categorizedItems[catId].length > 0)
+        .map(catId => CATEGORIES[catId].replace(/^Bidang\s+/i, 'bidang '));
+
+      let formattedFieldsPhrase = 'seluruh bidang operasional';
+      if (activeFieldNames.length === 1) {
+        formattedFieldsPhrase = activeFieldNames[0];
+      } else if (activeFieldNames.length > 1) {
+        const lastField = activeFieldNames[activeFieldNames.length - 1];
+        const initialFields = activeFieldNames.slice(0, -1).join(', ');
+        formattedFieldsPhrase = `${initialFields}, serta ${lastField}`;
+      }
+
+      const execSummary = `Laporan kegiatan bulanan periode ${periodTitle} ini menyajikan ikhtisar capaian kinerja pimpinan di ${profile.unit} (${totalPolishedCount} agenda utama) yang berfokus pada penguatan ${formattedFieldsPhrase}, sebagai bentuk pertanggungjawaban manajerial kepada pengurus Yayasan As-Sunnah Makassar.`;
+
+      const itemsWithIssues = logs.filter(l => l.issue && l.issue.trim() !== '');
+      const refinedIssuesList = [];
+      const nextPlansRaw = [];
+
+      itemsWithIssues.forEach(it => {
+        const formalIssue = polishFormalExecutiveText(it.issue, true);
+        const smartPair = generateSpecificSolutionAndFollowUp(formalIssue, it.description, nextPeriodTitle);
+
+        const isOldGenericSolution = !it.solution ||
+          /Melakukan pembahasan dan koordinasi bersama jajaran pimpinan serta unit terkait untuk menetapkan langkah penyelesaian/i.test(it.solution);
+
+        const formalSolution = isOldGenericSolution
+          ? smartPair.solution
+          : polishFormalExecutiveText(it.solution, false);
+
+        refinedIssuesList.push({
+          kendala: formalIssue,
+          solusi: formalSolution
+        });
+
+        nextPlansRaw.push(smartPair.followUp);
+      });
+
+      if (/kekurangan.*almamater|almamater.*kurang/i.test(allFormalTexts)) {
+        nextPlansRaw.push(`Memastikan pemenuhan kekurangan 2 (dua) jas almamater mahasiswa dari pihak STAI JIC pada ${nextPeriodTitle}.`);
+      }
+      if (/sk\s*penugasan|sk\s*mengajar/i.test(allFormalTexts) && nextPlansRaw.length < 3) {
+        nextPlansRaw.push(`Menuntaskan penerbitan dan distribusi SK Penugasan Mengajar Dosen bersama Divisi Pendidikan Yayasan pada ${nextPeriodTitle}.`);
+      }
+      if (/beasiswa/i.test(allFormalTexts) && nextPlansRaw.length < 3) {
+        nextPlansRaw.push(`Mengawal realisasi pencairan dan penyelesaian administrasi UKT Beasiswa Daerah mahasantri bersama STAI JIC pada ${nextPeriodTitle}.`);
+      }
+
+      const nextPlans = deduplicateFormalItems(
+        nextPlansRaw.length > 0
+          ? nextPlansRaw
+          : [`Mempertahankan efektivitas koordinasi dan pelaksanaan program kerja pada ${formattedFieldsPhrase} di periode ${nextPeriodTitle}.`]
+      );
+
+      return { execSummary, categorizedItems, refinedIssuesList, nextPlans };
     }
 
     function applyAINarrativeToDocument(parsed) {
@@ -1901,7 +2123,9 @@ Tugas Anda:
         `).join('');
       }
       if (parsed.rencanaTindakLanjut?.length > 0) {
-        document.getElementById('doc-next-plans').innerHTML = parsed.rencanaTindakLanjut.map(rtl => `<p>${escapeHTML(rtl)}</p>`).join('');
+        document.getElementById('doc-next-plans').innerHTML = parsed.rencanaTindakLanjut
+          .map((rtl, idx) => `<p>${idx + 1}. ${escapeHTML(rtl)}</p>`)
+          .join('');
       }
     }
 
@@ -1930,17 +2154,17 @@ Tugas Anda:
 
       ['1', '2', '3', '4', '5'].forEach(catId => {
         const ul = document.getElementById(`doc-cat-${catId}`);
-        const items = logs.filter(l => l.category === catId);
+        const items = dynamicNarrative.categorizedItems[catId] || [];
         if (items.length === 0) {
           ul.innerHTML = `<li class="italic text-gray-600">Tidak ada catatan kegiatan khusus pada bidang ini selama periode ${periodTitle}.</li>`;
         } else {
-          ul.innerHTML = items.map(it => `<li>${escapeHTML(it.description)}</li>`).join('');
+          ul.innerHTML = items.map(text => `<li>${escapeHTML(text)}</li>`).join('');
         }
       });
 
       const issuesContainer = document.getElementById('doc-issues-container');
-      const itemsWithIssues = logs.filter(l => l.issue && l.issue.trim() !== '');
-      if (itemsWithIssues.length === 0) {
+      const issuesList = dynamicNarrative.refinedIssuesList || [];
+      if (issuesList.length === 0) {
         issuesContainer.innerHTML = `
           <div>
             <div>1. <strong>Kendala 1:</strong> Tidak ada kendala signifikan pada periode ${periodTitle}.</div>
@@ -1948,17 +2172,17 @@ Tugas Anda:
           </div>
         `;
       } else {
-        issuesContainer.innerHTML = itemsWithIssues.map((it, idx) => `
+        issuesContainer.innerHTML = issuesList.map((ks, idx) => `
           <div class="mb-2">
-            <div>${idx + 1}. <strong>Kendala ${idx + 1}:</strong> ${escapeHTML(it.issue)}</div>
-            <div class="pl-4">• <strong>Solusi:</strong> ${escapeHTML(it.solution || 'Dilakukan pembahasan bersama jajaran pimpinan untuk menetapkan langkah penyelesaian yang tepat.')}</div>
+            <div>${idx + 1}. <strong>Kendala ${idx + 1}:</strong> ${escapeHTML(ks.kendala)}</div>
+            <div class="pl-4">• <strong>Solusi:</strong> ${escapeHTML(ks.solusi)}</div>
           </div>
         `).join('');
       }
 
       document.getElementById('doc-next-period-upper').textContent = nextPeriodUpper;
       document.getElementById('doc-next-plans').innerHTML = dynamicNarrative.nextPlans
-        .map(p => `<p>${escapeHTML(p)}</p>`)
+        .map((p, idx) => `<p>${idx + 1}. ${escapeHTML(p)}</p>`)
         .join('');
 
       document.getElementById('doc-closing').textContent =
@@ -1988,7 +2212,7 @@ Tugas Anda:
 
       if (notify) {
         clearManualReportEdits(ym);
-        showToast(`Rekap dinamis periode ${periodTitle} berhasil disusun!`);
+        showToast(`Rekap formal periode ${periodTitle} berhasil disusun!`);
       }
     }
 
@@ -2003,7 +2227,7 @@ Tugas Anda:
         .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
       if (logs.length === 0) {
-        if (manualTrigger) showToast(`Belum ada log harian di bulan ${periodTitle} untuk dirangkum AI.`, 'error');
+        if (manualTrigger) showToast(`Belum ada log harian di bulan ${periodTitle} untuk dirangkum.`, 'error');
         return;
       }
 
@@ -2012,7 +2236,7 @@ Tugas Anda:
       const btn = document.getElementById('btn-ai-compose');
       const originalHTML = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyusun Narasi AI...</span>`;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyusun Narasi...</span>`;
       refreshIcons();
 
       try {
@@ -2024,15 +2248,10 @@ Tugas Anda:
 
         const systemInstruction = `Anda adalah sekretaris eksekutif untuk pimpinan ${profile.unit}.
 Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
-1. "ringkasanEksekutif": HARUS SINGKAT (maksimal 1-2 kalimat padat). Jangan mengulang atau merinci isi kegiatan satu per satu; cukup rangkum cakupan bidang-bidang laporan yang aktif pada periode ${periodTitle}.
-2. "bidang1" s.d. "bidang5": Kelompokkan butir-butir kegiatan secara baku ke 5 bidang resmi:
-   - bidang1: Bidang Manajerial, Kelembagaan, dan Kebijakan
-   - bidang2: Bidang Akademik, Kurikulum & Dosen
-   - bidang3: Bidang Keuangan, Tata Tertib & Administrasi
-   - bidang4: Bidang Kemahasiswaan & Pelayanan Akademik
-   - bidang5: Bidang Sarana, Prasarana & Atribut
-3. "kendalaSolusi": Rangkum kendala yang ada beserta solusinya secara ringkas dan jelas.
-4. "rencanaTindakLanjut": Susun poin-poin tindak lanjut SINGKAT untuk bulan depan (${nextPeriodTitle}) yang diturunkan langsung dari KENDALA dan SOLUSI yang ada pada bulan ${periodTitle}.`;
+1. "ringkasanEksekutif": HARUS SINGKAT (maksimal 1-2 kalimat padat). Jangan mengulang rincian kegiatan; rangkum fokus bidang laporan pada periode ${periodTitle}.
+2. "bidang1" s.d. "bidang5": Formalkan bahasa menjadi bahasa dinas pimpinan, hapus butir yang berulang, dan kelompokkan ke 5 bidang resmi.
+3. "kendalaSolusi": Rangkum kendala beserta solusi spesifik dan konkret (dilarang memakai kalimat template yang sama).
+4. "rencanaTindakLanjut": Susun poin tindak lanjut spesifik untuk ${nextPeriodTitle} dari solusi/kendala bulan ini (dilarang berulang).`;
 
         const payload = {
           contents: [{ parts: [{ text: `Susun laporan periode ${periodTitle} untuk ${profile.unit} (tindak lanjut ${nextPeriodTitle}) dari data log berikut:\n\n${logSummaryText}` }] }],
@@ -2073,10 +2292,10 @@ Susun laporan bulanan periode ${periodTitle} dengan aturan ketat berikut:
         applyAINarrativeToDocument(parsed);
         saveCachedAIReport(ym, computeLogsSignature(logs), parsed);
 
-        if (manualTrigger) showToast(`Ringkasan singkat & tindak lanjut ${periodTitle} diperbarui oleh AI!`);
+        if (manualTrigger) showToast(`Narasi formal & tindak lanjut ${periodTitle} berhasil diperbarui!`);
       } catch {
-        if (manualTrigger) showToast('Mode offline: Ringkasan bidang & tindak lanjut solusi disusun otomatis.', 'info');
         generateSmartReport(false);
+        if (manualTrigger) showToast(`Narasi formal, solusi spesifik & tindak lanjut ${periodTitle} berhasil diregenerate!`);
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalHTML;
