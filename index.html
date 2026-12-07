@@ -153,7 +153,7 @@
       <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4" onclick="event.stopPropagation()">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">100% Akurat Tanpa API Key</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Cadangan Tanpa API Key</span>
             <h3 class="font-display font-bold text-base text-slate-900 mt-1">Tempel Hasil Jawaban AI Gemini</h3>
           </div>
           <button type="button" onclick="closePasteAIModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
@@ -416,7 +416,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-bold text-base text-slate-800">Penyusunan Laporan Bulanan</h2>
-              <p class="text-xs text-slate-500">Langkah 1: Salin Data ke AI Chat • Langkah 2: Tempel Hasil AI ke Laporan.</p>
+              <p class="text-xs text-slate-500">Otomatis 1-klik dengan AI Gemini (deteksi model terbaru otomatis).</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="report-month" class="text-xs font-bold text-slate-600 shrink-0">Periode:</label>
@@ -424,16 +424,22 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" id="btn-ai-compose" onclick="copyPromptForGeminiChat()" class="py-2.5 px-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="copy" class="w-4 h-4 text-amber-100 shrink-0"></i>
-              <span>1. Salin Data ke Chat</span>
+          <div class="space-y-2">
+            <button type="button" id="btn-ai-compose" onclick="generateSmartReportWithAI()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-950 hover:from-emerald-900 hover:to-black text-white font-display font-bold text-xs shadow-md flex items-center justify-center gap-2 transition">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 shrink-0"></i>
+              <span>Regenerate Laporan Otomatis (1-Klik AI Gemini)</span>
             </button>
 
-            <button type="button" onclick="openPasteAIModal()" class="py-2.5 px-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="clipboard-paste" class="w-4 h-4 text-amber-300 shrink-0"></i>
-              <span>2. Tempel Hasil AI</span>
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="copyPromptForGeminiChat()" class="py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold text-[11px] flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-700 shrink-0"></i>
+                <span>Cadangan: Salin ke Chat</span>
+              </button>
+              <button type="button" onclick="openPasteAIModal()" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-semibold text-[11px] flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i>
+                <span>Tempel Hasil JSON</span>
+              </button>
+            </div>
           </div>
 
           <div class="pt-2 border-t border-slate-100 grid grid-cols-3 gap-2">
@@ -567,6 +573,38 @@
 
       <!-- TAB 4: PROFIL & KOP SURAT -->
       <section id="tab-pengaturan" class="tab-content space-y-4 hidden">
+        <!-- Kartu Koneksi AI Gemini 1-Klik -->
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-amber-300/80 space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i data-lucide="key-round" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-800">Koneksi Otomatis 1-Klik AI Gemini</h2>
+              <p class="text-xs text-slate-500">Otomatis mendeteksi &amp; menyesuaikan versi model Gemini terbaru yang aktif di masa depan.</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="set-gemini-api-key" class="block text-xs font-semibold text-slate-700">Google AI Studio API Key</label>
+            <div class="flex gap-2">
+              <input type="password" id="set-gemini-api-key" placeholder="Tempel API Key (diawali AIzaSy...)" class="flex-1 rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:border-emerald-700 focus:bg-white outline-none">
+              <button type="button" onclick="toggleApiKeyVisibility()" class="px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200" title="Lihat/Sembunyikan">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline flex items-center gap-1">
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+                <span>Ambil API Key Gratis di Google AI Studio</span>
+              </a>
+              <button type="button" onclick="saveGeminiApiKey()" class="py-2 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-display font-bold text-xs shadow-sm transition">
+                Simpan API Key
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Kartu Pasang PWA -->
         <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 rounded-3xl p-5 text-white shadow-md flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -719,10 +757,10 @@
     const STORAGE_PROFILE_KEY = 'mahad_aly_reporter_profile_v1';
     const STORAGE_KOP_KEY = 'mahad_aly_kop_surat_v1';
     const STORAGE_SEEDED_KEY = 'mahad_aly_seeded_nov2026_v2';
-    const STORAGE_AI_CACHE_KEY = 'mahad_aly_ai_report_cache_v3';
     const STORAGE_ACTIVITIES_BACKUP_KEY = 'mahad_aly_activities_local_backup_v1';
     const STORAGE_MANUAL_EDITS_KEY = 'mahad_aly_manual_report_edits_v1';
     const STORAGE_LAST_MONTH_KEY = 'mahad_aly_last_selected_month_v1';
+    const STORAGE_GEMINI_API_KEY = 'mahad_aly_gemini_api_key_v1';
 
     const CATEGORIES = {
       '1': 'Bidang Manajerial, Kelembagaan, dan Kebijakan',
@@ -753,8 +791,8 @@
       <path d="M154 38 C151 51 143 60 133 65 C134 55 141 46 154 38 Z" fill="#f59e0b"/>
       <path d="M22 62 H56 V77 H37 V132 C37 168 65 193 100 198 C135 193 163 168 163 132 V77 H144 V62 H178 V132 C178 178 143 209 100 215 C57 209 22 178 22 132 Z" fill="#7c5218"/>
       <path d="M98 52 C88 64 66 72 66 94 V128 L81 116 V93 C81 84 90 79 98 74 V148 L100 151 L102 148 V74 C110 79 119 84 119 93 V116 L134 128 V94 C134 72 112 64 102 52 L100 49 Z" fill="#5e6b32"/>
-              <path d="M47 94 L94 146 V183 C78 176 74 163 74 147 L62 134 V166 C51 154 47 139 47 122 Z" fill="#5e6b32"/>
-              <path d="M153 94 L106 146 V183 C122 176 126 163 126 147 L138 134 V166 C149 154 153 139 153 122 Z" fill="#5e6b32"/>
+      <path d="M47 94 L94 146 V183 C78 176 74 163 74 147 L62 134 V166 C51 154 47 139 47 122 Z" fill="#5e6b32"/>
+      <path d="M153 94 L106 146 V183 C122 176 126 163 126 147 L138 134 V166 C149 154 153 139 153 122 Z" fill="#5e6b32"/>
     </svg>`;
 
     let deferredInstallPrompt = null;
@@ -1457,7 +1495,24 @@
       document.getElementById('set-role').value = profile.role;
       document.getElementById('set-unit').value = profile.unit;
       document.getElementById('set-city').value = profile.city;
+      document.getElementById('set-gemini-api-key').value = localStorage.getItem(STORAGE_GEMINI_API_KEY) || '';
       document.getElementById('settings-kop-preview').innerHTML = renderKopSuratHTML();
+    }
+
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById('set-gemini-api-key');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function saveGeminiApiKey() {
+      const key = document.getElementById('set-gemini-api-key').value.trim();
+      if (!key) {
+        localStorage.removeItem(STORAGE_GEMINI_API_KEY);
+        showToast('API Key dikosongkan.', 'info');
+        return;
+      }
+      localStorage.setItem(STORAGE_GEMINI_API_KEY, key);
+      showToast('API Key Gemini tersimpan! Tombol 1-Klik AI siap digunakan.');
     }
 
     function saveProfileSettings(e) {
@@ -1518,7 +1573,7 @@
       document.getElementById('input-gallery').value = '';
     }
 
-    function polishFormalExecutiveText(rawText, isIssue = false) {
+    function polishFormalExecutiveText(rawText) {
       if (!rawText) return '';
       let text = String(rawText).trim().replace(/\s+/g, ' ');
 
@@ -1573,13 +1628,13 @@
 
       const segments = rawSegments.length > 0 ? rawSegments : [description.trim()];
       const items = segments.map(seg => {
-        const polished = polishFormalExecutiveText(seg, false);
+        const polished = polishFormalExecutiveText(seg);
         const category = detectCategoryByContext(polished);
         return { category, description: polished };
       });
 
       const refinedIssue = issue && issue.trim() !== ''
-        ? polishFormalExecutiveText(issue, true)
+        ? polishFormalExecutiveText(issue)
         : '';
 
       const solution = refinedIssue
@@ -1933,6 +1988,161 @@
       if (notify) {
         clearManualReportEdits(ym);
         showToast(`Draf awal ${periodTitle} siap!`);
+      }
+    }
+
+    async function discoverActiveGeminiModels(apiKey) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const valid = (data.models || [])
+          .filter(m =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent') &&
+            /gemini/i.test(m.name) &&
+            !/embedding|vision|aqa|tts|image|live|audio/i.test(m.name)
+          )
+          .map(m => m.name.replace(/^models\//, ''));
+
+        valid.sort((a, b) => {
+          const score = (name) => {
+            let s = 0;
+            const verMatch = name.match(/gemini-(\d+(?:\.\d+)?)/i);
+            if (verMatch) s += parseFloat(verMatch[1]) * 100;
+            if (/flash/i.test(name)) s += 20;
+            if (/latest/i.test(name)) s += 10;
+            if (/exp|preview/i.test(name)) s -= 2;
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        return valid;
+      } catch {
+        return [];
+      }
+    }
+
+    async function callGeminiLatestAPI(apiKey, promptText) {
+      const discovered = await discoverActiveGeminiModels(apiKey);
+      const staticFallbacks = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
+      const candidateModels = [...new Set([...discovered, ...staticFallbacks])];
+      let lastErrorMsg = 'Gagal terhubung ke server Gemini.';
+
+      for (const modelName of candidateModels) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.25
+              }
+            })
+          });
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            lastErrorMsg = errData?.error?.message || `HTTP ${response.status} (${modelName})`;
+            if (response.status === 404 || response.status === 400) continue;
+            throw new Error(lastErrorMsg);
+          }
+
+          const data = await response.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) continue;
+
+          const firstBrace = rawText.indexOf('{');
+          const lastBrace = rawText.lastIndexOf('}');
+          if (firstBrace === -1 || lastBrace === -1) continue;
+
+          return JSON.parse(rawText.slice(firstBrace, lastBrace + 1));
+        } catch (err) {
+          lastErrorMsg = err.message || lastErrorMsg;
+          if (!String(lastErrorMsg).includes('404')) {
+            throw new Error(lastErrorMsg);
+          }
+        }
+      }
+      throw new Error(lastErrorMsg);
+    }
+
+    async function generateSmartReportWithAI() {
+      const apiKey = (localStorage.getItem(STORAGE_GEMINI_API_KEY) || '').trim();
+      if (!apiKey) {
+        showToast('Masukkan API Key Google AI Studio dulu di tab Profil & Kop.', 'info');
+        switchTab('pengaturan');
+        setTimeout(() => document.getElementById('set-gemini-api-key')?.focus(), 250);
+        return;
+      }
+
+      const ym = document.getElementById('report-month').value || new Date().toISOString().slice(0, 7);
+      const periodTitle = formatMonthYearIndo(ym);
+      const nextPeriodTitle = getNextMonthYearIndo(ym);
+      const profile = getProfile();
+
+      const logs = allActivitiesCache
+        .filter(item => (item.date || '').startsWith(ym))
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      if (logs.length === 0) {
+        showToast(`Belum ada log harian di bulan ${periodTitle}.`, 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-ai-compose');
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-amber-300"></i><span>Menyusun Laporan Resmi dengan AI Gemini...</span>`;
+      refreshIcons();
+
+      try {
+        const logSummaryText = logs.map((l, i) =>
+          `${i + 1}. [${l.date}] (${CATEGORIES[l.category]}): ${l.description}` +
+          (l.issue ? ` | Kendala: ${l.issue}` : '')
+        ).join('\n');
+
+        const promptText = `Anda adalah Sekretaris Pimpinan Perguruan Tinggi Keagamaan Islam (${profile.unit}).
+Susun Laporan Kegiatan Bulanan Pimpinan periode ${periodTitle} (dengan tindak lanjut ${nextPeriodTitle}) berdasarkan catatan log harian berikut.
+Ubah semua bahasa santai menjadi bahasa tata naskah dinas formal, padat, objektif, dan berwibawa. Kelompokkan ke 5 bidang yang tepat. Untuk setiap kendala, berikan solusi manajerial spesifik yang langsung menjawab kendala tersebut. Buat rencana tindak lanjut bulan depan yang konkret tanpa mengulang kalimat yang sama.
+
+Kembalikan JSON valid dengan skema persis berikut:
+{
+  "ringkasanEksekutif": "Maksimal 2 kalimat padat dan berwibawa sesuai fokus bidang yang dikerjakan",
+  "bidang1": ["Butir kegiatan formal Bidang Manajerial, Kelembagaan, dan Kebijakan"],
+  "bidang2": ["Butir kegiatan formal Bidang Akademik, Kurikulum & Dosen"],
+  "bidang3": ["Butir kegiatan formal Bidang Keuangan, Tata Tertib & Administrasi"],
+  "bidang4": ["Butir kegiatan formal Bidang Kemahasiswaan & Pelayanan Akademik"],
+  "bidang5": ["Butir kegiatan formal Bidang Sarana, Prasarana & Atribut"],
+  "kendalaSolusi": [
+    { "kendala": "Rumusan kendala formal", "solusi": "Solusi manajerial spesifik yang nyambung dengan kendala ini" }
+  ],
+  "rencanaTindakLanjut": ["Rencana tindak lanjut konkret untuk ${nextPeriodTitle}"]
+}
+
+Data Log Harian ${periodTitle}:
+${logSummaryText}`;
+
+        const parsed = await callGeminiLatestAPI(apiKey, promptText);
+        clearManualReportEdits(ym);
+        generateSmartReport(false);
+        applyAINarrativeToDocument(parsed);
+        saveCurrentReportEdits();
+        showToast(`Laporan resmi ${periodTitle} berhasil disusun otomatis oleh AI Gemini!`);
+      } catch (err) {
+        const msg = String(err.message || '');
+        if (msg.includes('API_KEY_INVALID') || msg.includes('403')) {
+          showToast('API Key tidak valid atau belum aktif. Periksa kembali di tab Profil & Kop.', 'error');
+        } else {
+          showToast(`Gagal memproses AI: ${msg}`, 'error');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        refreshIcons();
       }
     }
 
